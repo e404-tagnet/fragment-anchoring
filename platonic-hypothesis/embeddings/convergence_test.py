@@ -161,7 +161,9 @@ class ConvergenceTest:
             "models": list(self.models.keys()),
             "n_concepts": len(self.config["canonical_concepts"]),
         }
-        
+
+        # Ensure self.results holds the full results structure that report() expects.
+        self.results = results
         return results
     
     def save_results(self, output_dir: str = "experiment_logs") -> str:
