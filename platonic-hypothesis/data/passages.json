@@ -1,0 +1,74 @@
+[
+  {
+    "id": "genesis_1:1-4",
+    "reference": "Genesis 1:1-4",
+    "translation": "King James Version",
+    "source_url": "https://bible-api.com/genesis+1:1-4?translation=kjv",
+    "text": "In the beginning God created the heaven and the earth. And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters. And God said, Let there be light: and there was light. And God saw the light, that it was good: and God divided the light from the darkness.",
+    "n_words": 67,
+    "fetched_at": "2026-12-28T19:34:53.359766+00:00"
+  },
+  {
+    "id": "john_1:1-5",
+    "reference": "John 1:1-5",
+    "translation": "King James Version",
+    "source_url": "https://bible-api.com/john+1:1-5?translation=kjv",
+    "text": "In the beginning was the Word, and the Word was with God, and the Word was God. The same was in the beginning with God. All things were made by him; and without him was not any thing made that was made. In him was life; and the life was the light of men. And the light shineth in darkness; and the darkness comprehended it not.",
+    "n_words": 66,
+    "fetched_at": "2026-12-28T19:34:53.653706+00:00"
+  },
+  {
+    "id": "psalms_23:1-4",
+    "reference": "Psalms 23:1-4",
+    "translation": "King James Version",
+    "source_url": "https://bible-api.com/psalms+23:1-4?translation=kjv",
+    "text": "The LORD is my shepherd; I shall not want. He maketh me to lie down in green pastures: he leadeth me beside the still waters. He restoreth my soul: he leadeth me in the paths of righteousness for his name’s sake. Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me.",
+    "n_words": 71,
+    "fetched_at": "2026-12-28T19:34:53.908161+00:00"
+  },
+  {
+    "id": "ecclesiastes_3:1-4",
+    "reference": "Ecclesiastes 3:1-4",
+    "translation": "King James Version",
+    "source_url": "https://bible-api.com/ecclesiastes+3:1-4?translation=kjv",
+    "text": "To every thing there is a season, and a time to every purpose under the heaven: A time to be born, and a time to die; a time to plant, and a time to pluck up that which is planted; A time to kill, and a time to heal; a time to break down, and a time to build up; A time to weep, and a time to laugh; a time to mourn, and a time to dance;",
+    "n_words": 78,
+    "fetched_at": "2026-12-28T19:34:54.161702+00:00"
+  },
+  {
+    "id": "isaiah_40:28-31",
+    "reference": "Isaiah 40:28-31",
+    "translation": "King James Version",
+    "source_url": "https://bible-api.com/isaiah+40:28-31?translation=kjv",
+    "text": "Hast thou not known? hast thou not heard, that the everlasting God, the LORD, the Creator of the ends of the earth, fainteth not, neither is weary? there is no searching of his understanding. He giveth power to the faint; and to them that have no might he increaseth strength. Even the youths shall faint and be weary, and the young men shall utterly fall: But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.",
+    "n_words": 98,
+    "fetched_at": "2026-12-28T19:34:54.449619+00:00"
+  },
+  {
+    "id": "luke_2:8-11",
+    "reference": "Luke 2:8-11",
+    "translation": "King James Version",
+    "source_url": "https://bible-api.com/luke+2:8-11?translation=kjv",
+    "text": "And there were in the same country shepherds abiding in the field, keeping watch over their flock by night. And, lo, the angel of the Lord came upon them, and the glory of the Lord shone round about them: and they were sore afraid. And the angel said unto them, Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people. For unto you is born this day in the city of David a Saviour, which is Christ the Lord.",
+    "n_words": 87,
+    "fetched_at": "2026-12-28T19:34:54.710471+00:00"
+  },
+  {
+    "id": "revelation_21:1-4",
+    "reference": "Revelation 21:1-4",
+    "translation": "King James Version",
+    "source_url": "https://bible-api.com/revelation+21:1-4?translation=kjv",
+    "text": "And I saw a new heaven and a new earth: for the first heaven and the first earth were passed away; and there was no more sea. And I John saw the holy city, new Jerusalem, coming down from God out of heaven, prepared as a bride adorned for her husband. And I heard a great voice out of heaven saying, Behold, the tabernacle of God is with men, and he will dwell with them, and they shall be his people, and God himself shall be with them, and be their God. And God shall wipe away all tears from their eyes; and there shall be no more death, neither sorrow, nor crying, neither shall there be any more pain: for the former things are passed away.",
+    "n_words": 127,
+    "fetched_at": "2026-12-28T19:34:55.014308+00:00"
+  },
+  {
+    "id": "proverbs_3:5-6",
+    "reference": "Proverbs 3:5-6",
+    "translation": "King James Version",
+    "source_url": "https://bible-api.com/proverbs+3:5-6?translation=kjv",
+    "text": "Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.",
+    "n_words": 27,
+    "fetched_at": "2026-12-28T19:34:55.269978+00:00"
+  }
+]

@@ -1,176 +1,116 @@
-"""Flask web application for Platonic Hypothesis experiments."""
+#!/usr/bin/env python3
+"""Minimal web front end for the two stages.
 
-from pathlib import Path
-from flask import Flask, render_template, request, jsonify, send_file
-import sys
+Templates are inline on purpose: the previous revision referenced
+templates/home.html, stage_one.html, stage_two.html and config.html that did not
+exist, so every route 500'd. This app has no template directory to get wrong.
+
+    python3 app.py            -> http://127.0.0.1:5000
+
+Stage runs are synchronous and slow (Stage One ~45s, Stage Two minutes). The web
+page limits Stage Two to two passages; use the CLI for a full run.
+"""
+
+from __future__ import annotations
+
 import json
+import os
+import sys
+from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
+from flask import Flask, jsonify, request
 
+BASE = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE))
+sys.path.insert(0, str(BASE.parent))
+
+from config import FLASK_CONFIG, STAGE_ONE_CONFIG, STAGE_TWO_CONFIG
 from embeddings.convergence_test import ConvergenceTest
-from fragment_anchoring.search import FragmentSearch
-from experiments.stage_runner import PlatonicHypothesisRunner
-from config import FLASK_CONFIG
+from fragment_anchoring.anchoring import FragmentAnchoringTest
 
 app = Flask(__name__)
-app.secret_key = FLASK_CONFIG["secret_key"]
+app.secret_key = os.environ.get(FLASK_CONFIG["secret_key_env"], "dev-only-not-for-exposure")
 
-# Global experiment state
-current_runner = None
-fragment_search = None
+PAGE = """<!doctype html>
+<html><head><meta charset="utf-8"><title>Platonic hypothesis</title>
+<style>
+ body{{font-family:system-ui,sans-serif;margin:0;background:#11111b;color:#cdd6f4}}
+ main{{max-width:960px;margin:0 auto;padding:2rem}}
+ h1{{color:#89dceb;font-size:1.4rem}}
+ h2{{color:#94e2d5;font-size:1.05rem;margin-top:2rem}}
+ pre{{background:#181825;border:1px solid #313244;padding:1rem;border-radius:8px;
+      overflow-x:auto;font-size:.82rem;line-height:1.45}}
+ button{{background:#89dceb;color:#11111b;border:0;padding:.6rem 1rem;border-radius:6px;
+         font-weight:600;cursor:pointer}}
+ button[disabled]{{opacity:.5;cursor:wait}}
+ a{{color:#89b4fa}}
+ .note{{color:#a6adc8;font-size:.85rem}}
+</style></head><body><main>
+<h1>Platonic representation hypothesis: convergence testbed</h1>
+<p class="note">Stage One asks whether four different embedding models share a geometry.
+Stage Two asks whether a known fragment steers generation toward the true continuation
+better than a control fragment.</p>
+<h2>Stage One: cross-model convergence</h2>
+<button onclick="run('stage-one',this)">Run Stage One (~45s)</button>
+<h2>Stage Two: fragment anchoring vs control</h2>
+<button onclick="run('stage-two',this)">Run Stage Two, 2 passages (minutes)</button>
+<h2>Output</h2>
+<pre id="out">idle</pre>
+<p class="note"><a href="/config">config</a></p>
+<script>
+async function run(route, btn){{
+  const out=document.getElementById('out');
+  btn.disabled=true; out.textContent='running '+route+'...';
+  try{{
+    const r=await fetch(route,{{method:'POST'}});
+    const d=await r.json();
+    out.textContent=d.report || JSON.stringify(d,null,2);
+  }}catch(e){{out.textContent='error: '+e;}}
+  btn.disabled=false;
+}}
+</script>
+</main></body></html>"""
 
 
 @app.route("/")
 def home():
-    """Home page."""
-    return render_template("home.html")
+    return PAGE.format()
 
 
-@app.route("/stage-one", methods=["GET", "POST"])
-def stage_one():
-    """Stage One: Embedding Convergence Testing."""
-    if request.method == "POST":
-        try:
-            test = ConvergenceTest()
-            results = test.run()
-            report = test.report()
-            return jsonify({
-                "status": "success",
-                "report": report,
-                "metrics": test.results,
-            })
-        except Exception as e:
-            return jsonify({"status": "error", "message": str(e)}), 500
-    
-    return render_template("stage_one.html")
-
-
-@app.route("/stage-two", methods=["GET", "POST"])
-def stage_two():
-    """Stage Two: Fragment Anchoring."""
-    global fragment_search
-    
-    if request.method == "GET":
-        fragment_search = FragmentSearch()
-        return render_template("stage_two.html")
-    
-    if request.method == "POST":
-        data = request.get_json()
-        action = data.get("action")
-        
-        try:
-            if action == "add_fragment":
-                fragment = fragment_search.add_fragment(
-                    data.get("text"),
-                    data.get("type", "exact_string"),
-                    data.get("confidence", 1.0)
-                )
-                return jsonify({
-                    "status": "success",
-                    "fragment": {
-                        "id": fragment.id,
-                        "text": fragment.text,
-                        "type": fragment.fragment_type,
-                    }
-                })
-            
-            elif action == "add_query":
-                query = fragment_search.add_query(
-                    data.get("fragment_ids", []),
-                    data.get("hypotheses", []),
-                    data.get("query_text", "")
-                )
-                return jsonify({
-                    "status": "success",
-                    "query": {
-                        "id": query.id,
-                        "status": query.status,
-                    }
-                })
-            
-            elif action == "search":
-                query_id = data.get("query_id")
-                query = fragment_search.queries[query_id]
-                candidates = fragment_search.search_query(query)
-                
-                return jsonify({
-                    "status": "success",
-                    "candidates": [
-                        {
-                            "id": c.id,
-                            "address": c.address,
-                            "text": c.text[:200],
-                        } for c in candidates
-                    ]
-                })
-            
-            elif action == "get_summary":
-                summary = fragment_search.get_summary()
-                return jsonify({
-                    "status": "success",
-                    "summary": summary,
-                })
-            
-        except Exception as e:
-            return jsonify({"status": "error", "message": str(e)}), 500
-    
-    return jsonify({"status": "error", "message": "Invalid request"}), 400
-
-
-@app.route("/experiment/run", methods=["POST"])
-def run_experiment():
-    """Run full experiment."""
-    global current_runner
-    
-    try:
-        current_runner = PlatonicHypothesisRunner()
-        results = current_runner.run_all()
-        
-        return jsonify({
-            "status": "success",
-            "message": "Experiment completed",
-            "results": results,
-        })
-    except Exception as e:
-        return jsonify({"status": "error", "message": str(e)}), 500
-
-
-@app.route("/experiment/download", methods=["GET"])
-def download_results():
-    """Download experiment results."""
-    try:
-        log_dir = Path("experiment_logs")
-        latest_file = max(log_dir.glob("*.json"), key=lambda p: p.stat().st_mtime)
-        return send_file(latest_file, as_attachment=True)
-    except Exception:
-        return jsonify({"status": "error", "message": "No results found"}), 404
-
-
-@app.route("/config", methods=["GET"])
+@app.route("/config")
 def config_view():
-    """View configuration."""
-    from config import STAGE_ONE_CONFIG, STAGE_TWO_CONFIG, BABEL_CONFIG
-    
-    config_info = {
+    return jsonify({
         "stage_one": {
-            "models": list(STAGE_ONE_CONFIG["models"].keys()),
-            "concepts": len(STAGE_ONE_CONFIG["canonical_concepts"]),
-            "threshold": STAGE_ONE_CONFIG["convergence_threshold"],
+            "models": {k: v["model"] for k, v in STAGE_ONE_CONFIG["models"].items()},
+            "n_concepts": len(STAGE_ONE_CONFIG["concepts"]),
+            "n_permutations": STAGE_ONE_CONFIG["n_permutations"],
+            "criteria": STAGE_ONE_CONFIG["criteria"],
         },
-        "stage_two": {
-            "sources": STAGE_TWO_CONFIG["source_texts"],
-            "iterations": STAGE_TWO_CONFIG["iteration_cycles"],
-            "threshold": STAGE_TWO_CONFIG["coherence_threshold"],
-        },
-        "babel": BABEL_CONFIG,
-    }
-    
-    return render_template("config.html", config=json.dumps(config_info, indent=2))
+        "stage_two": {k: v for k, v in STAGE_TWO_CONFIG.items() if k != "passages_file"},
+    })
+
+
+@app.route("/stage-one", methods=["POST"])
+def stage_one():
+    try:
+        test = ConvergenceTest(STAGE_ONE_CONFIG)
+        test.run()
+        test.save_results()
+        return jsonify({"status": "ok", "report": test.report()})
+    except Exception as exc:
+        return jsonify({"status": "error", "message": str(exc)}), 500
+
+
+@app.route("/stage-two", methods=["POST"])
+def stage_two():
+    try:
+        test = FragmentAnchoringTest(STAGE_TWO_CONFIG)
+        test.run(max_passages=2)
+        test.save_results()
+        return jsonify({"status": "ok", "report": test.report()})
+    except Exception as exc:
+        return jsonify({"status": "error", "message": str(exc)}), 500
 
 
 if __name__ == "__main__":
-    app.run(
-        host=FLASK_CONFIG["host"],
-        port=FLASK_CONFIG["port"],
-        debug=FLASK_CONFIG["debug"]
-    )
+    app.run(host=FLASK_CONFIG["host"], port=FLASK_CONFIG["port"], debug=FLASK_CONFIG["debug"])

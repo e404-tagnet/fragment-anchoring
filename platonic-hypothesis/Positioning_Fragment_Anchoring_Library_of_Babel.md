@@ -1,5 +1,36 @@
 # Fragment Anchoring in Bayesian Spaces: The Library of Babel as Testbed
 
+> **Correction, added after review. Read this before the essay below.**
+>
+> This document argues that the Library of Babel is a good testbed for fragment
+> anchoring. That argument is wrong, and the code that tried to implement it was
+> measuring nothing. Two reasons:
+>
+> 1. **A Babel page is uniform noise.** The generator picks each of 3,200
+>    characters independently from 29 symbols. The chance of any phrase of length
+>    *k* appearing on a given page is 29^-k. For an 8-word fragment that is about
+>    10^-35. There is no signal to find, so no experiment on Babel can confirm or
+>    refute anything about semantic structure. Finding scripture there is not
+>    hard, it is impossible; and any tool that claims otherwise is returning text
+>    it was handed.
+> 2. **An invertible encoder is a tautology, not evidence.** Once you fix the
+>    encoding so that `browse(search(x))` really does return a page containing
+>    *x*, the "search" is just arithmetic: you put the text in, you get the text
+>    out. It proves the encoder works, not that meaning clusters anywhere.
+>
+> The defensible version of this idea substitutes an autoregressive model for
+> Babel: the generative space is a probability distribution over *text*, which is
+> what the fragment-search workbook actually describes. That is what
+> `fragment_anchoring/anchoring.py` implements, with an anchored-versus-control
+> comparison and a permutation test.
+>
+> Babel stays in this repo as `babel_core.py`: a correct, invertible, deterministic
+> string store and demo. It is labelled as a demo, not as evidence.
+>
+> The essay below is kept because it documents how the idea was framed. Do not
+> treat its experimental plan as current.
+
+
 ## Executive Position
 
 We are not building a search engine for the Library of Babel. We are building a methodology testbed.

@@ -1,0 +1,121 @@
+"""Tests for babel_core and the similarity metrics.
+
+Run with either:
+    python3 -m unittest discover -s tests -v
+    python3 -m pytest tests -q
+"""
+
+import sys
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT))
+sys.path.insert(0, str(REPO_ROOT / "platonic-hypothesis"))
+
+import babel_core as C
+from embeddings import metrics
+
+
+class TestBabelRoundTrip(unittest.TestCase):
+    """The property the old implementation violated: search must be invertible."""
+
+    SAMPLES = [
+        "",
+        "a",
+        "ab",
+        "abc",
+        "abcdefg",
+        "abcdefgh",
+        "in the beginning was the word",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        "Mixed CASE, with punctuation. And a full stop.",
+        "x" * C.PAGE_LEN,
+    ]
+
+    def test_browse_of_search_returns_the_text(self):
+        for text in self.SAMPLES:
+            with self.subTest(text=text[:32]):
+                addr, page = C.search_and_browse(text)
+                self.assertEqual(page, C.pad_text(text))
+
+    def test_address_parses_back_to_the_same_index(self):
+        for text in self.SAMPLES:
+            addr = C.search_by_content(text)
+            index = C.address_to_index(C.parse_address(str(addr)))
+            self.assertEqual(index, C.text_to_int(C.pad_text(text)))
+
+    def test_browse_is_deterministic(self):
+        addr = C.search_by_content("deterministic")
+        self.assertEqual(C.browse_by_address(addr), C.browse_by_address(str(addr)))
+
+    def test_distinct_texts_get_distinct_addresses(self):
+        a = C.search_by_content("hello world")
+        b = C.search_by_content("hello worlds")
+        self.assertNotEqual(str(a), str(b))
+
+    def test_page_length_always(self):
+        for text in ("", "short", "y" * 5000):
+            self.assertEqual(len(C.browse_by_address(C.search_by_content(text))), C.PAGE_LEN)
+
+    def test_out_of_range_address_rejected(self):
+        with self.assertRaises(ValueError):
+            C.parse_address("1:1:1:1")
+        with self.assertRaises(ValueError):
+            C.browse_by_address("1:99:1:1:1")
+
+    def test_space_is_full_size(self):
+        self.assertEqual(C.TOTAL_PAGES, C.BASE ** C.PAGE_LEN)
+
+    def test_snippet_is_present_in_its_page(self):
+        snippet = "the quick brown fox"
+        addr, page, offset = C.locate_snippet(snippet)
+        self.assertTrue(page.startswith(page[:offset]))
+        self.assertEqual(page[offset:offset + len(snippet)], snippet)
+        self.assertEqual(C.browse_by_address(addr), page)
+
+
+class TestMetrics(unittest.TestCase):
+    def setUp(self):
+        self.rng = np.random.default_rng(0)
+        self.X = self.rng.standard_normal((60, 48))
+
+    def test_cka_self_is_one(self):
+        self.assertAlmostEqual(metrics.linear_cka(self.X, self.X), 1.0, places=8)
+
+    def test_cka_scale_invariant(self):
+        self.assertAlmostEqual(metrics.linear_cka(self.X, 3.0 * self.X), 1.0, places=8)
+
+    def test_cka_rotation_invariant(self):
+        control = metrics.rotation_control(self.X)
+        self.assertAlmostEqual(control["cka"], 1.0, places=8)
+        # the metric the old harness used collapses on the same pair
+        self.assertLess(abs(control["raw_cosine"]), 0.2)
+
+    def test_cka_random_baseline_is_zero(self):
+        for d in (48, 384, 1024):
+            control = metrics.random_control(60, d, seed=1)
+            self.assertLess(control["max_abs"], 0.10, f"baseline too high at d={d}")
+
+    def test_shuffled_labels_destroy_the_correlation(self):
+        shuffled = self.X[self.rng.permutation(self.X.shape[0])]
+        self.assertLess(abs(metrics.linear_cka(self.X, shuffled)), 0.10)
+
+    def test_rsa_self_is_one(self):
+        self.assertAlmostEqual(metrics.rsa(self.X, self.X), 1.0, places=6)
+
+    def test_rsa_shuffled_is_near_zero(self):
+        shuffled = self.X[self.rng.permutation(self.X.shape[0])]
+        self.assertLess(abs(metrics.rsa(self.X, shuffled)), 0.15)
+
+    def test_permutation_null_detects_real_agreement(self):
+        Y = self.X @ np.eye(self.X.shape[1]) + 0.05 * self.rng.standard_normal(self.X.shape)
+        result = metrics.permutation_null(self.X, Y, metrics.linear_cka, n_permutations=200)
+        self.assertGreater(result["observed"], 0.9)
+        self.assertLess(result["p_value"], 0.05)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

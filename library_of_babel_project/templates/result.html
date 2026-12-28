@@ -2,7 +2,12 @@
 {% block body %}
 <div class="card">
   <h2>{{ title }}</h2>
-  <p><strong>Address:</strong> {{ address }}</p>
+  <p><strong>Address:</strong> <code>{{ address_short }}</code></p>
+  {% if extra %}<p>{{ extra }}</p>{% endif %}
+  <details>
+    <summary>Full address ({{ address_full|length }} chars)</summary>
+    <textarea readonly rows="4" onclick="this.select()">{{ address_full }}</textarea>
+  </details>
   <p><a class="btn" href="{{ url_for('download_file') }}">Download text file</a></p>
   <pre>{{ content }}</pre>
   <p><a class="btn" href="{{ url_for('home') }}">Back</a></p>

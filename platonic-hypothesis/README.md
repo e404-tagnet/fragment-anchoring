@@ -2,302 +2,128 @@
 <div align="center">
 
 [![License](https://img.shields.io/github/license/e404-tagnet/fragment-anchoring?color=313244&labelColor=11111b&label=License&style=flat-square)](https://github.com/e404-tagnet/fragment-anchoring/blob/main/LICENSE)
-[![Status](https://img.shields.io/badge/Status-stable-a6e3a1?labelColor=11111b&style=flat-square)](https://github.com/e404-tagnet/fragment-anchoring/pulse)
-[![Version](https://img.shields.io/github/v/release/e404-tagnet/fragment-anchoring?color=313244&labelColor=11111b&label=Version&style=flat-square)](https://github.com/e404-tagnet/fragment-anchoring/releases)
+[![Status](https://img.shields.io/badge/Status-experimental-e0af68?labelColor=11111b&style=flat-square)](https://github.com/e404-tagnet/fragment-anchoring/pulse)
 [![Repo](https://img.shields.io/badge/Repo-fragment-anchoring-94e2d5?labelColor=11111b&style=flat-square&logo=github&logoColor=94e2d5)](https://github.com/e404-tagnet/fragment-anchoring)
 [![Tagnet](https://img.shields.io/badge/By-Tagnet-89dceb?labelColor=11111b&style=flat-square&logo=tag&logoColor=89dceb)](https://tagnet.dev)
 
 </div>
 <!-- TAGNET README HEADER — end -->
 
-# Platonic Representation Hypothesis: Empirical Convergence Testing
+# Platonic hypothesis: two experiments
 
-A complete experimental framework for validating whether semantic attractors exist as fixed points in representation space.
+Stage One asks whether different embedding models share a geometry. Stage Two asks
+whether a known fragment steers generation toward the true continuation better than a
+control fragment. Headline numbers and the honest verdict live in the
+[top-level README](../README.md). This file covers how to run things.
 
-## Quick Start
-
-```bash
-pip install -r requirements.txt
-python experiments/stage_runner.py
-```
-
-Or run specific stages:
+## Install
 
 ```bash
-python experiments/stage_runner.py --stage 1
-python experiments/stage_runner.py --stage 2
+python3 -m venv .venv && .venv/bin/pip install -r ../requirements.txt
+
+# embedding models (Stage One needs at least two)
+ollama pull all-minilm
+ollama pull nomic-embed-text
+ollama pull snowflake-arctic-embed
+ollama pull mxbai-embed-large
+
+# generator for Stage Two
+ollama pull cogito:8b
 ```
 
-Or launch the web interface:
+## Run
 
 ```bash
-python app.py
+python3 experiments/stage_runner.py                  # both stages
+python3 experiments/stage_runner.py --stage 1        # convergence, ~45s
+python3 experiments/stage_runner.py --stage 2        # anchoring, ~9 min
+python3 experiments/stage_runner.py --stage 2 --max-passages 2   # quick check
+
+python3 data/fetch_passages.py                       # refresh ground truth
+python3 app.py                                       # web front end on :5000
 ```
 
-Then visit http://127.0.0.1:5000
+Results are written to `experiment_logs/` as JSON and printed as tables. The process
+exits non-zero if a stage raises — the previous version caught exceptions and exited 0.
 
-## Project Structure
+## Stage One: what is measured
 
-```
-platonic-hypothesis/
-├── config.py                           # Configuration for all stages
-├── library_of_babel_core.py            # Generative text space
-├── app.py                              # Flask web interface
-├── requirements.txt                    # Python dependencies
-│
-├── embeddings/
-│   ├── models.py                       # Embedding model definitions
-│   └── convergence_test.py             # Stage One test harness
-│
-├── fragment_anchoring/
-│   └── search.py                       # Fragment search engine
-│
-├── experiments/
-│   └── stage_runner.py                 # Main experiment orchestrator
-│
-├── templates/
-│   ├── home.html                       # Landing page
-│   ├── stage_one.html                  # Stage One interface
-│   ├── stage_two.html                  # Stage Two interface
-│   └── config.html                     # Configuration viewer
-│
-└── experiment_logs/                    # Output directory (created at runtime)
-    ├── stage_one_results_*.json
-    └── experiment_results_*.json
-```
+For every pair of real models, over the concept list in `config.py`:
 
-## What This Is
+* **CKA\*** — unbiased linear CKA on mean-centred representations. Primary metric.
+* **CKA raw** — same, uncentred. Reported to show the anisotropy effect: 0.98 raw
+  versus 0.55-0.67 centred on the same pairs.
+* **RSA** — Spearman correlation of pairwise cosine-distance matrices.
 
-A systematic test of the Platonic Representation Hypothesis:
+Each has a permutation null (concept labels shuffled, 1,000 draws). Significance comes
+from the null, not from a threshold someone picked.
 
-**Thesis**: Different training mechanisms converge toward the same semantic attractor regions in embedding space. This convergence proves that attractors are fixed points in the topology of semantic space, independent of the path taken to reach them.
+Three controls must pass before the pairs mean anything:
 
-**Method**: Three sequential stages, each validating the hypothesis at a different level.
+1. a space against a random orthogonal rotation of itself — CKA 1.0, raw cosine ~0;
+2. two independent Gaussian spaces — CKA ~0;
+3. unbiased versus biased CKA on the same null data — the biased estimator returns
+   0.74-0.89 where the unbiased one returns ~0.007.
 
-## The Three Stages
+Why unbiased: the common biased CKA implementation has a large positive floor at small
+n / large d. With it, every pair of models looks converged. See the docstrings in
+`embeddings/metrics.py`.
 
-### Stage One: Embedding Space Convergence
+## Stage Two: what is measured
 
-Train four embedding models with radically different specifications:
+Ground truth is fetched, not typed: `data/fetch_passages.py` pulls KJV passages from
+bible-api.com and stores reference, translation, source URL and fetch time alongside the
+text.
 
-1. **Transformer** (contrastive loss, general corpus)
-2. **CNN** (triplet loss, specialized corpus)
-3. **Language Model** (MLM objective, diverse data)
-4. **Dimensional Reduction** (MSE loss, different approach)
+Per passage: anchor = first 8 words, true continuation = the next 40 words (held out).
+Three conditions, identical prompt for the first two, only the fragment differs:
 
-Embed 150+ canonical concepts in each model. Measure whether the same semantic concepts cluster in the same regions across all models.
+| condition | prompt contains |
+|---|---|
+| `anchored` | this passage's leading fragment |
+| `random_anchor` | another passage's leading fragment |
+| `topic_only` | no fragment, only the source label |
 
-**Success Criteria**:
-- Mean pairwise cosine similarity: 0.85 or higher
-- Relative positioning preserved across models
-- Fewer than 5% outliers
-- Convergence holds within semantic domains
+Scored by embedding cosine to the true continuation, discrimination against a decoy
+continuation from a different passage, and content-word F1. Paired sign-flipping
+permutation test over passages (7 usable, so the p-value floor is 1/128 = 0.0078, which
+is reported rather than hidden).
 
-**Output**: Convergence metrics, similarity matrices, domain-specific analysis.
+`topic_only` currently uses the book name as the topic. That is a design flaw: the book
+name is itself a retrieval index, and it outperforms the fragment. Replace it with a
+neutral topic before comparing.
 
-### Stage Two: Fragment Anchoring Validation
-
-Use the Library of Babel (a deterministic, pseudo-infinite generative text space) to mirror Stage One testing.
-
-Anchor known fragments from canonical texts (scripture, classical works) into the generative space. Use Fragment Anchoring methodology to search for and reconstruct surrounding text.
-
-**Success Criteria**:
-- Multiple independent fragment paths converge on the same source text
-- Coherence correlation with known passages exceeds 85%
-- No cross-contamination between different sources
-
-**Output**: Fragment locations, convergence patterns, iteration logs.
-
-### Stage Three: Topology Mapping (Future)
-
-Use convergence data from Stages One and Two to map the attractor landscape. Predict where new concepts will cluster based on their semantic relationships.
-
-## How Fragment Anchoring Works
-
-### The Process
-
-1. **Start with known fragments**: text you are certain about
-2. **Generate hypotheses**: use an LLM to propose adjacent concepts
-3. **Create queries**: pair fragments with hypotheses
-4. **Search the space**: execute queries in the Library
-5. **Score candidates**: measure coherence with known source
-6. **Iterate**: use high-scoring candidates as new context
-
-### Key Discipline
-
-- Fragments are *known* (high confidence)
-- Hypotheses are *guesses* (not treated as evidence)
-- Queries are *tested* (executed and logged)
-- Candidates are *scored* (not trusted implicitly)
-- Iteration is *systematic* (not haphazard exploration)
-
-The workbook (fragment_search_workbook.py) enforces this separation. Generate it with:
+## Tests
 
 ```bash
-python fragment_search_workbook.py
+cd .. && python3 -m unittest discover -s tests -v
 ```
 
-## Configuration
+16 tests, no models required. They cover the Babel round-trip property, address
+inversion, out-of-range rejection, and the metric invariants (CKA self/scale/rotation
+invariance, zero baseline on random spaces at three dimensionalities, null detection).
+Every bug listed in the top-level README would have been caught by these.
 
-Edit `config.py` to customize:
+## Layout
 
-- **Embedding models**: architecture, loss, corpus, training
-- **Canonical concepts**: the 150+ terms to embed
-- **Convergence threshold**: similarity targets
-- **Fragment sources**: texts to use as ground truth
-- **Iteration limits**: how deep to explore
-
-## Running Experiments
-
-### Command Line (Recommended)
-
-```bash
-# Run all stages
-python experiments/stage_runner.py
-
-# Run specific stage
-python experiments/stage_runner.py --stage 1
-
-# Specify output directory
-python experiments/stage_runner.py --output-dir ./my_results
+```
+config.py                    models, concepts, conditions, control settings
+app.py                       web front end, inline templates
+embeddings/models.py         Ollama embedding client
+embeddings/metrics.py        unbiased CKA, RSA, permutation nulls, controls
+embeddings/convergence_test.py   Stage One
+fragment_anchoring/anchoring.py  Stage Two
+experiments/stage_runner.py  orchestrator, non-zero exit on failure
+data/fetch_passages.py       ground-truth fetcher
+fragment-search-workbook.md  the manual method, unchanged in spirit
+Positioning_*.md             original framing, each with a correction block on top
 ```
 
-### Web Interface
+## Positioning documents
 
-```bash
-python app.py
-```
-
-Navigate to:
-- `/` : Home
-- `/stage-one` : Run Stage One test
-- `/stage-two` : Run Fragment Anchoring
-- `/experiment/run` : Run full experiment
-- `/config` : View configuration
-
-### Python API
-
-```python
-from experiments.stage_runner import PlatonicHypothesisRunner
-from embeddings.convergence_test import ConvergenceTest
-from fragment_anchoring.search import FragmentSearch
-
-# Run full experiment
-runner = PlatonicHypothesisRunner()
-results = runner.run_all()
-
-# Or run individual stages
-convergence_test = ConvergenceTest()
-results = convergence_test.run()
-print(convergence_test.report())
-
-# Fragment search
-search = FragmentSearch()
-fragment = search.add_fragment("in the beginning")
-query = search.add_query([1], ["genesis"], "in the beginning...")
-candidates = search.search_query(query)
-```
-
-## Interpreting Results
-
-### Stage One Results
-
-`stage_one_results_*.json` contains:
-
-- **mean_pairwise_similarity**: Core metric. Target: >= 0.85
-- **std_pairwise_similarity**: Consistency. Lower is better
-- **outliers_below_0.7**: How many concept pairs diverge significantly
-- **convergence_passed**: Boolean. Hypothesis viable?
-- **domain_convergence**: Metrics broken down by semantic category
-
-**Interpretation**:
-- If mean similarity >= 0.85: hypothesis viable. Proceed to Stage Two.
-- If mean similarity < 0.85: training mechanism matters more than topology. Hypothesis fails.
-
-### Stage Two Results
-
-Fragment anchoring logs:
-
-- **Convergence patterns**: Do independent searches find the same source?
-- **Coherence scores**: How well does generated context match known text?
-- **Iteration efficiency**: How quickly do queries converge?
-
-**Interpretation**:
-- If convergence and coherence both high: same attractor principle operates in text space.
-- If results are noisy: generative space behaves differently than embeddings.
-
-## Mathematical Foundation
-
-### Why Attractors Should Exist
-
-Coherent text (and coherent embeddings) occupy narrow regions of high-dimensional space. Not by accident, but by mathematical necessity.
-
-- Coherence is a constraint
-- Constraints define regions
-- Multiple paths into a region converge at fixed points
-
-### Topology is Fixed
-
-The attractor landscape is determined by the structure of semantic space itself, not by the method used to navigate it.
-
-Different training mechanisms = different paths through the same landscape.
-
-If attractors are truly fixed, different paths should arrive at the same destinations.
-
-### Prediction via Elimination
-
-You predict where representations will be by specifying what they cannot be.
-
-Certain vector combinations violate coherence. Certain semantic relationships are impossible. The intersection of all constraints defines where attractors must exist.
-
-## What We Are NOT Claiming
-
-This is not about consciousness, emergence, or mysticism.
-
-This is mathematics. Topology. Attractor dynamics. Information theory. Standard tools.
-
-The "Platonic" framing is metaphorical shorthand for "mathematical ideals that exist independently of discovery."
-
-## Troubleshooting
-
-**No results in Stage One**:
-- Check that numpy is installed: `pip install numpy`
-- Verify model count: should be 4 models
-- Check convergence threshold in config
-
-**Fragment search timing out**:
-- Library generation can be slow
-- Consider reducing PAGE_LEN in config.py
-- Or reduce number of concepts for testing
-
-**Flask won't start**:
-- Check port 5000 is available
-- Verify flask is installed: `pip install flask`
-- Try running on different port in config.py
-
-## Next Steps
-
-1. Run Stage One: validate embedding convergence
-2. If Stage One passes, run Stage Two: validate text space
-3. If both pass, explore Stage Three: topology mapping
-4. Publish findings
-
-## References
-
-- Original Library of Babel concept: Jorge Luis Borges
-- Embedding convergence: emerging research area
-- Attractor dynamics: nonlinear dynamical systems theory
-- Fragment recovery: classical textual criticism methods
-
-## License
-
-Research project. Share freely. Cite appropriately.
-
-## Questions?
-
-This is a testbed. Experiment. Validate. Report results.
-
-The hypothesis either holds or it doesn't. Data will tell.
+Both essays are retained as originally written, each with a correction block at the top.
+The Babel essay's central argument is wrong: a uniform string space cannot test a
+semantic claim. The Platonic essay's claim survives, its experimental plan did not.
 
 <!-- TAGNET README FOOTER — start -->
 

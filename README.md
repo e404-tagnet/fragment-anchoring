@@ -2,7 +2,7 @@
 <div align="center">
 
 [![License](https://img.shields.io/github/license/e404-tagnet/fragment-anchoring?color=313244&labelColor=11111b&label=License&style=flat-square)](https://github.com/e404-tagnet/fragment-anchoring/blob/main/LICENSE)
-[![Status](https://img.shields.io/badge/Status-stable-a6e3a1?labelColor=11111b&style=flat-square)](https://github.com/e404-tagnet/fragment-anchoring/pulse)
+[![Status](https://img.shields.io/badge/Status-experimental-e0af68?labelColor=11111b&style=flat-square)](https://github.com/e404-tagnet/fragment-anchoring/pulse)
 [![Version](https://img.shields.io/github/v/release/e404-tagnet/fragment-anchoring?color=313244&labelColor=11111b&label=Version&style=flat-square)](https://github.com/e404-tagnet/fragment-anchoring/releases)
 [![Repo](https://img.shields.io/badge/Repo-fragment-anchoring-94e2d5?labelColor=11111b&style=flat-square&logo=github&logoColor=94e2d5)](https://github.com/e404-tagnet/fragment-anchoring)
 [![Tagnet](https://img.shields.io/badge/By-Tagnet-89dceb?labelColor=11111b&style=flat-square&logo=tag&logoColor=89dceb)](https://tagnet.dev)
@@ -12,50 +12,166 @@
 
 # fragment-anchoring
 
-A research testbed for navigating generative text spaces with known fragments as anchors.
+A testbed for one claim: **semantic structure is not an artefact of how a model was
+trained, so a fragment you already know can act as a coordinate that locates coherent
+text you never indexed.**
 
-The rough idea: if you have a phrase or concept you are sure about, you can use it as a Bayesian constraint to bias search through an otherwise unbounded language model probability space. This repo builds the machinery to test that claim in a controlled way.
+Two experiments test it, both with controls and permutation nulls. Current status:
 
-## What lives here
+| | result |
+|---|---|
+| **Stage One** — cross-model geometric agreement | **Supported.** All 6 model pairs above chance, p = 0.001. |
+| **Stage Two** — fragment steers generation to the true continuation | **Not supported.** Right direction (+0.180), p = 0.0622, and a control beats it. |
 
-Three pieces, oldest to newest:
+Neither result is a proof. See [Limits](#limits).
 
-* `archived/` — early Library of Babel experiments, Python clones and sketches. Kept for reference but not the active work.
-* `library_of_babel_project/` — a working Flask web app around a deterministic Babel-style generator. Lets you search by text, browse by address, run snippet searches, and generate seeded pages.
-* `platonic-hypothesis/` — the current focus. A framework for testing whether semantic attractors in embedding space show up as convergent regions in generative text space too. It has embedding convergence tests, a fragment search engine, and the positioning write-ups.
+## Results
 
-The two documents worth reading first are both in `platonic-hypothesis/`:
+### Stage One: four different models share a geometry
 
-* `Positioning_Fragment_Anchoring_Library_of_Babel.md` — why the Library of Babel is a good testbed for the method.
-* `Positioning_Platonic_Representation_Hypothesis.md` — the larger claim about fixed semantic attractors and the three-stage experiment to test it.
+Models: `all-minilm` (22M params, 384d), `nomic-embed-text` (137M, 768d),
+`snowflake-arctic-embed` (335M, 1024d), `mxbai-embed-large` (335M, 1024d).
+132 concepts, 1,000 permutations per test.
+
+| pair | CKA\* | p | CKA raw | RSA | p |
+|---|---|---|---|---|---|
+| minilm ~ nomic | 0.605 | 0.001 | 0.988 | 0.468 | 0.001 |
+| minilm ~ arctic | 0.550 | 0.001 | 0.984 | 0.379 | 0.001 |
+| minilm ~ mxbai | 0.625 | 0.001 | 0.987 | 0.537 | 0.001 |
+| nomic ~ arctic | 0.547 | 0.001 | 0.997 | 0.380 | 0.001 |
+| nomic ~ mxbai | 0.668 | 0.001 | 0.997 | 0.477 | 0.001 |
+| arctic ~ mxbai | 0.617 | 0.001 | 0.998 | 0.505 | 0.001 |
+
+CKA\* is anisotropy-controlled: raw CKA is 0.98 because every model's embeddings share
+one dominant direction (mean cosine to centroid 0.54-0.89), which says nothing about
+how concepts are arranged. Centred CKA is the number that answers the question.
+
+Controls, which must pass before any pair above is interpretable:
+
+| control | expectation | measured |
+|---|---|---|
+| same space vs random rotation | CKA = 1.0 | **1.0000** |
+| same pair, raw cosine | the old metric: ~0 | **-0.0159** |
+| two independent random spaces | CKA ≈ 0 | **0.007** |
+
+### Stage Two: a fragment does not beat its controls
+
+Generator `cogito:8b`, temperature 0.9, scorer `nomic-embed-text`. Eight KJV passages
+fetched from bible-api.com; anchor = first 8 words, true continuation = next 40 held
+out. 3 samples per condition per passage.
+
+| condition | n | similarity to truth | discrimination | lexical F1 |
+|---|---|---|---|---|
+| anchored | 21 | 0.758 | 0.905 | 0.380 |
+| random_anchor (control) | 21 | 0.577 | 0.000 | 0.048 |
+| topic_only (control) | 21 | **0.824** | 0.810 | **0.572** |
+
+* **anchored vs control fragment: +0.180, p = 0.0622, n = 7.** Right direction,
+  below significance. The attainable floor at n=7 is 0.0078, so this is a real
+  failure to reach significance, not a flooring artefact.
+* **`random_anchor` discrimination = 0.000 is a manipulation check, not evidence.**
+  That condition is fed a different passage's fragment, so its output is engineered
+  to land near the decoy. It proves the prompt does something. Nothing more.
+* **`topic_only` beats anchoring.** It scores 0.824 to 0.758 on similarity and
+  0.572 to 0.380 on F1. The reason is a design flaw: `topic` is the book name
+  (`Genesis`, `John`), which is itself an index into the model's memory. Naming John
+  retrieves John 1:1 harder than quoting its opening fragment does.
+
+**Verdict: the anchoring claim is not supported by this run.** It needs more passages
+for power and a neutral topic label before any comparison with `topic_only` means
+anything.
+
+## Layout
+
+```
+babel_core.py                    # invertible 29**3200-page text store (demo, not evidence)
+tests/test_core.py               # 16 tests: round-trip + metric invariants
+requirements.txt
+
+platonic-hypothesis/
+  config.py                      # models, concepts, passages, controls
+  app.py                          # minimal web front end (inline templates)
+  embeddings/
+    models.py                    # real Ollama embedding models
+    metrics.py                   # unbiased CKA, RSA, permutation nulls, controls
+    convergence_test.py          # Stage One
+  fragment_anchoring/
+    anchoring.py                 # Stage Two
+  experiments/stage_runner.py    # orchestrator
+  data/fetch_passages.py         # ground truth from bible-api.com, with source URLs
+  data/passages.json             # fetched KJV text
+  fragment-search-workbook.md    # the manual method, still the honest description
+  Positioning_*.md               # original framing, with correction blocks
+
+library_of_babel_project/        # Babel demo web app
+archived/                        # early sketches, kept for reference
+```
 
 ## Quick start
 
-If you just want to play with the Library of Babel web app:
-
 ```bash
-cd library_of_babel_project
-pip install flask
-python app.py
-```
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+ollama pull all-minilm && ollama pull nomic-embed-text
+ollama pull snowflake-arctic-embed && ollama pull mxbai-embed-large
+ollama pull cogito:8b
 
-Then open `http://127.0.0.1:5000`.
+python3 -m unittest discover -s tests -v      # 16 tests, no models needed
 
-If you want to run the current experiments:
-
-```bash
 cd platonic-hypothesis
-pip install -r requirements.txt
-python experiments/stage_runner.py
+python3 experiments/stage_runner.py --stage 1          # ~45s
+python3 data/fetch_passages.py                         # refresh ground truth
+python3 experiments/stage_runner.py --stage 2          # ~9 min
+python3 app.py                                         # web front end
+
+cd ../library_of_babel_project && python3 app.py       # Babel demo
 ```
 
-## The claim in one sentence
+## The Babel part, and why it is not the experiment
 
-Coherent text and coherent representations may cluster in narrow regions of their respective spaces. Known fragments give us coordinates for finding those regions.
+Babel is a uniform enumeration of strings. On a 3,200-character page the chance of any
+phrase of length *k* appearing is 29^-k — about 10^-35 for an 8-word fragment. There is
+no signal to find, so no experiment on Babel can confirm or refute anything about
+semantics. Once the encoding is fixed so `browse(search(x))` really returns a page
+containing *x*, search is arithmetic: text in, text out. That proves the encoder works,
+which is worth having (`babel_core.py` does, verified by tests) and is not evidence.
 
-## Status
+The generative space that can answer the question is an autoregressive model. That is
+what Stage Two uses.
 
-This is a work in progress. Stage One (embedding convergence) and Stage Two (fragment anchoring in the Library) are partially implemented. Stage Three (topology mapping) is still mostly a plan.
+## What was wrong before
+
+This repo previously shipped code that could not produce a valid result. Fixed:
+
+* The four "radically different models" were one model (`nomic-embed-text`) multiplied
+  by four random orthogonal matrices. Cosine between two rotations of one vector is
+  noise, so the harness reported "no convergence" regardless of the truth.
+* CKA must use the unbiased estimator. The biased one scores 0.74 between two
+  *independent* random spaces at n=132/d=384 and 0.89 at d=1024 — it would have made
+  every pair look converged, and permuted labels also scored 0.75.
+* Raw cross-model cosine is the wrong metric. Same space vs a rotation: cosine -0.016,
+  CKA 1.000.
+* Babel was capped at 262 billion pages (≈29^7.8), so only ~7 characters were encodable
+  and `browse(search(x))` never returned `x`. `abc` and `hello world` both failed.
+* `search_by_content()` returned a `str` that `search.py` unpacked as a 2-tuple, so Stage
+  Two always raised and always found 0 candidates — while exiting 0.
+* `convergence_passed` stored a `numpy.bool_`, so `json.dump` raised before results were
+  ever saved.
+* `library_of_babel_project/library_of_babel_core.py` had a `SyntaxError` (unterminated
+  f-string at line 74) in the committed file.
+* Three divergent copies of the core module, with different alphabets and hexagon counts.
+* `requirements.txt` omitted `requests` and pinned `numpy==1.24.3`, unbuildable past
+  Python 3.11.
+
+## Limits
+
+* Cross-model agreement cannot be separated from shared training data in this design.
+  It needs models trained on disjoint corpora to make the "convergent structure" reading
+  stick.
+* 132 single-word concepts is a small stimulus set. CKA at n=132 has high variance.
+* Stage Two is underpowered (7 passages) and its topic control leaks the source name.
+* Stage Two measures recall of a famous text. A model that has memorised the KJV will
+  score well here in a way that says nothing about navigating a space it has not seen.
+* `cogito:8b` on CPU: ~8s per generation. Larger runs need real hardware.
 
 ## License
 

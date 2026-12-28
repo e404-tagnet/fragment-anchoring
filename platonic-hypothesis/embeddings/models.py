@@ -1,95 +1,82 @@
-"""Embedding model definitions for Stage One convergence testing."""
+"""Embedding models for Stage One.
 
-import json
-import hashlib
-import requests
+These are genuinely different models: different architectures, parameter counts,
+embedding dimensions and training data. No random projections, no rotation
+tricks, no fake "train()" calls.
+
+Requires a local Ollama server with the models pulled:
+    ollama pull all-minilm
+    ollama pull nomic-embed-text
+    ollama pull snowflake-arctic-embed
+    ollama pull mxbai-embed-large
+"""
+
+from __future__ import annotations
+
+import os
+from typing import Dict, List
+
 import numpy as np
-from typing import Dict, List, Tuple
+import requests
+
+OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 
 
-OLLAMA_URL = "http://127.0.0.1:11434/api/embed"
-OLLAMA_MODEL = "nomic-embed-text"
+class OllamaEmbeddingModel:
+    """An embedding model served by Ollama. Stateless apart from its cache."""
 
-
-def _ollama_embed_batch(texts: List[str]) -> Dict[str, np.ndarray]:
-    """Fetch embeddings from a local Ollama model."""
-    try:
-        resp = requests.post(
-            OLLAMA_URL,
-            json={"model": OLLAMA_MODEL, "input": texts},
-            timeout=60,
-        )
-        resp.raise_for_status()
-        data = resp.json()
-        vectors = data.get("embeddings", [])
-        if not vectors:
-            raise RuntimeError(f"Ollama returned no embeddings: {data}")
-        return {text: np.array(vec, dtype=np.float32) for text, vec in zip(texts, vectors)}
-    except Exception as exc:
-        raise RuntimeError(f"Ollama embedding call failed: {exc}") from exc
-
-
-class BaseEmbeddingModel:
-    """Base class for embedding models."""
-
-    def __init__(self, name: str, embedding_dim: int = 768):
+    def __init__(self, name: str, model: str, timeout: int = 120):
         self.name = name
-        self.embedding_dim = embedding_dim
-        self.embeddings = {}
-        self.is_trained = False
-
-    def train(self, corpus: List[str], epochs: int = 10):
-        """Train the embedding model (simplified for testing)."""
-        raise NotImplementedError
-
-    def embed(self, text: str) -> np.ndarray:
-        """Embed text as a vector."""
-        raise NotImplementedError
-
-    def embed_concepts(self, concepts: List[str]) -> Dict[str, np.ndarray]:
-        """Embed a list of concepts."""
-        return {concept: self.embed(concept) for concept in concepts}
-
-
-class OllamaEmbeddings(BaseEmbeddingModel):
-    """Real embedding model backed by a local Ollama instance."""
-
-    def __init__(self, name: str = "ollama_nomic", model: str = OLLAMA_MODEL, embedding_dim: int = 768, projection_seed: int = 42):
-        super().__init__(name, embedding_dim)
         self.model = model
-        rng = np.random.default_rng(projection_seed)
-        self.projection = rng.standard_normal((embedding_dim, embedding_dim))
-        # Orthogonalise roughly via QR so each model is a different rotation/projection
-        q, _ = np.linalg.qr(self.projection)
-        self.projection = q
+        self.timeout = timeout
+        self._cache: Dict[str, np.ndarray] = {}
+        self.dim: int | None = None
 
-    def _project(self, vec: np.ndarray) -> np.ndarray:
-        return (self.projection @ vec).astype(np.float32)
-
-    def train(self, corpus: List[str], epochs: int = 10):
-        """Warm the cache by embedding the corpus once."""
-        self.embeddings = _ollama_embed_batch(list(set(corpus)))
-        self.is_trained = True
+    def embed_batch(self, texts: List[str]) -> np.ndarray:
+        missing = [t for t in dict.fromkeys(texts) if t not in self._cache]
+        if missing:
+            try:
+                resp = requests.post(
+                    f"{OLLAMA_URL}/api/embed",
+                    json={"model": self.model, "input": missing},
+                    timeout=self.timeout,
+                )
+                resp.raise_for_status()
+            except requests.RequestException as exc:
+                raise RuntimeError(f"{self.name} ({self.model}): ollama call failed: {exc}") from exc
+            vectors = resp.json().get("embeddings") or []
+            if len(vectors) != len(missing):
+                raise RuntimeError(
+                    f"{self.name} ({self.model}): expected {len(missing)} vectors, got {len(vectors)}"
+                )
+            for text, vec in zip(missing, vectors):
+                self._cache[text] = np.asarray(vec, dtype=np.float64)
+        if self.dim is None:
+            self.dim = len(next(iter(self._cache.values())))
+        return np.vstack([self._cache[t] for t in texts])
 
     def embed(self, text: str) -> np.ndarray:
-        if text not in self.embeddings:
-            self.embeddings.update(_ollama_embed_batch([text]))
-        return self._project(self.embeddings[text])
+        return self.embed_batch([text])[0]
+
+    def __repr__(self) -> str:
+        return f"OllamaEmbeddingModel({self.name!r}, {self.model!r}, dim={self.dim})"
 
 
-def create_model(model_type: str, embedding_dim: int = 768) -> BaseEmbeddingModel:
-    """Factory function to create embedding models."""
-    # All variants currently use the same local Ollama model. Once additional
-    # embedding models are pulled (e.g. all-minilm, mxbai-embed), map them here.
-    # Different projection seeds make the four variants structurally distinct
-    # while sharing the same real semantic backbone.
-    variants = {
-        "transformer": ("transformer_nomic", 42),
-        "cnn": ("cnn_nomic", 123),
-        "language_model": ("lm_nomic", 456),
-        "reduction": ("reduction_nomic", 789),
-    }
-    if model_type not in variants:
-        raise ValueError(f"Unknown model type: {model_type}")
-    name, seed = variants[model_type]
-    return OllamaEmbeddings(name, OLLAMA_MODEL, embedding_dim, projection_seed=seed)
+def build_models(specs: Dict[str, dict]) -> Dict[str, OllamaEmbeddingModel]:
+    """Build models from config. Specs map a label to {"model": "<ollama name>"}."""
+    models = {}
+    for label, spec in specs.items():
+        if spec.get("enabled", True) is False:
+            continue
+        models[label] = OllamaEmbeddingModel(label, spec["model"])
+    if len(models) < 2:
+        raise RuntimeError("need at least two models to test convergence")
+    return models
+
+
+def available_models() -> List[str]:
+    """Names of embedding models currently served by Ollama."""
+    resp = requests.get(f"{OLLAMA_URL}/api/tags", timeout=10)
+    resp.raise_for_status()
+    names = [m["name"] for m in resp.json().get("models", [])]
+    return [n for n in names if any(k in n for k in ("embed", "minilm", "bge", "e5", "gte"))]

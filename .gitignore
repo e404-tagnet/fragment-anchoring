@@ -9,10 +9,15 @@ __pycache__/
 dist/
 build/
 
+# Environments
+.venv/
+venv/
+
 # Flask / runtime
 tmp/
 *.log
 .env
+library_page.txt
 
 # Editor and OS noise
 .vscode/
@@ -26,3 +31,6 @@ tmp/
 *.tmp
 experiment_logs/
 *.xlsx
+
+# Keep the fetched ground-truth data - it is reproducible but small and useful
+!platonic-hypothesis/data/passages.json

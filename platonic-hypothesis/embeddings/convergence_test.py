@@ -1,208 +1,197 @@
-"""Stage One: Embedding convergence testing."""
+"""Stage One: do different embedding models share a geometry?
+
+For every pair of real models, measure linear CKA and RSA of their concept
+representations, each against a permutation null. Then run two controls that the
+experiment is only meaningful in the presence of:
+
+* ``rotation_control`` — a space versus a random orthogonal rotation of itself.
+  CKA must be 1.0. Raw cross-model cosine on the same pair is ~0, which is why
+  raw cosine is the wrong metric and why the previous harness reported
+  "no convergence" as an artifact.
+* ``random_control`` — two independent Gaussian spaces. CKA must be near 0.
+
+Output is JSON-serialisable and contains no numpy scalar types.
+"""
+
+from __future__ import annotations
 
 import json
-import numpy as np
-from typing import Dict, List, Tuple
-from datetime import datetime
-from pathlib import Path
-from .models import create_model, BaseEmbeddingModel
 import sys
-sys.path.insert(0, str(Path(__file__).parent.parent))
+from datetime import datetime, timezone
+from itertools import combinations
+from pathlib import Path
+from typing import Dict, List
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 from config import STAGE_ONE_CONFIG
+from embeddings import metrics
+from embeddings.models import build_models
+
+
+def _f(x):
+    """Convert numpy scalars to plain Python floats."""
+    return None if x is None else float(x)
 
 
 class ConvergenceTest:
-    """Tests whether different embedding models converge on the same attractors."""
-    
-    def __init__(self, config: Dict = None):
+    def __init__(self, config: Dict | None = None):
         self.config = config or STAGE_ONE_CONFIG
-        self.models: Dict[str, BaseEmbeddingModel] = {}
-        self.concept_embeddings: Dict[str, Dict[str, np.ndarray]] = {}
-        self.convergence_matrix = None
-        self.results = {}
-        self.timestamp = datetime.now().isoformat()
-    
+        self.models = {}
+        self.embeddings: Dict[str, np.ndarray] = {}
+        self.results: Dict = {}
+        self.timestamp = datetime.now(timezone.utc).isoformat()
+
+    # -- data ------------------------------------------------------------- #
     def setup_models(self) -> None:
-        """Initialize all models."""
-        print("Setting up models...")
-        for model_name, model_config in self.config["models"].items():
-            model = create_model(
-                model_config["type"],
-                model_config["embedding_dim"]
-            )
-            self.models[model_name] = model
-            print(f"  Created {model_name}")
-    
-    def train_models(self, corpus: List[str] = None) -> None:
-        """Train all models."""
-        if corpus is None:
-            corpus = self.config["canonical_concepts"]
-        
-        print(f"Training {len(self.models)} models on {len(corpus)} concepts...")
-        for model_name, model in self.models.items():
-            epochs = self.config["models"][model_name].get("epochs", 10)
-            model.train(corpus, epochs=epochs)
-            print(f"  Trained {model_name}")
-    
+        print("Building models...")
+        self.models = build_models(self.config["models"])
+        for label, model in self.models.items():
+            print(f"  {label}: {model.model}")
+
     def embed_concepts(self) -> None:
-        """Embed canonical concepts in all models."""
-        print("Embedding concepts...")
-        concepts = self.config["canonical_concepts"]
-        for model_name, model in self.models.items():
-            self.concept_embeddings[model_name] = model.embed_concepts(concepts)
-            print(f"  Embedded {len(concepts)} concepts in {model_name}")
-    
-    def compute_convergence_matrix(self) -> np.ndarray:
-        """Compute pairwise cosine similarity between model embeddings."""
-        concepts = self.config["canonical_concepts"]
-        model_names = list(self.models.keys())
-        n_models = len(model_names)
-        
-        convergence = np.zeros((n_models, n_models, len(concepts)))
-        
-        for i, model1 in enumerate(model_names):
-            for j, model2 in enumerate(model_names):
-                for k, concept in enumerate(concepts):
-                    vec1 = self.concept_embeddings[model1][concept]
-                    vec2 = self.concept_embeddings[model2][concept]
-                    similarity = np.dot(vec1, vec2) / (
-                        np.linalg.norm(vec1) * np.linalg.norm(vec2) + 1e-8
-                    )
-                    convergence[i, j, k] = similarity
-        
-        self.convergence_matrix = convergence
-        return convergence
-    
-    def compute_metrics(self) -> Dict:
-        """Compute convergence metrics."""
-        if self.convergence_matrix is None:
-            raise ValueError("Run compute_convergence_matrix first")
-        
-        concepts = self.config["canonical_concepts"]
-        model_names = list(self.models.keys())
-        metrics = {}
-        
-        # Mean pairwise similarity (excluding diagonal)
-        similarities = []
-        for i in range(len(model_names)):
-            for j in range(i + 1, len(model_names)):
-                for k in range(len(concepts)):
-                    similarities.append(self.convergence_matrix[i, j, k])
-        
-        mean_similarity = np.mean(similarities)
-        std_similarity = np.std(similarities)
-        min_similarity = np.min(similarities)
-        max_similarity = np.max(similarities)
-        
-        metrics["mean_pairwise_similarity"] = float(mean_similarity)
-        metrics["std_pairwise_similarity"] = float(std_similarity)
-        metrics["min_similarity"] = float(min_similarity)
-        metrics["max_similarity"] = float(max_similarity)
-        
-        # Check threshold
-        threshold = self.config["convergence_threshold"]
-        passed = mean_similarity >= threshold
-        metrics["convergence_passed"] = passed
-        metrics["threshold"] = threshold
-        
-        # Outlier analysis
-        outliers = sum(1 for s in similarities if s < 0.7)
-        metrics["outliers_below_0.7"] = outliers
-        metrics["outlier_percentage"] = (outliers / len(similarities)) * 100
-        
-        self.results = metrics
-        return metrics
-    
-    def compute_domain_convergence(self) -> Dict:
-        """Compute convergence within semantic domains."""
-        domains = {
-            "animals": ["dog", "cat"],
-            "spatial": ["house", "tree", "mountain", "river", "door"],
-            "temporal": ["time", "begin", "end", "continue"],
-            "emotional": ["love", "hate", "happy", "sad"],
-            "abstract": ["truth", "lie", "good", "evil"],
-        }
-        
-        domain_metrics = {}
-        for domain, words in domains.items():
-            if all(w in self.config["canonical_concepts"] for w in words):
-                sims = []
-                model_names = list(self.models.keys())
-                for i in range(len(model_names)):
-                    for j in range(i + 1, len(model_names)):
-                        for word in words:
-                            idx = self.config["canonical_concepts"].index(word)
-                            sims.append(self.convergence_matrix[i, j, idx])
-                
-                domain_metrics[domain] = {
-                    "mean_similarity": float(np.mean(sims)),
-                    "std_similarity": float(np.std(sims)),
-                }
-        
-        return domain_metrics
-    
+        concepts = self.config["concepts"]
+        print(f"\nEmbedding {len(concepts)} concepts in {len(self.models)} models...")
+        for label, model in self.models.items():
+            self.embeddings[label] = model.embed_batch(concepts)
+            print(f"  {label}: shape {self.embeddings[label].shape}")
+
+    # -- analysis --------------------------------------------------------- #
     def run(self) -> Dict:
-        """Execute full convergence test."""
-        print("\n=== Stage One: Embedding Convergence Test ===\n")
-        
+        print("\n=== Stage One: cross-model representational convergence ===\n")
         self.setup_models()
-        self.train_models()
         self.embed_concepts()
-        self.compute_convergence_matrix()
-        
-        print("\nComputing metrics...")
-        metrics = self.compute_metrics()
-        domain_metrics = self.compute_domain_convergence()
-        
-        results = {
-            "timestamp": self.timestamp,
-            "metrics": metrics,
-            "domain_convergence": domain_metrics,
-            "models": list(self.models.keys()),
-            "n_concepts": len(self.config["canonical_concepts"]),
+
+        n_perm = self.config.get("n_permutations", 1000)
+        labels = list(self.embeddings)
+        concepts = self.config["concepts"]
+
+        print(f"\nComparing {len(labels)} models pairwise ({n_perm} permutations each)...")
+        models_info = {}
+        for label in labels:
+            models_info[label] = {
+                "ollama_model": self.models[label].model,
+                "dim": int(self.embeddings[label].shape[1]),
+                "anisotropy": metrics.anisotropy(self.embeddings[label]),
+            }
+            print(f"  {label}: dim={models_info[label]['dim']} "
+                  f"anisotropy={models_info[label]['anisotropy']:.3f}")
+
+        print()
+        pairs = {}
+        for a, b in combinations(labels, 2):
+            result = metrics.compare(self.embeddings[a], self.embeddings[b], n_perm)
+            pairs[f"{a}~{b}"] = result
+            print(f"  {a:8s} ~ {b:8s} CKA*={result['cka_centered']['observed']:.3f} "
+                  f"(p={result['cka_centered']['p_value']:.4f})  "
+                  f"CKA_raw={result['cka_raw']['observed']:.3f}  "
+                  f"RSA={result['rsa']['observed']:.3f} (p={result['rsa']['p_value']:.4f})")
+        print("  * CKA* = anisotropy-controlled (primary metric)")
+
+        print("\nControls...")
+        first = self.embeddings[labels[0]]
+        rot = metrics.rotation_control(first, seed=0)
+        rnd = metrics.random_control(len(concepts), first.shape[1], seed=0)
+        rnd_centered = metrics.random_control(len(concepts), first.shape[1], seed=0, centered=True)
+        print(f"  rotation:        CKA={rot['cka']:.4f} (must be 1.0), "
+              f"raw cosine={rot['raw_cosine']:.4f} (the old metric: ~0)")
+        print(f"  random raw:      CKA={rnd['mean']:.4f} +/- {rnd['std']:.4f} (must be ~0)")
+        print(f"  random centred:  CKA={rnd_centered['mean']:.4f} +/- {rnd_centered['std']:.4f} "
+              f"(max |CKA| {rnd_centered['max_abs']:.4f}, must be ~0)")
+
+        cka_values = [p["cka_centered"]["observed"] for p in pairs.values()]
+        rsa_values = [p["rsa"]["observed"] for p in pairs.values()]
+        p_values = [max(p["cka_centered"]["p_value"], p["rsa"]["p_value"]) for p in pairs.values()]
+        crit = self.config["criteria"]
+
+        verdict = {
+            "mean_cka_centered": float(np.mean(cka_values)),
+            "min_cka_centered": float(np.min(cka_values)),
+            "mean_rsa": float(np.mean(rsa_values)),
+            "min_rsa": float(np.min(rsa_values)),
+            "max_p_value": float(np.max(p_values)),
+            "all_pairs_significant": bool(np.max(p_values) < crit["alpha"]),
+            "all_pairs_cka_substantial": bool(np.min(cka_values) >= crit["cka_substantial"]),
+            "all_pairs_rsa_substantial": bool(np.min(rsa_values) >= crit["rsa_substantial"]),
+            "controls_valid": bool(rot["cka"] > 0.999 and rnd_centered["max_abs"] < 0.10),
+            "reading": "",
         }
 
-        # Ensure self.results holds the full results structure that report() expects.
-        self.results = results
-        return results
-    
+
+        if not verdict["controls_valid"]:
+            verdict["reading"] = "CONTROLS FAILED - do not interpret the pairs above."
+        elif verdict["all_pairs_significant"] and verdict["all_pairs_cka_substantial"]:
+            verdict["reading"] = ("Shared geometry supported: every model pair is well above "
+                                  "chance on both metrics.")
+        elif verdict["all_pairs_significant"]:
+            verdict["reading"] = ("Weak shared geometry: significantly above chance, but at "
+                                  "least one pair falls below the substantial threshold.")
+        else:
+            verdict["reading"] = "No shared geometry detected at alpha."
+
+        self.results = {
+            "timestamp": self.timestamp,
+            "n_concepts": len(concepts),
+            "models": models_info,
+
+            "pairs": pairs,
+            "controls": {
+                "rotation_cka": _f(rot["cka"]),
+                "rotation_raw_cosine": _f(rot["raw_cosine"]),
+                "random_cka_raw": _f(rnd["mean"]),
+                "random_cka_centered": _f(rnd_centered["mean"]),
+                "random_cka_centered_max_abs": _f(rnd_centered["max_abs"]),
+            },
+
+
+            "verdict": verdict,
+            "criteria": crit,
+            "n_permutations": n_perm,
+        }
+        return self.results
+
+    # -- output ----------------------------------------------------------- #
     def save_results(self, output_dir: str = "experiment_logs") -> str:
-        """Save results to JSON file."""
-        output_path = Path(output_dir)
-        output_path.mkdir(exist_ok=True)
-        
-        filename = output_path / f"stage_one_results_{self.timestamp.replace(':', '-')}.json"
-        with open(filename, "w") as f:
-            json.dump(self.results, f, indent=2)
-        
+        path = Path(output_dir)
+        path.mkdir(parents=True, exist_ok=True)
+        stamp = self.timestamp.replace(":", "-")
+        filename = path / f"stage_one_{stamp}.json"
+        filename.write_text(json.dumps(self.results, indent=2, default=float))
         return str(filename)
-    
+
     def report(self) -> str:
-        """Generate human-readable report."""
         if not self.results:
-            return "No results to report. Run the test first."
-        
-        report = []
-        report.append("=== Convergence Test Results ===\n")
-        
-        metrics = self.results.get("metrics", {})
-        report.append(f"Mean Pairwise Similarity: {metrics.get('mean_pairwise_similarity', 0):.4f}")
-        report.append(f"Std Pairwise Similarity: {metrics.get('std_pairwise_similarity', 0):.4f}")
-        report.append(f"Min Similarity: {metrics.get('min_similarity', 0):.4f}")
-        report.append(f"Max Similarity: {metrics.get('max_similarity', 0):.4f}")
-        report.append(f"Convergence Threshold: {metrics.get('threshold', 0):.4f}")
-        report.append(f"Threshold Passed: {metrics.get('convergence_passed', False)}\n")
-        
-        report.append(f"Outliers Below 0.7: {metrics.get('outliers_below_0.7', 0)}")
-        report.append(f"Outlier Percentage: {metrics.get('outlier_percentage', 0):.2f}%\n")
-        
-        domain_metrics = self.results.get("domain_convergence", {})
-        if domain_metrics:
-            report.append("Domain-Specific Convergence:")
-            for domain, values in domain_metrics.items():
-                report.append(
-                    f"  {domain}: {values['mean_similarity']:.4f} "
-                    f"(+/- {values['std_similarity']:.4f})"
-                )
-        
-        return "\n".join(report)
+            return "No results. Run the test first."
+        r = self.results
+        v = r["verdict"]
+        lines = ["=== Stage One: cross-model representational convergence ===", ""]
+        lines.append(f"concepts: {r['n_concepts']}   permutations: {r['n_permutations']}")
+        for label, info in r["models"].items():
+            lines.append(f"  {label:8s} {info['ollama_model']:28s} dim={info['dim']:5d} "
+                         f"anisotropy={info['anisotropy']:.3f}")
+        lines.append("")
+        header = (f"{'pair':22s} {'CKA*':>6s} {'p':>8s} {'CKA_raw':>8s} "
+                  f"{'RSA':>6s} {'p':>8s} {'cos':>7s}")
+        lines.append(header)
+        for name, p in r["pairs"].items():
+            cos = p["mean_raw_cosine"]
+            cos_s = f"{cos:7.3f}" if cos is not None else "   n/a "
+            lines.append(f"{name:22s} {p['cka_centered']['observed']:6.3f} "
+                         f"{p['cka_centered']['p_value']:8.4f} "
+                         f"{p['cka_raw']['observed']:8.3f} "
+                         f"{p['rsa']['observed']:6.3f} {p['rsa']['p_value']:8.4f} {cos_s}")
+        lines.append("  CKA* = anisotropy-controlled CKA (primary metric)")
+        lines.append("")
+        c = r["controls"]
+        lines.append(f"controls: rotation CKA={c['rotation_cka']:.4f} (want 1.0) with raw "
+                     f"cosine={c['rotation_raw_cosine']:.4f} on the same pair; "
+                     f"random CKA={c['random_cka_centered']:.4f} (want ~0)")
+        lines.append("")
+        lines.append(f"mean CKA* {v['mean_cka_centered']:.3f} (min {v['min_cka_centered']:.3f})   "
+                     f"mean RSA {v['mean_rsa']:.3f} (min {v['min_rsa']:.3f})   "
+                     f"max p {v['max_p_value']:.5f}")
+        lines.append(f"reading: {v['reading']}")
+        return "\n".join(lines)
+

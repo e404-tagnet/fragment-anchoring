@@ -1,5 +1,39 @@
 # Platonic Representation Hypothesis: Empirical Convergence of Semantic Attractors
 
+> **Correction, added after review. Read this before the essay below.**
+>
+> The claim survives; the experimental plan in this document did not. What
+> changed:
+>
+> * **The four "radically different models" were one model.** The previous
+>   implementation embedded every concept with `nomic-embed-text` and multiplied
+>   the result by four different random orthogonal matrices. Cosine between two
+>   random rotations of the same vector is noise, so the harness reported
+>   "convergence failed" no matter what the truth was. Stage One now uses four
+>   genuinely different models: `all-minilm` (22M), `nomic-embed-text` (137M),
+>   `snowflake-arctic-embed` (335M), `mxbai-embed-large` (335M).
+> * **Raw cross-model cosine is the wrong metric.** It collapses when a space is
+>   rotated or reflected, even if the geometry is identical. Measured here: the
+>   same space against a random rotation scores cosine -0.016 and CKA 1.000.
+>   Stage One now reports anisotropy-controlled linear CKA and RSA instead.
+> * **CKA needs the unbiased estimator.** The biased version (the common
+>   implementation) scored 0.74 between two *independent* random spaces at
+>   n=132/d=384, rising to 0.89 at d=1024. That would have made every real pair
+>   look converged. With the unbiased U-statistic the same control reads 0.007.
+> * **0.85 was invented.** A raw cosine threshold of 0.85 was never calibrated
+>   against anything. Significance is now determined by a permutation null, and
+>   effect sizes are reported with their nulls rather than gated on a magic
+>   number.
+> * **"Proves" is too strong anywhere in this document.** Cross-model geometric
+>   agreement is evidence of convergent representational structure. It is not
+>   proof of fixed points independent of training, and the current design cannot
+>   separate "shared geometry" from "shared training data".
+>
+> The essay below is retained as the original framing. See
+> `embeddings/convergence_test.py` and the results section of the README for what
+> is actually measured.
+
+
 ## Thesis
 
 Different training mechanisms converge toward the same semantic attractor regions in embedding space. This is not coincidence or approximate similarity. It is empirical proof that attractors are fixed points in the topology of semantic space, independent of the path taken to reach them. We prove this by demonstrating convergence across radically different embedding models, then validate the principle using the Library of Babel as a text-space analog.
