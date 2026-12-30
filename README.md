@@ -150,29 +150,72 @@ which is worth having (`babel_core.py` does, verified by tests) and is not evide
 The generative space that can answer the question is an autoregressive model. That is
 what Stage Two uses.
 
-## What was wrong before
+## Updates & Changes
 
-This repo previously shipped code that could not produce a valid result. Fixed:
+The repo was reviewed end to end. Before this pass the code could not produce a valid
+result — both harnesses measured nothing, and three of the four entry points crashed or
+silently returned empty. Everything below was rebuilt, and every claim was re-derived from
+a real run. Grouped by area, before → after.
 
-* The four "radically different models" were one model (`nomic-embed-text`) multiplied
-  by four random orthogonal matrices. Cosine between two rotations of one vector is
-  noise, so the harness reported "no convergence" regardless of the truth.
-* CKA must use the unbiased estimator. The biased one scores 0.74 between two
-  *independent* random spaces at n=132/d=384 and 0.89 at d=1024 — it would have made
-  every pair look converged, and permuted labels also scored 0.75.
-* Raw cross-model cosine is the wrong metric. Same space vs a rotation: cosine -0.016,
-  CKA 1.000.
-* Babel was capped at 262 billion pages (≈29^7.8), so only ~7 characters were encodable
-  and `browse(search(x))` never returned `x`. `abc` and `hello world` both failed.
-* `search_by_content()` returned a `str` that `search.py` unpacked as a 2-tuple, so Stage
-  Two always raised and always found 0 candidates — while exiting 0.
-* `convergence_passed` stored a `numpy.bool_`, so `json.dump` raised before results were
-  ever saved.
-* `library_of_babel_project/library_of_babel_core.py` had a `SyntaxError` (unterminated
-  f-string at line 74) in the committed file.
-* Three divergent copies of the core module, with different alphabets and hexagon counts.
-* `requirements.txt` omitted `requests` and pinned `numpy==1.24.3`, unbuildable past
-  Python 3.11.
+### Experiments
+
+| | before | after |
+|---|---|---|
+| Stage One models | one model (`nomic-embed-text`) multiplied by four random orthogonal matrices | four real models: `all-minilm`, `nomic-embed-text`, `snowflake-arctic-embed`, `mxbai-embed-large` |
+| Stage One metric | raw cross-model cosine | unbiased linear CKA + RSA, each with a 1000-permutation null |
+| Stage One outcome | always "no convergence", whatever the truth | CKA\* 0.547–0.668, RSA 0.379–0.537, all pairs p = 0.001 |
+| Stage Two space | the Library of Babel (uniform strings) | an autoregressive model (`cogito:8b`), which is what the workbook actually describes |
+| Stage Two design | search, score, no control | anchored vs random-anchor vs topic-only, paired permutation test |
+| Stage Two outcome | always 0 candidates | +0.180 similarity to truth, p = 0.0622, n = 7 — **not significant** |
+| Ground truth | fragments guessed inside the code | KJV fetched from bible-api.com with source URLs stored |
+
+Two metric traps found and fixed during that work, both of which would have produced false
+positives:
+
+* **The common biased CKA estimator has a large positive floor.** It scores 0.74 between
+  two *independent* random spaces at n=132/d=384, and 0.89 at d=1024. Permuted labels also
+  scored 0.75. With it, any two models would look converged. The unbiased U-statistic
+  reads 0.007 on the same control.
+* **Anisotropy inflates raw CKA to 0.98.** Every model's embeddings share one dominant
+  direction (mean cosine to own centroid 0.54–0.89). Centred CKA is 0.55–0.67 on the same
+  pairs. Raw is still printed beside it so the effect is visible.
+
+### Code
+
+* **The text store was not invertible.** The address space was capped at 262 billion
+  pages (≈29^7.8), so only about seven characters were encodable and `browse(search(x))`
+  never returned `x` — `abc` and `hello world` both failed. Now `29^3200`, bijective, and
+  asserted by tests. Two divergent copies of the module were deleted; one core lives at
+  the repo root.
+* **A `SyntaxError` was committed** in `library_of_babel_project/library_of_babel_core.py`
+  (unterminated f-string, line 74), so the "working Flask app" did not parse.
+* **Stage Two could never succeed.** `search_by_content()` returned a `str` that
+  `search.py` unpacked as a 2-tuple: it always raised, always returned 0 candidates, and
+  still exited 0. Failures now propagate and the runner exits non-zero.
+* **Results were never saved.** `convergence_passed` held a `numpy.bool_`, so `json.dump`
+  raised after the report printed.
+* **The web app referenced four templates that never existed** (`stage_one.html`,
+  `stage_two.html`, …), so every route returned 500. Rewritten with inline templates.
+* **Dependencies were unusable**: `requests` was missing entirely and `numpy==1.24.3` does
+  not build past Python 3.11.
+
+### Tests, CI and docs
+
+* **16 tests** added, covering the round-trip property that was broken and the metric
+  invariants (self/scale/rotation invariance, zero baseline on random spaces at three
+  dimensionalities, null detection). Every bug on this page would have been caught.
+* **CI** on Python 3.10 / 3.12 / 3.13: everything must compile, the store must pass its
+  selfcheck, tests must pass, both apps must import and serve, and the committed
+  `results/` JSON must keep its shape with the rotation control at 1.0.
+* **`results/`** now ships both run artifacts with commentary, so the tables can be
+  audited or re-scored without re-running anything.
+* **Docs corrected**: status badges, the concept count (150 → 132), files that were listed
+  but did not exist, an odd code fence that broke rendering, and six invented `0.85` / 85%
+  success gates in the positioning essay — each struck through with the criterion actually
+  used beside it.
+* **Housekeeping**: empty placeholder files, a committed runtime output, a `.bak` and
+  stray `__pycache__` removed.
+
 
 ## Limits
 
