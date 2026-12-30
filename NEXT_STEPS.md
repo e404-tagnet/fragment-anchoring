@@ -13,6 +13,7 @@ That is what the next three tasks buy down.
 |---|---|---|---|
 | 1 | Stage Three on real documents | **1 day** | whether the retrieval result survives real text |
 | 2 | Embedders trained on disjoint corpora | **3 days** (2 optimistic, 4 if models need to be bigger) | whether Stage One's shared geometry is real or just shared training data |
+| 2b | Count-based baseline on a *web-like* corpus | **½ day** | separates paradigm from domain in the lever test |
 | 3 | Fragment completion in weight space | **3–4 days** for the small version, **2 weeks** to scale | whether the idea transfers from text to weights |
 
 Roughly one week for 1 + 2, then 2–3 weeks for 3.
@@ -53,6 +54,13 @@ architecture and hyperparameters, and re-run the Stage One machinery.
 say "structure survives" or "it was shared diet" with a number. **Risk:** small models on
 small corpora may be too noisy to show anything, which pushes this to 4 days and possibly
 GPU hours. That risk is the reason to do it early rather than late.
+
+**Update:** the paradigm half of this is now done — the lever test added a no-gradient
+co-occurrence representation and it recovers about two thirds of the neural agreement
+(CKA\* 0.41 vs 0.61). What remains is the data half, and one confound: the count model reads
+Gutenberg books while the neural models read the web. Task 2b is the cheap fix — rebuild the
+count baseline on a web-like corpus (a web sample, or the same text the embedders saw) so
+paradigm and domain stop being entangled.
 
 ## 3. Fragment completion in weight space — 3–4 days, then 2 weeks
 
