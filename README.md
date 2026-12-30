@@ -84,7 +84,8 @@ Both experiments run with controls and permutation nulls.
 | **Stage Two** — fragment steers generation to the true continuation | **Not supported.** Right direction (+0.180), p = 0.0622, and a control beats it. |
 | **Stage Three** — fragment retrieves the right *unseen* document | **Supported.** 100% verbatim, 72.9% with most words gone, both controls at chance. |
 
-Neither result is a proof. See [Limits](#limits).
+Neither result is a proof. See [Limits](#limits). What to do next is in
+[NEXT_STEPS.md](NEXT_STEPS.md).
 
 ## Results
 
