@@ -16,7 +16,52 @@ A testbed for one claim: **semantic structure is not an artefact of how a model 
 trained, so a fragment you already know can act as a coordinate that locates coherent
 text you never indexed.**
 
-Two experiments test it, both with controls and permutation nulls. Current status:
+## TL;DR
+
+**Stage One says: yes, these models think in the same shape.**
+
+Four genuinely different embedding models — a 22M-parameter one, a 137M one, and two
+335M ones, built by different teams with different architectures and different embedding
+dimensions — were each asked to place the same 132 words (`dog`, `river`, `mother`,
+`truth`, `cold war`, …) as points in space.
+
+The surprising part is that they agree. After removing one misleading effect — every one
+of these models points its embeddings in roughly the same dominant direction, which fakes
+high agreement (raw score 0.98 versus an honest 0.55–0.67) — the agreement is still far
+above chance: **p = 0.001 on every pair**, with controls passing. Rotate one model's space
+and its similarity to itself stays 1.0, while two unrelated random spaces score about 0.0.
+So `dog` really does sit in a similar neighbourhood relative to `cat` and `wolf` in all
+four. That is real, and it is the interesting part.
+
+**What it does not say:** that this shape is a fixed fact of the universe. All four models
+learned from overlapping web text. They may agree simply because they read the same books,
+and this design cannot tell "structure inherent to meaning" apart from "shared diet". The
+strong version needs models trained on deliberately disjoint data.
+
+**Stage Two says: no, a remembered fragment is not a reliable search key.**
+
+The idea was: quote `In the beginning was the Word`, and the model should continue into the
+verse that actually follows, better than if you quote some other fragment. The fragment
+does push it in the right direction — similarity to the real continuation was 0.758 versus
+0.577 for a control fragment — but **p = 0.062** on 7 passages. That is not significant, and
+with n=7 it is genuinely "cannot tell", not "only just missed".
+
+Worse, it did **better** when given nothing but the book name: `write a passage in the style
+of the King James Bible about John` scored 0.824. Naming the book is a stronger key than
+quoting its opening words.
+
+So: quoting a fragment works a little, loses to simply naming the source, and this run is
+too small to call it either way.
+
+**Why any of this matters:** the original code could not have told you either answer. Stage
+One compared one model against a scrambled copy of itself, so it always reported failure.
+Stage Two searched a library of random letters, where the phrase you want physically cannot
+be found. Both were guaranteed to produce nothing. They now produce numbers, and the numbers
+say half the idea holds and half does not.
+
+### At a glance
+
+Both experiments run with controls and permutation nulls.
 
 | | result |
 |---|---|
