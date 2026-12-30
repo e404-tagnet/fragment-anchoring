@@ -12,6 +12,21 @@
 
 # fragment-anchoring
 
+> ## Status: archived — documented failure
+>
+> This repo was built to test one claim, and it did not establish it. It is kept as a record
+> of what was tried, what was measured, and why none of it is novel, so the same ground is
+> not walked twice. **Nothing here is a finding.** The code and artifacts remain so the claims
+> can be audited rather than believed.
+>
+> * **Reproduction, not discovery.** Stage One and the lever test re-derive published results
+>   — see [PRIOR_ART.md](PRIOR_ART.md).
+> * **The positive-looking result is over-determined.** Count-based and neural spaces agree
+>   because both factorise the same co-occurrence statistic.
+> * **The interesting experiment was never run.** It needs a different *information source*
+>   (vision, knowledge graph, human ratings), not a different algorithm.
+> * **The transferable output is method, not findings**: [LESSONS.md](LESSONS.md).
+
 A testbed for one claim: **semantic structure is not an artefact of how a model was
 trained, so a fragment you already know can act as a coordinate that locates coherent
 text you never indexed.**
@@ -98,9 +113,9 @@ Both experiments run with controls and permutation nulls.
 | **Stage Three** — fragment retrieves the right *unseen* document | **Supported.** 100% verbatim, 72.9% with most words gone, both controls at chance. |
 | **Lever test** — does a *no-gradient* representation share the geometry? | **Partly.** CKA\* 0.41 versus 0.61 neural–neural, all pairs p = 0.001. |
 
-Neither result is a proof. See [Limits](#limits). What to do next is in
-[NEXT_STEPS.md](NEXT_STEPS.md), and what is **not** new here — checked against the literature —
-is in [PRIOR_ART.md](PRIOR_ART.md).
+Neither result is a proof. See [Limits](#limits). What is **not** new here — checked against the
+literature — is in [PRIOR_ART.md](PRIOR_ART.md), and what is worth carrying forward is in
+[LESSONS.md](LESSONS.md).
 
 ## Results
 
@@ -216,12 +231,36 @@ The interesting row is `heavy` — 72.9% from a handful of disconnected words.
 Caveat: the documents are synthetic and share a template, so absolute accuracy is
 optimistic. The comparison between levels is the meaningful part.
 
+## Why this is archived
+
+Three honest reasons, in order of importance.
+
+1. **It is not novel.** Every result here maps onto published work — Huh et al. (2024) for
+   cross-model convergence, Levy & Goldberg (2014) and Bollegala et al. (2017) for the
+   counting-versus-prediction equivalence, and established IR robustness work for the
+   degradation ladder. [PRIOR_ART.md](PRIOR_ART.md) has the line-by-line accounting.
+2. **The one positive result is close to a tautology.** Count-based and neural embeddings are
+   both functions of word co-occurrence; agreement between them was over-determined before the
+   experiment ran. Varying the algorithm while holding the information source fixed cannot
+   test whether meaning has intrinsic geometry.
+3. **The claim that mattered failed.** Fragments do not steer generation toward the truth
+   (Stage Two: +0.180, p = 0.0622, n = 7, with a control scoring higher). They do work as
+   retrieval keys, which was already known.
+
+What survives is the harness and the methodological discipline, both catalogued in
+[LESSONS.md](LESSONS.md). If this is ever restarted, the starting point is a source-varied
+convergence test (text vs vision vs knowledge graph vs human ratings) with the falsifiable
+prediction that agreement tracks concreteness — concrete concepts have visual referents,
+abstract ones do not.
+
 ## Layout
 
 ```
 babel_core.py                    # invertible 29**3200-page text store (demo, not evidence)
 tests/test_core.py               # 16 tests: round-trip + metric invariants
 results/                         # the run artifacts behind every number below
+PRIOR_ART.md                     # what is already published, by experiment
+LESSONS.md                       # methodological lessons carried forward
 .github/workflows/tests.yml      # CI: parse, selfcheck, tests, app import, artifact shape
 requirements.txt
 

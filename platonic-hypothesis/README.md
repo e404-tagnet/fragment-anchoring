@@ -11,7 +11,11 @@
 
 # Platonic hypothesis: two experiments
 
-Three stages. Stage One asks whether different embedding models share a geometry. Stage Two
+> **Status: archived — documented failure.** See the [top-level README](../README.md) and
+> [PRIOR_ART.md](../PRIOR_ART.md). These stages reproduce published results and the generation
+> claim failed. Kept as a record.
+
+Three stages, all archived. Stage One asks whether different embedding models share a geometry. Stage Two
 asks whether a known fragment steers generation toward the true continuation better than a
 control. Stage Three asks whether a fragment retrieves the right document from a pool no
 model has ever seen. Headline numbers and the honest verdict live in the
