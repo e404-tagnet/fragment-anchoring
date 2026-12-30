@@ -1,0 +1,219 @@
+{
+  "timestamp": "2026-12-30T21:19:41.976834+00:00",
+  "n_concepts": 121,
+  "n_permutations": 1000,
+  "count_based": {
+    "n_tokens": 1822819,
+    "vocab_size": 4978,
+    "window": 5,
+    "dim": 300,
+    "n_concepts_requested": 124,
+    "n_concepts_covered": 121,
+    "missing_concepts": [
+      "insect",
+      "teacher",
+      "build"
+    ],
+    "n_cooccurrence_pairs": 15958680.0
+  },
+  "pairs": {
+    "count_ppmi_svd~minilm": {
+      "cka": {
+        "observed": 0.4142839830004477,
+        "null_mean": 0.020646371582561315,
+        "null_std": 0.012055577471775025,
+        "null_p95": 0.04147745192712972,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "rsa": {
+        "observed": 0.2656597148166105,
+        "null_mean": 0.00012065215811851032,
+        "null_std": 0.020630723446079986,
+        "null_p95": 0.034197477903494714,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "kind": "count~neural"
+    },
+    "count_ppmi_svd~nomic": {
+      "cka": {
+        "observed": 0.4114097089510252,
+        "null_mean": 0.024368998544480425,
+        "null_std": 0.011432363984544325,
+        "null_p95": 0.043215739964613364,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "rsa": {
+        "observed": 0.2502026758188155,
+        "null_mean": 0.0001917720189840757,
+        "null_std": 0.021337004434558132,
+        "null_p95": 0.03520163962576232,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "kind": "count~neural"
+    },
+    "count_ppmi_svd~arctic": {
+      "cka": {
+        "observed": 0.38963358646579155,
+        "null_mean": 0.018158902285275447,
+        "null_std": 0.011762274141057847,
+        "null_p95": 0.037458319677317164,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "rsa": {
+        "observed": 0.22095490968692208,
+        "null_mean": 0.00045912200526255354,
+        "null_std": 0.023804776369682198,
+        "null_p95": 0.03995768750065936,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "kind": "count~neural"
+    },
+    "count_ppmi_svd~mxbai": {
+      "cka": {
+        "observed": 0.438359238202282,
+        "null_mean": 0.020644421395630785,
+        "null_std": 0.011910377411840237,
+        "null_p95": 0.04069866987318126,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "rsa": {
+        "observed": 0.3044995027995147,
+        "null_mean": 0.0004967940731228438,
+        "null_std": 0.023547097508521953,
+        "null_p95": 0.03896428143576922,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "kind": "count~neural"
+    },
+    "minilm~nomic": {
+      "cka": {
+        "observed": 0.6064575115542346,
+        "null_mean": 0.02117213342709335,
+        "null_std": 0.0108329833111387,
+        "null_p95": 0.038293757186538276,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "rsa": {
+        "observed": 0.38806048434674884,
+        "null_mean": 0.00045335124579325804,
+        "null_std": 0.03516604647029561,
+        "null_p95": 0.0583203070134125,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "kind": "neural~neural"
+    },
+    "minilm~arctic": {
+      "cka": {
+        "observed": 0.5537898382661549,
+        "null_mean": 0.015398827807761455,
+        "null_std": 0.01149738864003157,
+        "null_p95": 0.033729056415731366,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "rsa": {
+        "observed": 0.24382455991931093,
+        "null_mean": 0.0003242294777869423,
+        "null_std": 0.04086943830449031,
+        "null_p95": 0.06986293763325355,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "kind": "neural~neural"
+    },
+    "minilm~mxbai": {
+      "cka": {
+        "observed": 0.6290587159106915,
+        "null_mean": 0.018045087194730868,
+        "null_std": 0.011566199141819306,
+        "null_p95": 0.03829618846989148,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "rsa": {
+        "observed": 0.47491272399884743,
+        "null_mean": 0.0006300724071468236,
+        "null_std": 0.03907089195450158,
+        "null_p95": 0.06331714544426174,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "kind": "neural~neural"
+    },
+    "nomic~arctic": {
+      "cka": {
+        "observed": 0.5561329157580628,
+        "null_mean": 0.01757888268512374,
+        "null_std": 0.011390574374851817,
+        "null_p95": 0.036844631397143765,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "rsa": {
+        "observed": 0.26564365245974875,
+        "null_mean": 0.0012052299696006994,
+        "null_std": 0.04688958769934539,
+        "null_p95": 0.07708947189603878,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "kind": "neural~neural"
+    },
+    "nomic~mxbai": {
+      "cka": {
+        "observed": 0.6729549566173606,
+        "null_mean": 0.020880971777707147,
+        "null_std": 0.011361980945689678,
+        "null_p95": 0.04018248848210995,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "rsa": {
+        "observed": 0.39456795468684314,
+        "null_mean": 0.0012158678438143303,
+        "null_std": 0.04157034623554015,
+        "null_p95": 0.06661746058211322,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "kind": "neural~neural"
+    },
+    "arctic~mxbai": {
+      "cka": {
+        "observed": 0.6207136157772744,
+        "null_mean": 0.014640605398029078,
+        "null_std": 0.011474671128798034,
+        "null_p95": 0.03390645635206119,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "rsa": {
+        "observed": 0.41617286216896915,
+        "null_mean": 0.0002478323783983166,
+        "null_std": 0.047973461144829074,
+        "null_p95": 0.07739793189376637,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "kind": "neural~neural"
+    }
+  },
+  "summary": {
+    "neural_neural_mean_cka": 0.6065179256472965,
+    "count_neural_mean_cka": 0.4134216291548866,
+    "neural_neural_mean_rsa": 0.36386370626341136,
+    "count_neural_mean_rsa": 0.26032920078046573,
+    "count_neural_all_significant": true
+  },
+  "reading": "The no-gradient representation recovers a substantial part of the neural geometry. Cross-model agreement is not only an artefact of similarity training; counting co-occurrences and factoring recovers it too."
+}

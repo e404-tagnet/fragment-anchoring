@@ -175,6 +175,50 @@ class TestStageThreeCorpus(unittest.TestCase):
             self.assertNotIn(doc["name"], frags["no_name"], doc["id"])
 
 
+class TestCountBased(unittest.TestCase):
+    """The no-gradient baseline used to widen the Stage One lever."""
+
+    def setUp(self):
+        sys.path.insert(0, str(REPO_ROOT / "platonic-hypothesis"))
+        from embeddings import count_based
+        self.cb = count_based
+
+    def test_tokenise_lowercases_and_splits(self):
+        self.assertEqual(self.cb.tokenise("Dog, CAT! 3 river's"), ["dog", "cat", "river's"])
+
+    def test_cooccurrence_is_symmetric(self):
+        ids = np.array([0, 1, 2, 3, 4, 0, 1])
+        C = self.cb.cooccurrence(ids, 5, window=2)
+        self.assertTrue(np.allclose(C, C.T))
+
+    def test_ppmi_is_non_negative_and_zero_where_independent(self):
+        C = np.array([[0.0, 0.0], [0.0, 0.0]])
+        self.assertTrue(np.all(self.cb.ppmi(np.array([[5.0, 5.0], [5.0, 5.0]])) >= 0))
+        # a diagonal co-occurrence matrix: same-word pairs get positive PMI, cross pairs none
+        M = self.cb.ppmi(np.array([[9.0, 0.0], [0.0, 9.0]]))
+        self.assertTrue(np.all(np.diag(M) > 0))
+        self.assertAlmostEqual(float(M[0, 1]), 0.0)
+        self.assertAlmostEqual(float(M[1, 0]), 0.0)
+
+    def test_embeddings_are_unit_norm_and_deterministic(self):
+        import tempfile, pathlib
+        text = (" ".join(["the river ran to the sea and the sea was cold"] * 60) + " " +
+                " ".join(["a dog barked at the wolf near the river bank"] * 60))
+        with tempfile.TemporaryDirectory() as td:
+            f = pathlib.Path(td) / "c.txt"; f.write_text(text)
+            a, info_a = self.cb.build_count_embeddings(
+                [f], ["river", "sea", "dog", "wolf"], vocab_size=200, dim=10)
+            b, _ = self.cb.build_count_embeddings(
+                [f], ["river", "sea", "dog", "wolf"], vocab_size=200, dim=10)
+        self.assertEqual(sorted(a), sorted(b))
+        for v in a.values():
+            self.assertAlmostEqual(float(np.linalg.norm(v)), 1.0, places=6)
+        for k in a:
+            self.assertTrue(np.allclose(a[k], b[k]))
+        self.assertGreater(info_a["n_cooccurrence_pairs"], 0)
+        self.assertLessEqual(info_a["dim"], 10)
+
+
 class TestBinomialTail(unittest.TestCase):
     def test_edges(self):
         sys.path.insert(0, str(REPO_ROOT / "platonic-hypothesis"))

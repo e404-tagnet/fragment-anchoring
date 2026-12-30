@@ -68,6 +68,19 @@ point where the bit you remember is the part everything in that subject shares.
 That resolves the apparent contradiction with Stage Two: fragments carry real identifying
 information, they just do not steer generation.
 
+**A caveat on Stage One that turned into its own experiment.** All four Stage One models are
+*embedding* models, trained with an objective that explicitly pushes similar meanings
+together, on overlapping web data, inside one architecture family. So their agreement is
+partly a restatement of what they were built to do. To widen the gap, Stage One now also
+includes a representation with no neural network and no gradient descent at all:
+co-occurrence counting, PPMI, SVD, built from 1.8M words of public-domain books.
+
+It recovers a real share of the geometry — CKA\* 0.41 against each neural model, all
+p = 0.001, versus 0.61 among the neural models themselves. Roughly two thirds of the level,
+from counting alone. So the agreement is not merely an artefact of similarity training, but
+it is not the whole story either: the neural models agree with each other substantially more
+than any of them agrees with counting.
+
 **Why any of this matters:** the original code could not have told you either answer. Stage
 One compared one model against a scrambled copy of itself, so it always reported failure.
 Stage Two searched a library of random letters, where the phrase you want physically cannot
@@ -83,6 +96,7 @@ Both experiments run with controls and permutation nulls.
 | **Stage One** — cross-model geometric agreement | **Supported.** All 6 model pairs above chance, p = 0.001. |
 | **Stage Two** — fragment steers generation to the true continuation | **Not supported.** Right direction (+0.180), p = 0.0622, and a control beats it. |
 | **Stage Three** — fragment retrieves the right *unseen* document | **Supported.** 100% verbatim, 72.9% with most words gone, both controls at chance. |
+| **Lever test** — does a *no-gradient* representation share the geometry? | **Partly.** CKA\* 0.41 versus 0.61 neural–neural, all pairs p = 0.001. |
 
 Neither result is a proof. See [Limits](#limits). What to do next is in
 [NEXT_STEPS.md](NEXT_STEPS.md).
@@ -151,6 +165,32 @@ per passage, so 21 per condition.
 for power and a neutral topic label before any comparison with `topic_only` means
 anything.
 
+### Lever test: a no-gradient representation shares most of the geometry
+
+The four Stage One models are all similarity-trained embedders, so their agreement is close
+to expected. Adding one condition from a different paradigm tests whether the geometry
+survives without any optimisation at all: co-occurrence counting → PPMI → truncated SVD,
+over 1.8M words of Project Gutenberg text, 121 concepts, no loss function, no gradient step.
+
+| pair | CKA\* | p | RSA | p |
+|---|---|---|---|---|
+| count ~ minilm | 0.414 | 0.001 | 0.266 | 0.001 |
+| count ~ nomic | 0.411 | 0.001 | 0.250 | 0.001 |
+| count ~ arctic | 0.390 | 0.001 | 0.221 | 0.001 |
+| count ~ mxbai | 0.438 | 0.001 | 0.304 | 0.001 |
+| **neural ~ neural (mean of 6)** | **0.607** | 0.001 | **0.364** | 0.001 |
+| **count ~ neural (mean of 4)** | **0.413** | 0.001 | **0.260** | 0.001 |
+
+Counting recovers about two thirds of the level of agreement, with no shared tokenizer, no
+shared training data and no optimisation. That is evidence the geometry is not purely a
+product of similarity objectives. It also shows the neural models agree with each other
+considerably more than any agrees with counting, so part of their agreement remains
+objective-specific.
+
+Caveats: the count-based model sees nineteenth-century books while the neural models see web
+text, so paradigm and domain are confounded here — the honest next step is the same baseline
+built on a web-like corpus. And the 8 multi-word concepts are excluded, leaving 121.
+
 ### Stage Three: a fragment finds an unseen document
 
 48 synthetic documents, 6 domains × 8, including near-duplicate twins that differ only in
@@ -197,6 +237,9 @@ platonic-hypothesis/
   fragment_anchoring/
     corpus.py                    # Stage Three synthetic corpus + degraded fragments
     retrieval.py                 # Stage Three
+  embeddings/count_based.py      # no-gradient baseline: co-occurrence, PPMI, SVD
+  experiments/lever_test.py      # neural vs no-gradient geometry
+  data/fetch_corpus.sh           # fetches the 1.8M-word public-domain corpus
   data/fetch_passages.py         # ground truth from bible-api.com, with source URLs
   data/passages.json             # fetched KJV text
   data/synthetic_corpus.json     # 48 unseen documents + 384 queries
@@ -216,7 +259,7 @@ ollama pull all-minilm && ollama pull nomic-embed-text
 ollama pull snowflake-arctic-embed && ollama pull mxbai-embed-large
 ollama pull cogito:8b
 
-.venv/bin/python -m unittest discover -s tests -v   # 16 tests, no models needed
+.venv/bin/python -m unittest discover -s tests -v   # 28 tests, no models needed
 
 cd platonic-hypothesis                              # use ../.venv/bin/python throughout
 ../.venv/bin/python experiments/stage_runner.py --stage 1      # ~45s

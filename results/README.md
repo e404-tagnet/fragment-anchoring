@@ -7,6 +7,7 @@ audited without pulling four embedding models and spending nine minutes of gener
 |---|---|
 | `stage_one_convergence.json` | Stage One, 4 models × 132 concepts × 6 pairs, 1000 permutations each, plus controls |
 | `stage_two_anchoring.json` | Stage Two, 7 passages × 3 conditions × 3 samples = 63 generations, with every generated text |
+| `lever_test_count_based.json` | Lever test: neural vs no-gradient geometry, 10 pairs, 1000 permutations each |
 | `stage_three_retrieval.json` | Stage Three, 48 unseen documents × 8 fragment levels = 384 queries, with the retrieved document for each |
 
 ## What these show
@@ -62,6 +63,15 @@ carry real identifying information. They do not steer a generator.
 Caveat: the documents are synthetic and share a sentence template, so absolute accuracy is
 optimistic and the twins are easier than real near-duplicates would be. The ordering between
 fragment levels is the trustworthy part.
+
+**Lever test — partly holds, and it narrows the claim.** Stage One's four models are all
+similarity-trained embedders on web text, so their agreement is close to expected. Adding a
+representation with no neural network and no gradient step (co-occurrence → PPMI → SVD, 1.8M
+words of Gutenberg) recovers CKA\* 0.41 against each neural model at p = 0.001, versus 0.61
+among the neural models themselves. So: not purely an artefact of similarity objectives, but
+the neural models agree with each other noticeably more than with counting. Paradigm and
+domain are confounded here — the count model reads nineteenth-century books, the neural
+models read the web."
 
 **Bottom line:** the premise holds at the representation level, and the fragment idea holds
 as retrieval while failing as generation. Nothing here is a proof of
