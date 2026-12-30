@@ -7,6 +7,7 @@ audited without pulling four embedding models and spending nine minutes of gener
 |---|---|
 | `stage_one_convergence.json` | Stage One, 4 models × 132 concepts × 6 pairs, 1000 permutations each, plus controls |
 | `stage_two_anchoring.json` | Stage Two, 7 passages × 3 conditions × 3 samples = 63 generations, with every generated text |
+| `stage_three_retrieval.json` | Stage Three, 48 unseen documents × 8 fragment levels = 384 queries, with the retrieved document for each |
 
 ## What these show
 
@@ -46,7 +47,24 @@ Three things must be read carefully in that file:
    is real and reproducible. It is simply not enough to beat naming the source, and not
    enough to clear significance at this sample size.
 
-**Bottom line:** one stage supports the premise, one does not. Nothing here is a proof of
+**Stage Three — holds, as retrieval.** On 48 documents no model has seen, a fragment finds
+the right one 100% of the time at verbatim, paraphrase and scrambled word order, 97.9% with
+the proper noun removed, and 72.9% from only scattered content words. Two controls sit
+exactly on the 12.5% within-domain chance rate: the bare topic label, and a phrase identical
+across the whole domain. That the controls land exactly on chance is the evidence the task
+is not trivially solvable — a fragment that only names the subject cannot separate a
+document from its near-duplicate twin.
+
+Why this does not contradict Stage Two: Stage Two measured *generation* on a text every
+model has memorised; Stage Three measures *retrieval* on text no model has seen. Fragments
+carry real identifying information. They do not steer a generator.
+
+Caveat: the documents are synthetic and share a sentence template, so absolute accuracy is
+optimistic and the twins are easier than real near-duplicates would be. The ordering between
+fragment levels is the trustworthy part.
+
+**Bottom line:** the premise holds at the representation level, and the fragment idea holds
+as retrieval while failing as generation. Nothing here is a proof of
 anything, and the Stage Two result needs more passages and a non-leaking control before it
 can be called either way.
 

@@ -3,6 +3,7 @@
     python3 experiments/stage_runner.py            # both stages
     python3 experiments/stage_runner.py --stage 1  # convergence only
     python3 experiments/stage_runner.py --stage 2  # anchoring only
+    python3 experiments/stage_runner.py --stage 3  # retrieval only
 
 Failures propagate: the process exits non-zero if a stage raises, instead of
 printing a tidy summary and exiting 0 the way the previous version did.
@@ -19,9 +20,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from config import STAGE_ONE_CONFIG, STAGE_TWO_CONFIG
+from config import STAGE_ONE_CONFIG, STAGE_THREE_CONFIG, STAGE_TWO_CONFIG
 from embeddings.convergence_test import ConvergenceTest
 from fragment_anchoring.anchoring import FragmentAnchoringTest
+from fragment_anchoring.retrieval import FragmentRetrievalTest
 
 
 class PlatonicHypothesisRunner:
@@ -59,6 +61,20 @@ class PlatonicHypothesisRunner:
         self.results["stage_two_file"] = path
         return results
 
+    def run_stage_three(self) -> dict:
+        print("\n" + "=" * 66)
+        print("STAGE THREE: fragment as a retrieval key on unseen documents")
+        print("=" * 66)
+        test = FragmentRetrievalTest(STAGE_THREE_CONFIG)
+        results = test.run()
+        print()
+        print(test.report())
+        path = test.save_results(str(self.output_dir))
+        print(f"\nresults saved: {path}")
+        self.results["stage_three"] = results
+        self.results["stage_three_file"] = path
+        return results
+
     def run_all(self, max_passages: int | None = None) -> dict:
         self.run_stage_one()
         self.run_stage_two(max_passages=max_passages)
@@ -81,7 +97,7 @@ class PlatonicHypothesisRunner:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Run the Platonic-hypothesis experiments")
-    parser.add_argument("--stage", type=int, choices=[1, 2], help="run one stage only")
+    parser.add_argument("--stage", type=int, choices=[1, 2, 3], help="run one stage only")
     parser.add_argument("--output-dir", default="experiment_logs")
     parser.add_argument("--max-passages", type=int, default=None,
                         help="limit Stage Two passages (quick runs)")
@@ -93,6 +109,8 @@ def main(argv=None) -> int:
             runner.run_stage_one()
         elif args.stage == 2:
             runner.run_stage_two(max_passages=args.max_passages)
+        elif args.stage == 3:
+            runner.run_stage_three()
         else:
             runner.run_all(max_passages=args.max_passages)
     except Exception:

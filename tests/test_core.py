@@ -117,5 +117,74 @@ class TestMetrics(unittest.TestCase):
         self.assertLess(result["p_value"], 0.05)
 
 
+class TestStageThreeCorpus(unittest.TestCase):
+    """The synthetic corpus and its query levels, which Stage Three depends on."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(REPO_ROOT / "platonic-hypothesis"))
+        from fragment_anchoring import corpus
+        cls.corpus = corpus
+        cls.docs = corpus.build_corpus()
+        cls.queries = corpus.build_queries(cls.docs)
+
+    def test_corpus_is_deterministic(self):
+        again = self.corpus.build_corpus()
+        self.assertEqual([d["text"] for d in self.docs], [d["text"] for d in again])
+
+    def test_shape(self):
+        self.assertEqual(len(self.docs), 48)
+        self.assertEqual(len({d["domain"] for d in self.docs}), 6)
+        counts = {}
+        for d in self.docs:
+            counts[d["domain"]] = counts.get(d["domain"], 0) + 1
+        self.assertEqual(set(counts.values()), {8})
+        self.assertEqual(len(self.queries), 48 * len(self.corpus.FRAGMENT_LEVELS))
+
+    def test_twins_are_near_duplicates_not_copies(self):
+        by_id = {d["id"]: d for d in self.docs}
+        for doc in self.docs:
+            if not doc["id"].endswith("t"):
+                twin = by_id[doc["id"] + "t"]
+                self.assertEqual(twin["domain"], doc["domain"])
+                self.assertNotEqual(twin["text"], doc["text"])
+                self.assertNotEqual(twin["name"], doc["name"])
+
+    def test_no_doubled_articles(self):
+        # regression: frames supplied "a" and PARTS also began with "a"
+        for doc in self.docs:
+            self.assertNotIn(" a a ", doc["text"], doc["id"])
+
+    def test_shared_fact_is_identical_within_domain_and_unique_across(self):
+        fracs = {}
+        for doc in self.docs:
+            frags = self.corpus.make_fragments(doc)
+            fracs.setdefault(doc["domain"], set()).add(frags["shared_fact"])
+        for domain, values in fracs.items():
+            self.assertEqual(len(values), 1, f"{domain} shared_fact not constant")
+        self.assertEqual(len({next(iter(v)) for v in fracs.values()}), 6)
+
+    def test_reordering_actually_reorders(self):
+        for doc in self.docs[:8]:
+            frags = self.corpus.make_fragments(doc)
+            self.assertNotEqual(frags["reordered"], frags["verbatim"], doc["id"])
+
+    def test_no_name_level_drops_the_name(self):
+        for doc in self.docs[:8]:
+            frags = self.corpus.make_fragments(doc)
+            self.assertNotIn(doc["name"], frags["no_name"], doc["id"])
+
+
+class TestBinomialTail(unittest.TestCase):
+    def test_edges(self):
+        sys.path.insert(0, str(REPO_ROOT / "platonic-hypothesis"))
+        from fragment_anchoring.retrieval import binomial_tail
+        self.assertEqual(binomial_tail(0, 10, 0.5), 1.0)
+        self.assertAlmostEqual(binomial_tail(10, 10, 0.5), 0.5 ** 10, places=12)
+        self.assertAlmostEqual(binomial_tail(5, 10, 0.5), 0.623046875, places=9)
+        # all successes at chance level is maximally surprising
+        self.assertLess(binomial_tail(48, 48, 0.125), 1e-40)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

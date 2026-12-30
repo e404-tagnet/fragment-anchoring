@@ -75,6 +75,16 @@ STAGE_TWO_CONFIG = {
 }
 
 # --------------------------------------------------------------------------- #
+# Stage Three: fragment as a retrieval key on unseen documents
+# --------------------------------------------------------------------------- #
+STAGE_THREE_CONFIG = {
+    "corpus": "data/synthetic_corpus.json",
+    "scorer_model": "nomic-embed-text:latest",
+    "note": ("24 synthetic documents, 6 domains x 4. Topic label narrows to 4, so the "
+             "topic-only baseline ceiling is 25% within domain."),
+}
+
+# --------------------------------------------------------------------------- #
 # Library of Babel demo app
 # --------------------------------------------------------------------------- #
 BABEL_CONFIG = {

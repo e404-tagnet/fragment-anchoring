@@ -53,11 +53,26 @@ quoting its opening words.
 So: quoting a fragment works a little, loses to simply naming the source, and this run is
 too small to call it either way.
 
+**Stage Three says: yes, but as a retrieval key, not as a generator.**
+
+Stage Two failed partly because it tested a text every model has memorised. Stage Three
+asks the version that can actually be true: given 48 documents no model has ever seen, does
+a half-remembered fragment find the right one?
+
+It does. 100% when the wording is intact, 100% when the word order is scrambled, and still
+72.9% when only scattered content words survive. Two controls pin the floor: the bare topic
+label scores 12.5% and a phrase that is identical across the whole subject area also scores
+12.5% — both exactly chance. So a fragment genuinely identifies a document, right up to the
+point where the bit you remember is the part everything in that subject shares.
+
+That resolves the apparent contradiction with Stage Two: fragments carry real identifying
+information, they just do not steer generation.
+
 **Why any of this matters:** the original code could not have told you either answer. Stage
 One compared one model against a scrambled copy of itself, so it always reported failure.
 Stage Two searched a library of random letters, where the phrase you want physically cannot
 be found. Both were guaranteed to produce nothing. They now produce numbers, and the numbers
-say half the idea holds and half does not.
+say the idea holds as retrieval and fails as generation.
 
 ### At a glance
 
@@ -67,6 +82,7 @@ Both experiments run with controls and permutation nulls.
 |---|---|
 | **Stage One** — cross-model geometric agreement | **Supported.** All 6 model pairs above chance, p = 0.001. |
 | **Stage Two** — fragment steers generation to the true continuation | **Not supported.** Right direction (+0.180), p = 0.0622, and a control beats it. |
+| **Stage Three** — fragment retrieves the right *unseen* document | **Supported.** 100% verbatim, 72.9% with most words gone, both controls at chance. |
 
 Neither result is a proof. See [Limits](#limits).
 
@@ -134,6 +150,30 @@ per passage, so 21 per condition.
 for power and a neutral topic label before any comparison with `topic_only` means
 anything.
 
+### Stage Three: a fragment finds an unseen document
+
+48 synthetic documents, 6 domains × 8, including near-duplicate twins that differ only in
+name, city, year and cycle count. Scorer `nomic-embed-text`. Chance is 2.1% over the pool
+and 12.5% within a domain.
+
+| fragment level | n | pool@1 | MRR | in-domain@1 | p |
+|---|---|---|---|---|---|
+| verbatim | 48 | 100.0% | 1.000 | 100.0% | <0.001 |
+| no_name (proper noun removed) | 48 | 97.9% | 0.990 | 97.9% | <0.001 |
+| light (words missing) | 48 | 91.7% | 0.951 | 91.7% | <0.001 |
+| paraphrase (synonyms) | 48 | 100.0% | 1.000 | 100.0% | <0.001 |
+| reordered (word order broken) | 48 | 100.0% | 1.000 | 100.0% | <0.001 |
+| heavy (only scattered words) | 48 | 64.6% | 0.785 | 72.9% | <0.001 |
+| **shared_fact (control)** | 48 | 12.5% | 0.330 | 12.5% | 0.565 |
+| **topic_only (control)** | 48 | 6.2% | 0.187 | 12.5% | 0.565 |
+
+Both controls land exactly on chance, which is the check that the task is not trivially
+solvable: a fragment that only identifies the subject cannot tell a document from its twin.
+The interesting row is `heavy` — 72.9% from a handful of disconnected words.
+
+Caveat: the documents are synthetic and share a template, so absolute accuracy is
+optimistic. The comparison between levels is the meaningful part.
+
 ## Layout
 
 ```
@@ -153,8 +193,12 @@ platonic-hypothesis/
   fragment_anchoring/
     anchoring.py                 # Stage Two
   experiments/stage_runner.py    # orchestrator
+  fragment_anchoring/
+    corpus.py                    # Stage Three synthetic corpus + degraded fragments
+    retrieval.py                 # Stage Three
   data/fetch_passages.py         # ground truth from bible-api.com, with source URLs
   data/passages.json             # fetched KJV text
+  data/synthetic_corpus.json     # 48 unseen documents + 384 queries
   fragment-search-workbook.md    # the manual method, still the honest description
   Positioning_*.md               # original framing, with correction blocks
 
@@ -177,6 +221,7 @@ cd platonic-hypothesis                              # use ../.venv/bin/python th
 ../.venv/bin/python experiments/stage_runner.py --stage 1      # ~45s
 ../.venv/bin/python data/fetch_passages.py                     # refresh ground truth
 ../.venv/bin/python experiments/stage_runner.py --stage 2      # ~9 min
+../.venv/bin/python experiments/stage_runner.py --stage 3      # ~15s
 ../.venv/bin/python app.py                                     # web front end:5000
 
 cd ../library_of_babel_project && ../.venv/bin/python app.py   # Babel demo:5000

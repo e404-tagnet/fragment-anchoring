@@ -57,5 +57,12 @@ jobs:
           assert one["controls"]["rotation_cka"] > 0.999, "rotation control must be 1.0"
           assert abs(one["pairs"]["nomic~mxbai"]["cka_centered"]["observed"]) > 0
           assert two["trials"], "stage two artifact has no trials"
-          print("results ok:", len(one["pairs"]), "pairs,", len(two["trials"]), "generations")
+          three = json.loads(pathlib.Path("results/stage_three_retrieval.json").read_text())
+          assert len(three["queries"]) == 384, "stage three artifact lost queries"
+          # the two floor controls must stay at chance, or the task is trivially solvable
+          levels = three["by_level"]
+          assert abs(levels["topic_only"]["domain_accuracy"] - three["chance_domain"]) < 0.06
+          assert abs(levels["shared_fact"]["domain_accuracy"] - three["chance_domain"]) < 0.06
+          print("results ok:", len(one["pairs"]), "pairs,", len(two["trials"]), "generations,",
+                len(three["queries"]), "retrieval queries")
           PY

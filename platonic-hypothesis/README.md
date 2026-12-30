@@ -11,9 +11,10 @@
 
 # Platonic hypothesis: two experiments
 
-Stage One asks whether different embedding models share a geometry. Stage Two asks
-whether a known fragment steers generation toward the true continuation better than a
-control fragment. Headline numbers and the honest verdict live in the
+Three stages. Stage One asks whether different embedding models share a geometry. Stage Two
+asks whether a known fragment steers generation toward the true continuation better than a
+control. Stage Three asks whether a fragment retrieves the right document from a pool no
+model has ever seen. Headline numbers and the honest verdict live in the
 [top-level README](../README.md). This file covers how to run things.
 
 ## Install
@@ -120,7 +121,9 @@ app.py                       web front end, inline templates
 embeddings/models.py         Ollama embedding client
 embeddings/metrics.py        unbiased CKA, RSA, permutation nulls, controls
 embeddings/convergence_test.py   Stage One
-fragment_anchoring/anchoring.py  Stage Two
+fragment_anchoring/anchoring.py  Stage Two (generation)
+fragment_anchoring/corpus.py     Stage Three synthetic corpus and degraded fragments
+fragment_anchoring/retrieval.py  Stage Three (retrieval)
 experiments/stage_runner.py  orchestrator, non-zero exit on failure
 data/fetch_passages.py       ground-truth fetcher
 fragment-search-workbook.md  the manual method, unchanged in spirit

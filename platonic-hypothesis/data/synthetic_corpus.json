@@ -1,0 +1,3030 @@
+{
+  "docs": [
+    {
+      "id": "d0_doc0",
+      "domain": "hydraulic machinery",
+      "name": "Velkarth",
+      "fault": "the relief valve seizes above 40 bar",
+      "text": "Velkarth was built at Tarnholt between 1900 and 1907 to drive a counter-weighted ram made of cast iron. The workshop log recorded 120 completed cycles before the first rebuild. Operators noted that the relief valve seizes above 40 bar. The unit was retired when a replacement arrived from Aldermoor."
+    },
+    {
+      "id": "d0_doc0t",
+      "domain": "hydraulic machinery",
+      "name": "Velkarne",
+      "fault": "the relief valve seizes above 40 bar",
+      "text": "In 1902 the Aldermoor works issued drawings for the Velkarne, a machine built around a counter-weighted ram of laminated beech. Field reports after 149 cycles describe a single recurring problem: the relief valve seizes above 40 bar. Production ended in 1909, when Ostmarsh took over the contract."
+    },
+    {
+      "id": "d0_doc1",
+      "domain": "hydraulic machinery",
+      "name": "Brannock",
+      "fault": "the relief valve seizes above 40 bar",
+      "text": "A counter-weighted ram of phosphor bronze is the working heart of the Brannock, assembled at Vessmere in 1903. Its service record lists 137 cycles and one forced stop, because the relief valve seizes above 40 bar. By 1911 the design had been superseded by work at Caldervale."
+    },
+    {
+      "id": "d0_doc1t",
+      "domain": "hydraulic machinery",
+      "name": "Brannoch",
+      "fault": "the relief valve seizes above 40 bar",
+      "text": "Brannoch (built Caldervale, 1905-1913) couples a counter-weighted ram of sintered alumina to a flywheel. The maintenance ledger records 166 cycles and notes that the relief valve seizes above 40 bar. Later units were assembled at Fenwick Cross to the same drawings."
+    },
+    {
+      "id": "d0_doc2",
+      "domain": "hydraulic machinery",
+      "name": "Ostrevine",
+      "fault": "the relief valve seizes above 40 bar",
+      "text": "In 1906 the Grimsdale works issued drawings for the Ostrevine, a machine built around a counter-weighted ram of annealed nickel. Field reports after 154 cycles describe a single recurring problem: the relief valve seizes above 40 bar. Production ended in 1915, when Brackenhill took over the contract."
+    },
+    {
+      "id": "d0_doc2t",
+      "domain": "hydraulic machinery",
+      "name": "Ostrevale",
+      "fault": "the relief valve seizes above 40 bar",
+      "text": "Ostrevale was built at Brackenhill between 1908 and 1917 to drive a counter-weighted ram made of galvanised steel. The workshop log recorded 183 completed cycles before the first rebuild. Operators noted that the relief valve seizes above 40 bar. The unit was retired when a replacement arrived from Marlthorpe."
+    },
+    {
+      "id": "d0_doc3",
+      "domain": "hydraulic machinery",
+      "name": "Hallimund",
+      "fault": "the relief valve seizes above 40 bar",
+      "text": "Hallimund (built Aldermoor, 1909-1919) couples a counter-weighted ram of laminated beech to a flywheel. The maintenance ledger records 171 cycles and notes that the relief valve seizes above 40 bar. Later units were assembled at Ostmarsh to the same drawings."
+    },
+    {
+      "id": "d0_doc3t",
+      "domain": "hydraulic machinery",
+      "name": "Hallimere",
+      "fault": "the relief valve seizes above 40 bar",
+      "text": "A counter-weighted ram of cast iron is the working heart of the Hallimere, assembled at Ostmarsh in 1911. Its service record lists 200 cycles and one forced stop, because the relief valve seizes above 40 bar. By 1921 the design had been superseded by work at Ravensdale."
+    },
+    {
+      "id": "d1_doc0",
+      "domain": "optical instruments",
+      "name": "Cindral",
+      "fault": "the collimator drifts when the housing warms",
+      "text": "A ground borosilicate prism of phosphor bronze is the working heart of the Cindral, assembled at Caldervale in 1912. Its service record lists 137 cycles and one forced stop, because the collimator drifts when the housing warms. By 1919 the design had been superseded by work at Fenwick Cross."
+    },
+    {
+      "id": "d1_doc0t",
+      "domain": "optical instruments",
+      "name": "Cindrale",
+      "fault": "the collimator drifts when the housing warms",
+      "text": "Cindrale (built Fenwick Cross, 1914-1921) couples a ground borosilicate prism of sintered alumina to a flywheel. The maintenance ledger records 166 cycles and notes that the collimator drifts when the housing warms. Later units were assembled at Thistledown to the same drawings."
+    },
+    {
+      "id": "d1_doc1",
+      "domain": "optical instruments",
+      "name": "Perrowick",
+      "fault": "the collimator drifts when the housing warms",
+      "text": "In 1915 the Brackenhill works issued drawings for the Perrowick, a machine built around a ground borosilicate prism of annealed nickel. Field reports after 154 cycles describe a single recurring problem: the collimator drifts when the housing warms. Production ended in 1923, when Marlthorpe took over the contract."
+    },
+    {
+      "id": "d1_doc1t",
+      "domain": "optical instruments",
+      "name": "Perrowicke",
+      "fault": "the collimator drifts when the housing warms",
+      "text": "Perrowicke was built at Marlthorpe between 1917 and 1925 to drive a ground borosilicate prism made of galvanised steel. The workshop log recorded 183 completed cycles before the first rebuild. Operators noted that the collimator drifts when the housing warms. The unit was retired when a replacement arrived from Cobbleworth."
+    },
+    {
+      "id": "d1_doc2",
+      "domain": "optical instruments",
+      "name": "Aurelith",
+      "fault": "the collimator drifts when the housing warms",
+      "text": "Aurelith (built Ostmarsh, 1918-1927) couples a ground borosilicate prism of laminated beech to a flywheel. The maintenance ledger records 171 cycles and notes that the collimator drifts when the housing warms. Later units were assembled at Ravensdale to the same drawings."
+    },
+    {
+      "id": "d1_doc2t",
+      "domain": "optical instruments",
+      "name": "Aurithane",
+      "fault": "the collimator drifts when the housing warms",
+      "text": "A ground borosilicate prism of cast iron is the working heart of the Aurithane, assembled at Ravensdale in 1920. Its service record lists 200 cycles and one forced stop, because the collimator drifts when the housing warms. By 1929 the design had been superseded by work at Tarnholt."
+    },
+    {
+      "id": "d1_doc3",
+      "domain": "optical instruments",
+      "name": "Thornsgate",
+      "fault": "the collimator drifts when the housing warms",
+      "text": "Thornsgate was built at Fenwick Cross between 1921 and 1931 to drive a ground borosilicate prism made of sintered alumina. The workshop log recorded 188 completed cycles before the first rebuild. Operators noted that the collimator drifts when the housing warms. The unit was retired when a replacement arrived from Thistledown."
+    },
+    {
+      "id": "d1_doc3t",
+      "domain": "optical instruments",
+      "name": "Thornsgarth",
+      "fault": "the collimator drifts when the housing warms",
+      "text": "In 1923 the Thistledown works issued drawings for the Thornsgarth, a machine built around a ground borosilicate prism of phosphor bronze. Field reports after 217 cycles describe a single recurring problem: the collimator drifts when the housing warms. Production ended in 1933, when Vessmere took over the contract."
+    },
+    {
+      "id": "d2_doc0",
+      "domain": "acoustic devices",
+      "name": "Dunmarch",
+      "fault": "the damping felt degrades in humid air",
+      "text": "In 1924 the Marlthorpe works issued drawings for the Dunmarch, a machine built around a tuned brass resonator of annealed nickel. Field reports after 154 cycles describe a single recurring problem: the damping felt degrades in humid air. Production ended in 1931, when Cobbleworth took over the contract."
+    },
+    {
+      "id": "d2_doc0t",
+      "domain": "acoustic devices",
+      "name": "Dunmarsh",
+      "fault": "the damping felt degrades in humid air",
+      "text": "Dunmarsh was built at Cobbleworth between 1926 and 1933 to drive a tuned brass resonator made of galvanised steel. The workshop log recorded 183 completed cycles before the first rebuild. Operators noted that the damping felt degrades in humid air. The unit was retired when a replacement arrived from Grimsdale."
+    },
+    {
+      "id": "d2_doc1",
+      "domain": "acoustic devices",
+      "name": "Ebonvale",
+      "fault": "the damping felt degrades in humid air",
+      "text": "Ebonvale (built Ravensdale, 1927-1935) couples a tuned brass resonator of laminated beech to a flywheel. The maintenance ledger records 171 cycles and notes that the damping felt degrades in humid air. Later units were assembled at Tarnholt to the same drawings."
+    },
+    {
+      "id": "d2_doc1t",
+      "domain": "acoustic devices",
+      "name": "Ebonmoor",
+      "fault": "the damping felt degrades in humid air",
+      "text": "A tuned brass resonator of cast iron is the working heart of the Ebonmoor, assembled at Tarnholt in 1929. Its service record lists 200 cycles and one forced stop, because the damping felt degrades in humid air. By 1937 the design had been superseded by work at Aldermoor."
+    },
+    {
+      "id": "d2_doc2",
+      "domain": "acoustic devices",
+      "name": "Skarrow",
+      "fault": "the damping felt degrades in humid air",
+      "text": "Skarrow was built at Thistledown between 1930 and 1939 to drive a tuned brass resonator made of sintered alumina. The workshop log recorded 188 completed cycles before the first rebuild. Operators noted that the damping felt degrades in humid air. The unit was retired when a replacement arrived from Vessmere."
+    },
+    {
+      "id": "d2_doc2t",
+      "domain": "acoustic devices",
+      "name": "Skarrick",
+      "fault": "the damping felt degrades in humid air",
+      "text": "In 1932 the Vessmere works issued drawings for the Skarrick, a machine built around a tuned brass resonator of phosphor bronze. Field reports after 217 cycles describe a single recurring problem: the damping felt degrades in humid air. Production ended in 1941, when Caldervale took over the contract."
+    },
+    {
+      "id": "d2_doc3",
+      "domain": "acoustic devices",
+      "name": "Wrenfield",
+      "fault": "the damping felt degrades in humid air",
+      "text": "A tuned brass resonator of galvanised steel is the working heart of the Wrenfield, assembled at Cobbleworth in 1933. Its service record lists 205 cycles and one forced stop, because the damping felt degrades in humid air. By 1943 the design had been superseded by work at Grimsdale."
+    },
+    {
+      "id": "d2_doc3t",
+      "domain": "acoustic devices",
+      "name": "Wrenfell",
+      "fault": "the damping felt degrades in humid air",
+      "text": "Wrenfell (built Grimsdale, 1935-1945) couples a tuned brass resonator of annealed nickel to a flywheel. The maintenance ledger records 234 cycles and notes that the damping felt degrades in humid air. Later units were assembled at Brackenhill to the same drawings."
+    },
+    {
+      "id": "d3_doc0",
+      "domain": "thermal systems",
+      "name": "Marlowe",
+      "fault": "the return line clogs with scale",
+      "text": "Marlowe (built Tarnholt, 1936-1943) couples a helical exchanger coil of laminated beech to a flywheel. The maintenance ledger records 171 cycles and notes that the return line clogs with scale. Later units were assembled at Aldermoor to the same drawings."
+    },
+    {
+      "id": "d3_doc0t",
+      "domain": "thermal systems",
+      "name": "Marlowen",
+      "fault": "the return line clogs with scale",
+      "text": "A helical exchanger coil of cast iron is the working heart of the Marlowen, assembled at Aldermoor in 1938. Its service record lists 200 cycles and one forced stop, because the return line clogs with scale. By 1945 the design had been superseded by work at Ostmarsh."
+    },
+    {
+      "id": "d3_doc1",
+      "domain": "thermal systems",
+      "name": "Tessaly",
+      "fault": "the return line clogs with scale",
+      "text": "Tessaly was built at Vessmere between 1939 and 1947 to drive a helical exchanger coil made of sintered alumina. The workshop log recorded 188 completed cycles before the first rebuild. Operators noted that the return line clogs with scale. The unit was retired when a replacement arrived from Caldervale."
+    },
+    {
+      "id": "d3_doc1t",
+      "domain": "thermal systems",
+      "name": "Tessalind",
+      "fault": "the return line clogs with scale",
+      "text": "In 1941 the Caldervale works issued drawings for the Tessalind, a machine built around a helical exchanger coil of phosphor bronze. Field reports after 217 cycles describe a single recurring problem: the return line clogs with scale. Production ended in 1949, when Fenwick Cross took over the contract."
+    },
+    {
+      "id": "d3_doc2",
+      "domain": "thermal systems",
+      "name": "Grimsby",
+      "fault": "the return line clogs with scale",
+      "text": "A helical exchanger coil of galvanised steel is the working heart of the Grimsby, assembled at Grimsdale in 1942. Its service record lists 205 cycles and one forced stop, because the return line clogs with scale. By 1951 the design had been superseded by work at Brackenhill."
+    },
+    {
+      "id": "d3_doc2t",
+      "domain": "thermal systems",
+      "name": "Grimsdale",
+      "fault": "the return line clogs with scale",
+      "text": "Grimsdale (built Brackenhill, 1944-1953) couples a helical exchanger coil of annealed nickel to a flywheel. The maintenance ledger records 234 cycles and notes that the return line clogs with scale. Later units were assembled at Marlthorpe to the same drawings."
+    },
+    {
+      "id": "d3_doc3",
+      "domain": "thermal systems",
+      "name": "Oakhurst",
+      "fault": "the return line clogs with scale",
+      "text": "In 1945 the Aldermoor works issued drawings for the Oakhurst, a machine built around a helical exchanger coil of cast iron. Field reports after 222 cycles describe a single recurring problem: the return line clogs with scale. Production ended in 1955, when Ostmarsh took over the contract."
+    },
+    {
+      "id": "d3_doc3t",
+      "domain": "thermal systems",
+      "name": "Oakenholt",
+      "fault": "the return line clogs with scale",
+      "text": "Oakenholt was built at Ostmarsh between 1947 and 1957 to drive a helical exchanger coil made of laminated beech. The workshop log recorded 251 completed cycles before the first rebuild. Operators noted that the return line clogs with scale. The unit was retired when a replacement arrived from Ravensdale."
+    },
+    {
+      "id": "d4_doc0",
+      "domain": "textile apparatus",
+      "name": "Pellucid",
+      "fault": "the warp tensioner slips under load",
+      "text": "Pellucid was built at Caldervale between 1948 and 1955 to drive a reciprocating dobby made of sintered alumina. The workshop log recorded 188 completed cycles before the first rebuild. Operators noted that the warp tensioner slips under load. The unit was retired when a replacement arrived from Fenwick Cross."
+    },
+    {
+      "id": "d4_doc0t",
+      "domain": "textile apparatus",
+      "name": "Pellucine",
+      "fault": "the warp tensioner slips under load",
+      "text": "In 1950 the Fenwick Cross works issued drawings for the Pellucine, a machine built around a reciprocating dobby of phosphor bronze. Field reports after 217 cycles describe a single recurring problem: the warp tensioner slips under load. Production ended in 1957, when Thistledown took over the contract."
+    },
+    {
+      "id": "d4_doc1",
+      "domain": "textile apparatus",
+      "name": "Vantarrow",
+      "fault": "the warp tensioner slips under load",
+      "text": "A reciprocating dobby of galvanised steel is the working heart of the Vantarrow, assembled at Brackenhill in 1951. Its service record lists 205 cycles and one forced stop, because the warp tensioner slips under load. By 1959 the design had been superseded by work at Marlthorpe."
+    },
+    {
+      "id": "d4_doc1t",
+      "domain": "textile apparatus",
+      "name": "Vantarrowe",
+      "fault": "the warp tensioner slips under load",
+      "text": "Vantarrowe (built Marlthorpe, 1953-1961) couples a reciprocating dobby of annealed nickel to a flywheel. The maintenance ledger records 234 cycles and notes that the warp tensioner slips under load. Later units were assembled at Cobbleworth to the same drawings."
+    },
+    {
+      "id": "d4_doc2",
+      "domain": "textile apparatus",
+      "name": "Ismeral",
+      "fault": "the warp tensioner slips under load",
+      "text": "In 1954 the Ostmarsh works issued drawings for the Ismeral, a machine built around a reciprocating dobby of cast iron. Field reports after 222 cycles describe a single recurring problem: the warp tensioner slips under load. Production ended in 1963, when Ravensdale took over the contract."
+    },
+    {
+      "id": "d4_doc2t",
+      "domain": "textile apparatus",
+      "name": "Ismerel",
+      "fault": "the warp tensioner slips under load",
+      "text": "Ismerel was built at Ravensdale between 1956 and 1965 to drive a reciprocating dobby made of laminated beech. The workshop log recorded 251 completed cycles before the first rebuild. Operators noted that the warp tensioner slips under load. The unit was retired when a replacement arrived from Tarnholt."
+    },
+    {
+      "id": "d4_doc3",
+      "domain": "textile apparatus",
+      "name": "Quillbeck",
+      "fault": "the warp tensioner slips under load",
+      "text": "Quillbeck (built Fenwick Cross, 1957-1967) couples a reciprocating dobby of phosphor bronze to a flywheel. The maintenance ledger records 239 cycles and notes that the warp tensioner slips under load. Later units were assembled at Thistledown to the same drawings."
+    },
+    {
+      "id": "d4_doc3t",
+      "domain": "textile apparatus",
+      "name": "Quillbec",
+      "fault": "the warp tensioner slips under load",
+      "text": "A reciprocating dobby of sintered alumina is the working heart of the Quillbec, assembled at Thistledown in 1959. Its service record lists 268 cycles and one forced stop, because the warp tensioner slips under load. By 1969 the design had been superseded by work at Vessmere."
+    },
+    {
+      "id": "d5_doc0",
+      "domain": "ceramic kilns",
+      "name": "Rothersay",
+      "fault": "the flue damper sticks after a long firing",
+      "text": "A downdraft firebox of galvanised steel is the working heart of the Rothersay, assembled at Marlthorpe in 1960. Its service record lists 205 cycles and one forced stop, because the flue damper sticks after a long firing. By 1967 the design had been superseded by work at Cobbleworth."
+    },
+    {
+      "id": "d5_doc0t",
+      "domain": "ceramic kilns",
+      "name": "Rothersaye",
+      "fault": "the flue damper sticks after a long firing",
+      "text": "Rothersaye (built Cobbleworth, 1962-1969) couples a downdraft firebox of annealed nickel to a flywheel. The maintenance ledger records 234 cycles and notes that the flue damper sticks after a long firing. Later units were assembled at Grimsdale to the same drawings."
+    },
+    {
+      "id": "d5_doc1",
+      "domain": "ceramic kilns",
+      "name": "Amberly",
+      "fault": "the flue damper sticks after a long firing",
+      "text": "In 1963 the Ravensdale works issued drawings for the Amberly, a machine built around a downdraft firebox of cast iron. Field reports after 222 cycles describe a single recurring problem: the flue damper sticks after a long firing. Production ended in 1971, when Tarnholt took over the contract."
+    },
+    {
+      "id": "d5_doc1t",
+      "domain": "ceramic kilns",
+      "name": "Amberleigh",
+      "fault": "the flue damper sticks after a long firing",
+      "text": "Amberleigh was built at Tarnholt between 1965 and 1973 to drive a downdraft firebox made of laminated beech. The workshop log recorded 251 completed cycles before the first rebuild. Operators noted that the flue damper sticks after a long firing. The unit was retired when a replacement arrived from Aldermoor."
+    },
+    {
+      "id": "d5_doc2",
+      "domain": "ceramic kilns",
+      "name": "Corthwaite",
+      "fault": "the flue damper sticks after a long firing",
+      "text": "Corthwaite (built Thistledown, 1966-1975) couples a downdraft firebox of phosphor bronze to a flywheel. The maintenance ledger records 239 cycles and notes that the flue damper sticks after a long firing. Later units were assembled at Vessmere to the same drawings."
+    },
+    {
+      "id": "d5_doc2t",
+      "domain": "ceramic kilns",
+      "name": "Corthwaithe",
+      "fault": "the flue damper sticks after a long firing",
+      "text": "A downdraft firebox of sintered alumina is the working heart of the Corthwaithe, assembled at Vessmere in 1968. Its service record lists 268 cycles and one forced stop, because the flue damper sticks after a long firing. By 1977 the design had been superseded by work at Caldervale."
+    },
+    {
+      "id": "d5_doc3",
+      "domain": "ceramic kilns",
+      "name": "Lindisfarne",
+      "fault": "the flue damper sticks after a long firing",
+      "text": "Lindisfarne was built at Cobbleworth between 1969 and 1979 to drive a downdraft firebox made of annealed nickel. The workshop log recorded 256 completed cycles before the first rebuild. Operators noted that the flue damper sticks after a long firing. The unit was retired when a replacement arrived from Grimsdale."
+    },
+    {
+      "id": "d5_doc3t",
+      "domain": "ceramic kilns",
+      "name": "Lindisfarn",
+      "fault": "the flue damper sticks after a long firing",
+      "text": "In 1971 the Grimsdale works issued drawings for the Lindisfarn, a machine built around a downdraft firebox of galvanised steel. Field reports after 285 cycles describe a single recurring problem: the flue damper sticks after a long firing. Production ended in 1981, when Brackenhill took over the contract."
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "d0_doc0::verbatim",
+      "doc_id": "d0_doc0",
+      "domain": "hydraulic machinery",
+      "level": "verbatim",
+      "text": "Velkarth was built at Tarnholt between 1900 and 1907 to drive a counter-weighted ram made of cast iron."
+    },
+    {
+      "query_id": "d0_doc0::no_name",
+      "doc_id": "d0_doc0",
+      "domain": "hydraulic machinery",
+      "level": "no_name",
+      "text": "it was built at Tarnholt between 1900 and 1907 to drive a counter-weighted ram made of cast iron."
+    },
+    {
+      "query_id": "d0_doc0::light",
+      "doc_id": "d0_doc0",
+      "domain": "hydraulic machinery",
+      "level": "light",
+      "text": "Velkarth built at Tarnholt and 1907 drive a counter-weighted ram made cast iron."
+    },
+    {
+      "query_id": "d0_doc0::paraphrase",
+      "doc_id": "d0_doc0",
+      "domain": "hydraulic machinery",
+      "level": "paraphrase",
+      "text": "Velkarth was constructed at Tarnholt between 1900 and 1907 to drive a counter-weighted ram made of cast iron."
+    },
+    {
+      "query_id": "d0_doc0::reordered",
+      "doc_id": "d0_doc0",
+      "domain": "hydraulic machinery",
+      "level": "reordered",
+      "text": "Tarnholt between 1900 and counter-weighted ram made of 1907 to drive a Velkarth was built at cast iron."
+    },
+    {
+      "query_id": "d0_doc0::heavy",
+      "doc_id": "d0_doc0",
+      "domain": "hydraulic machinery",
+      "level": "heavy",
+      "text": "1900 ... drive ... Tarnholt ... built"
+    },
+    {
+      "query_id": "d0_doc0::shared_fact",
+      "doc_id": "d0_doc0",
+      "domain": "hydraulic machinery",
+      "level": "shared_fact",
+      "text": "the relief valve seizes above 40 bar"
+    },
+    {
+      "query_id": "d0_doc0::topic_only",
+      "doc_id": "d0_doc0",
+      "domain": "hydraulic machinery",
+      "level": "topic_only",
+      "text": "hydraulic machinery"
+    },
+    {
+      "query_id": "d0_doc0t::verbatim",
+      "doc_id": "d0_doc0t",
+      "domain": "hydraulic machinery",
+      "level": "verbatim",
+      "text": "In 1902 the Aldermoor works issued drawings for the Velkarne, a machine built around a counter-weighted ram of laminated beech."
+    },
+    {
+      "query_id": "d0_doc0t::no_name",
+      "doc_id": "d0_doc0t",
+      "domain": "hydraulic machinery",
+      "level": "no_name",
+      "text": "In 1902 the Aldermoor works issued drawings for the it, a machine built around a counter-weighted ram of laminated beech."
+    },
+    {
+      "query_id": "d0_doc0t::light",
+      "doc_id": "d0_doc0t",
+      "domain": "hydraulic machinery",
+      "level": "light",
+      "text": "In 1902 the issued for the a built a ram laminated beech."
+    },
+    {
+      "query_id": "d0_doc0t::paraphrase",
+      "doc_id": "d0_doc0t",
+      "domain": "hydraulic machinery",
+      "level": "paraphrase",
+      "text": "In 1902 the Aldermoor works published plans for the Velkarne, a apparatus constructed around a counter-weighted ram of laminated beech."
+    },
+    {
+      "query_id": "d0_doc0t::reordered",
+      "doc_id": "d0_doc0t",
+      "domain": "hydraulic machinery",
+      "level": "reordered",
+      "text": "works issued drawings for ram of laminated beech. In 1902 the Aldermoor the Velkarne, a machine built around a counter-weighted"
+    },
+    {
+      "query_id": "d0_doc0t::heavy",
+      "doc_id": "d0_doc0t",
+      "domain": "hydraulic machinery",
+      "level": "heavy",
+      "text": "laminated ... ram ... 1902 ... built ... Aldermoor"
+    },
+    {
+      "query_id": "d0_doc0t::shared_fact",
+      "doc_id": "d0_doc0t",
+      "domain": "hydraulic machinery",
+      "level": "shared_fact",
+      "text": "the relief valve seizes above 40 bar"
+    },
+    {
+      "query_id": "d0_doc0t::topic_only",
+      "doc_id": "d0_doc0t",
+      "domain": "hydraulic machinery",
+      "level": "topic_only",
+      "text": "hydraulic machinery"
+    },
+    {
+      "query_id": "d0_doc1::verbatim",
+      "doc_id": "d0_doc1",
+      "domain": "hydraulic machinery",
+      "level": "verbatim",
+      "text": "A counter-weighted ram of phosphor bronze is the working heart of the Brannock, assembled at Vessmere in 1903."
+    },
+    {
+      "query_id": "d0_doc1::no_name",
+      "doc_id": "d0_doc1",
+      "domain": "hydraulic machinery",
+      "level": "no_name",
+      "text": "A counter-weighted ram of phosphor bronze is the working heart of the it, assembled at Vessmere in 1903."
+    },
+    {
+      "query_id": "d0_doc1::light",
+      "doc_id": "d0_doc1",
+      "domain": "hydraulic machinery",
+      "level": "light",
+      "text": "A counter-weighted ram of phosphor bronze is working heart of the Brannock, assembled at 1903."
+    },
+    {
+      "query_id": "d0_doc1::paraphrase",
+      "doc_id": "d0_doc1",
+      "domain": "hydraulic machinery",
+      "level": "paraphrase",
+      "text": "A counter-weighted ram of phosphor bronze is the operative core of the Brannock, erected at Vessmere in 1903."
+    },
+    {
+      "query_id": "d0_doc1::reordered",
+      "doc_id": "d0_doc1",
+      "domain": "hydraulic machinery",
+      "level": "reordered",
+      "text": "Brannock, assembled at Vessmere A counter-weighted ram of phosphor bronze is the in 1903. working heart of the"
+    },
+    {
+      "query_id": "d0_doc1::heavy",
+      "doc_id": "d0_doc1",
+      "domain": "hydraulic machinery",
+      "level": "heavy",
+      "text": "counter-weighted ... heart ... 1903. ... Brannock,"
+    },
+    {
+      "query_id": "d0_doc1::shared_fact",
+      "doc_id": "d0_doc1",
+      "domain": "hydraulic machinery",
+      "level": "shared_fact",
+      "text": "the relief valve seizes above 40 bar"
+    },
+    {
+      "query_id": "d0_doc1::topic_only",
+      "doc_id": "d0_doc1",
+      "domain": "hydraulic machinery",
+      "level": "topic_only",
+      "text": "hydraulic machinery"
+    },
+    {
+      "query_id": "d0_doc1t::verbatim",
+      "doc_id": "d0_doc1t",
+      "domain": "hydraulic machinery",
+      "level": "verbatim",
+      "text": "Brannoch (built Caldervale, 1905-1913) couples a counter-weighted ram of sintered alumina to a flywheel."
+    },
+    {
+      "query_id": "d0_doc1t::no_name",
+      "doc_id": "d0_doc1t",
+      "domain": "hydraulic machinery",
+      "level": "no_name",
+      "text": "it (built Caldervale, 1905-1913) couples a counter-weighted ram of sintered alumina to a flywheel."
+    },
+    {
+      "query_id": "d0_doc1t::light",
+      "doc_id": "d0_doc1t",
+      "domain": "hydraulic machinery",
+      "level": "light",
+      "text": "Brannoch (built Caldervale, 1905-1913) ram of alumina to flywheel."
+    },
+    {
+      "query_id": "d0_doc1t::paraphrase",
+      "doc_id": "d0_doc1t",
+      "domain": "hydraulic machinery",
+      "level": "paraphrase",
+      "text": "Brannoch (built Caldervale, 1905-1913) joins a counter-weighted ram of sintered alumina to a flywheel."
+    },
+    {
+      "query_id": "d0_doc1t::reordered",
+      "doc_id": "d0_doc1t",
+      "domain": "hydraulic machinery",
+      "level": "reordered",
+      "text": "couples a counter-weighted ram Brannoch (built Caldervale, 1905-1913) a flywheel. of sintered alumina to"
+    },
+    {
+      "query_id": "d0_doc1t::heavy",
+      "doc_id": "d0_doc1t",
+      "domain": "hydraulic machinery",
+      "level": "heavy",
+      "text": "flywheel. ... ram ... alumina ... sintered"
+    },
+    {
+      "query_id": "d0_doc1t::shared_fact",
+      "doc_id": "d0_doc1t",
+      "domain": "hydraulic machinery",
+      "level": "shared_fact",
+      "text": "the relief valve seizes above 40 bar"
+    },
+    {
+      "query_id": "d0_doc1t::topic_only",
+      "doc_id": "d0_doc1t",
+      "domain": "hydraulic machinery",
+      "level": "topic_only",
+      "text": "hydraulic machinery"
+    },
+    {
+      "query_id": "d0_doc2::verbatim",
+      "doc_id": "d0_doc2",
+      "domain": "hydraulic machinery",
+      "level": "verbatim",
+      "text": "In 1906 the Grimsdale works issued drawings for the Ostrevine, a machine built around a counter-weighted ram of annealed nickel."
+    },
+    {
+      "query_id": "d0_doc2::no_name",
+      "doc_id": "d0_doc2",
+      "domain": "hydraulic machinery",
+      "level": "no_name",
+      "text": "In 1906 the Grimsdale works issued drawings for the it, a machine built around a counter-weighted ram of annealed nickel."
+    },
+    {
+      "query_id": "d0_doc2::light",
+      "doc_id": "d0_doc2",
+      "domain": "hydraulic machinery",
+      "level": "light",
+      "text": "In 1906 the Grimsdale works issued drawings for the a machine built around a counter-weighted ram of annealed nickel."
+    },
+    {
+      "query_id": "d0_doc2::paraphrase",
+      "doc_id": "d0_doc2",
+      "domain": "hydraulic machinery",
+      "level": "paraphrase",
+      "text": "In 1906 the Grimsdale works published plans for the Ostrevine, a apparatus constructed around a counter-weighted ram of annealed nickel."
+    },
+    {
+      "query_id": "d0_doc2::reordered",
+      "doc_id": "d0_doc2",
+      "domain": "hydraulic machinery",
+      "level": "reordered",
+      "text": "built around a counter-weighted works issued drawings for ram of annealed nickel. the Ostrevine, a machine In 1906 the Grimsdale"
+    },
+    {
+      "query_id": "d0_doc2::heavy",
+      "doc_id": "d0_doc2",
+      "domain": "hydraulic machinery",
+      "level": "heavy",
+      "text": "Grimsdale ... 1906 ... nickel. ... issued ... around"
+    },
+    {
+      "query_id": "d0_doc2::shared_fact",
+      "doc_id": "d0_doc2",
+      "domain": "hydraulic machinery",
+      "level": "shared_fact",
+      "text": "the relief valve seizes above 40 bar"
+    },
+    {
+      "query_id": "d0_doc2::topic_only",
+      "doc_id": "d0_doc2",
+      "domain": "hydraulic machinery",
+      "level": "topic_only",
+      "text": "hydraulic machinery"
+    },
+    {
+      "query_id": "d0_doc2t::verbatim",
+      "doc_id": "d0_doc2t",
+      "domain": "hydraulic machinery",
+      "level": "verbatim",
+      "text": "Ostrevale was built at Brackenhill between 1908 and 1917 to drive a counter-weighted ram made of galvanised steel."
+    },
+    {
+      "query_id": "d0_doc2t::no_name",
+      "doc_id": "d0_doc2t",
+      "domain": "hydraulic machinery",
+      "level": "no_name",
+      "text": "it was built at Brackenhill between 1908 and 1917 to drive a counter-weighted ram made of galvanised steel."
+    },
+    {
+      "query_id": "d0_doc2t::light",
+      "doc_id": "d0_doc2t",
+      "domain": "hydraulic machinery",
+      "level": "light",
+      "text": "was built between 1908 and 1917 to drive a counter-weighted ram made of galvanised steel."
+    },
+    {
+      "query_id": "d0_doc2t::paraphrase",
+      "doc_id": "d0_doc2t",
+      "domain": "hydraulic machinery",
+      "level": "paraphrase",
+      "text": "Ostrevale was constructed at Brackenhill between 1908 and 1917 to drive a counter-weighted ram made of galvanised steel."
+    },
+    {
+      "query_id": "d0_doc2t::reordered",
+      "doc_id": "d0_doc2t",
+      "domain": "hydraulic machinery",
+      "level": "reordered",
+      "text": "counter-weighted ram made of galvanised steel. Brackenhill between 1908 and Ostrevale was built at 1917 to drive a"
+    },
+    {
+      "query_id": "d0_doc2t::heavy",
+      "doc_id": "d0_doc2t",
+      "domain": "hydraulic machinery",
+      "level": "heavy",
+      "text": "Ostrevale ... 1917 ... steel. ... counter-weighted"
+    },
+    {
+      "query_id": "d0_doc2t::shared_fact",
+      "doc_id": "d0_doc2t",
+      "domain": "hydraulic machinery",
+      "level": "shared_fact",
+      "text": "the relief valve seizes above 40 bar"
+    },
+    {
+      "query_id": "d0_doc2t::topic_only",
+      "doc_id": "d0_doc2t",
+      "domain": "hydraulic machinery",
+      "level": "topic_only",
+      "text": "hydraulic machinery"
+    },
+    {
+      "query_id": "d0_doc3::verbatim",
+      "doc_id": "d0_doc3",
+      "domain": "hydraulic machinery",
+      "level": "verbatim",
+      "text": "Hallimund (built Aldermoor, 1909-1919) couples a counter-weighted ram of laminated beech to a flywheel."
+    },
+    {
+      "query_id": "d0_doc3::no_name",
+      "doc_id": "d0_doc3",
+      "domain": "hydraulic machinery",
+      "level": "no_name",
+      "text": "it (built Aldermoor, 1909-1919) couples a counter-weighted ram of laminated beech to a flywheel."
+    },
+    {
+      "query_id": "d0_doc3::light",
+      "doc_id": "d0_doc3",
+      "domain": "hydraulic machinery",
+      "level": "light",
+      "text": "Hallimund (built 1909-1919) a counter-weighted ram of laminated beech to a flywheel."
+    },
+    {
+      "query_id": "d0_doc3::paraphrase",
+      "doc_id": "d0_doc3",
+      "domain": "hydraulic machinery",
+      "level": "paraphrase",
+      "text": "Hallimund (built Aldermoor, 1909-1919) joins a counter-weighted ram of laminated beech to a flywheel."
+    },
+    {
+      "query_id": "d0_doc3::reordered",
+      "doc_id": "d0_doc3",
+      "domain": "hydraulic machinery",
+      "level": "reordered",
+      "text": "a flywheel. couples a counter-weighted ram of laminated beech to Hallimund (built Aldermoor, 1909-1919)"
+    },
+    {
+      "query_id": "d0_doc3::heavy",
+      "doc_id": "d0_doc3",
+      "domain": "hydraulic machinery",
+      "level": "heavy",
+      "text": "flywheel. ... beech ... 1909-1919) ... (built"
+    },
+    {
+      "query_id": "d0_doc3::shared_fact",
+      "doc_id": "d0_doc3",
+      "domain": "hydraulic machinery",
+      "level": "shared_fact",
+      "text": "the relief valve seizes above 40 bar"
+    },
+    {
+      "query_id": "d0_doc3::topic_only",
+      "doc_id": "d0_doc3",
+      "domain": "hydraulic machinery",
+      "level": "topic_only",
+      "text": "hydraulic machinery"
+    },
+    {
+      "query_id": "d0_doc3t::verbatim",
+      "doc_id": "d0_doc3t",
+      "domain": "hydraulic machinery",
+      "level": "verbatim",
+      "text": "A counter-weighted ram of cast iron is the working heart of the Hallimere, assembled at Ostmarsh in 1911."
+    },
+    {
+      "query_id": "d0_doc3t::no_name",
+      "doc_id": "d0_doc3t",
+      "domain": "hydraulic machinery",
+      "level": "no_name",
+      "text": "A counter-weighted ram of cast iron is the working heart of the it, assembled at Ostmarsh in 1911."
+    },
+    {
+      "query_id": "d0_doc3t::light",
+      "doc_id": "d0_doc3t",
+      "domain": "hydraulic machinery",
+      "level": "light",
+      "text": "A counter-weighted of cast is the working heart of the Hallimere, assembled at Ostmarsh in"
+    },
+    {
+      "query_id": "d0_doc3t::paraphrase",
+      "doc_id": "d0_doc3t",
+      "domain": "hydraulic machinery",
+      "level": "paraphrase",
+      "text": "A counter-weighted ram of cast iron is the operative core of the Hallimere, erected at Ostmarsh in 1911."
+    },
+    {
+      "query_id": "d0_doc3t::reordered",
+      "doc_id": "d0_doc3t",
+      "domain": "hydraulic machinery",
+      "level": "reordered",
+      "text": "A counter-weighted ram of cast iron is the in 1911. working heart of the Hallimere, assembled at Ostmarsh"
+    },
+    {
+      "query_id": "d0_doc3t::heavy",
+      "doc_id": "d0_doc3t",
+      "domain": "hydraulic machinery",
+      "level": "heavy",
+      "text": "assembled ... working ... heart ... ram"
+    },
+    {
+      "query_id": "d0_doc3t::shared_fact",
+      "doc_id": "d0_doc3t",
+      "domain": "hydraulic machinery",
+      "level": "shared_fact",
+      "text": "the relief valve seizes above 40 bar"
+    },
+    {
+      "query_id": "d0_doc3t::topic_only",
+      "doc_id": "d0_doc3t",
+      "domain": "hydraulic machinery",
+      "level": "topic_only",
+      "text": "hydraulic machinery"
+    },
+    {
+      "query_id": "d1_doc0::verbatim",
+      "doc_id": "d1_doc0",
+      "domain": "optical instruments",
+      "level": "verbatim",
+      "text": "A ground borosilicate prism of phosphor bronze is the working heart of the Cindral, assembled at Caldervale in 1912."
+    },
+    {
+      "query_id": "d1_doc0::no_name",
+      "doc_id": "d1_doc0",
+      "domain": "optical instruments",
+      "level": "no_name",
+      "text": "A ground borosilicate prism of phosphor bronze is the working heart of the it, assembled at Caldervale in 1912."
+    },
+    {
+      "query_id": "d1_doc0::light",
+      "doc_id": "d1_doc0",
+      "domain": "optical instruments",
+      "level": "light",
+      "text": "A ground borosilicate prism of phosphor bronze is the working heart of the assembled at Caldervale in 1912."
+    },
+    {
+      "query_id": "d1_doc0::paraphrase",
+      "doc_id": "d1_doc0",
+      "domain": "optical instruments",
+      "level": "paraphrase",
+      "text": "A ground borosilicate prism of phosphor bronze is the operative core of the Cindral, erected at Caldervale in 1912."
+    },
+    {
+      "query_id": "d1_doc0::reordered",
+      "doc_id": "d1_doc0",
+      "domain": "optical instruments",
+      "level": "reordered",
+      "text": "of phosphor bronze is the working heart of the Cindral, assembled at A ground borosilicate prism Caldervale in 1912."
+    },
+    {
+      "query_id": "d1_doc0::heavy",
+      "doc_id": "d1_doc0",
+      "domain": "optical instruments",
+      "level": "heavy",
+      "text": "bronze ... working ... Cindral, ... borosilicate"
+    },
+    {
+      "query_id": "d1_doc0::shared_fact",
+      "doc_id": "d1_doc0",
+      "domain": "optical instruments",
+      "level": "shared_fact",
+      "text": "the collimator drifts when the housing warms"
+    },
+    {
+      "query_id": "d1_doc0::topic_only",
+      "doc_id": "d1_doc0",
+      "domain": "optical instruments",
+      "level": "topic_only",
+      "text": "optical instruments"
+    },
+    {
+      "query_id": "d1_doc0t::verbatim",
+      "doc_id": "d1_doc0t",
+      "domain": "optical instruments",
+      "level": "verbatim",
+      "text": "Cindrale (built Fenwick Cross, 1914-1921) couples a ground borosilicate prism of sintered alumina to a flywheel."
+    },
+    {
+      "query_id": "d1_doc0t::no_name",
+      "doc_id": "d1_doc0t",
+      "domain": "optical instruments",
+      "level": "no_name",
+      "text": "it (built Fenwick Cross, 1914-1921) couples a ground borosilicate prism of sintered alumina to a flywheel."
+    },
+    {
+      "query_id": "d1_doc0t::light",
+      "doc_id": "d1_doc0t",
+      "domain": "optical instruments",
+      "level": "light",
+      "text": "Cindrale (built Fenwick Cross, 1914-1921) couples a ground borosilicate of sintered alumina to a flywheel."
+    },
+    {
+      "query_id": "d1_doc0t::paraphrase",
+      "doc_id": "d1_doc0t",
+      "domain": "optical instruments",
+      "level": "paraphrase",
+      "text": "Cindrale (built Fenwick Cross, 1914-1921) joins a ground borosilicate prism of sintered alumina to a flywheel."
+    },
+    {
+      "query_id": "d1_doc0t::reordered",
+      "doc_id": "d1_doc0t",
+      "domain": "optical instruments",
+      "level": "reordered",
+      "text": "1914-1921) couples a ground Cindrale (built Fenwick Cross, alumina to a flywheel. borosilicate prism of sintered"
+    },
+    {
+      "query_id": "d1_doc0t::heavy",
+      "doc_id": "d1_doc0t",
+      "domain": "optical instruments",
+      "level": "heavy",
+      "text": "flywheel. ... 1914-1921) ... Fenwick ... borosilicate"
+    },
+    {
+      "query_id": "d1_doc0t::shared_fact",
+      "doc_id": "d1_doc0t",
+      "domain": "optical instruments",
+      "level": "shared_fact",
+      "text": "the collimator drifts when the housing warms"
+    },
+    {
+      "query_id": "d1_doc0t::topic_only",
+      "doc_id": "d1_doc0t",
+      "domain": "optical instruments",
+      "level": "topic_only",
+      "text": "optical instruments"
+    },
+    {
+      "query_id": "d1_doc1::verbatim",
+      "doc_id": "d1_doc1",
+      "domain": "optical instruments",
+      "level": "verbatim",
+      "text": "In 1915 the Brackenhill works issued drawings for the Perrowick, a machine built around a ground borosilicate prism of annealed nickel."
+    },
+    {
+      "query_id": "d1_doc1::no_name",
+      "doc_id": "d1_doc1",
+      "domain": "optical instruments",
+      "level": "no_name",
+      "text": "In 1915 the Brackenhill works issued drawings for the it, a machine built around a ground borosilicate prism of annealed nickel."
+    },
+    {
+      "query_id": "d1_doc1::light",
+      "doc_id": "d1_doc1",
+      "domain": "optical instruments",
+      "level": "light",
+      "text": "In 1915 the Brackenhill works issued drawings for the Perrowick, a built a ground borosilicate of annealed nickel."
+    },
+    {
+      "query_id": "d1_doc1::paraphrase",
+      "doc_id": "d1_doc1",
+      "domain": "optical instruments",
+      "level": "paraphrase",
+      "text": "In 1915 the Brackenhill works published plans for the Perrowick, a apparatus constructed around a ground borosilicate prism of annealed nickel."
+    },
+    {
+      "query_id": "d1_doc1::reordered",
+      "doc_id": "d1_doc1",
+      "domain": "optical instruments",
+      "level": "reordered",
+      "text": "borosilicate prism of annealed the Perrowick, a machine nickel. In 1915 the Brackenhill built around a ground works issued drawings for"
+    },
+    {
+      "query_id": "d1_doc1::heavy",
+      "doc_id": "d1_doc1",
+      "domain": "optical instruments",
+      "level": "heavy",
+      "text": "around ... Perrowick, ... ground ... issued ... works"
+    },
+    {
+      "query_id": "d1_doc1::shared_fact",
+      "doc_id": "d1_doc1",
+      "domain": "optical instruments",
+      "level": "shared_fact",
+      "text": "the collimator drifts when the housing warms"
+    },
+    {
+      "query_id": "d1_doc1::topic_only",
+      "doc_id": "d1_doc1",
+      "domain": "optical instruments",
+      "level": "topic_only",
+      "text": "optical instruments"
+    },
+    {
+      "query_id": "d1_doc1t::verbatim",
+      "doc_id": "d1_doc1t",
+      "domain": "optical instruments",
+      "level": "verbatim",
+      "text": "Perrowicke was built at Marlthorpe between 1917 and 1925 to drive a ground borosilicate prism made of galvanised steel."
+    },
+    {
+      "query_id": "d1_doc1t::no_name",
+      "doc_id": "d1_doc1t",
+      "domain": "optical instruments",
+      "level": "no_name",
+      "text": "it was built at Marlthorpe between 1917 and 1925 to drive a ground borosilicate prism made of galvanised steel."
+    },
+    {
+      "query_id": "d1_doc1t::light",
+      "doc_id": "d1_doc1t",
+      "domain": "optical instruments",
+      "level": "light",
+      "text": "Perrowicke was at Marlthorpe between 1917 and 1925 drive a ground borosilicate galvanised steel."
+    },
+    {
+      "query_id": "d1_doc1t::paraphrase",
+      "doc_id": "d1_doc1t",
+      "domain": "optical instruments",
+      "level": "paraphrase",
+      "text": "Perrowicke was constructed at Marlthorpe between 1917 and 1925 to drive a ground borosilicate prism made of galvanised steel."
+    },
+    {
+      "query_id": "d1_doc1t::reordered",
+      "doc_id": "d1_doc1t",
+      "domain": "optical instruments",
+      "level": "reordered",
+      "text": "1925 to drive a Perrowicke was built at ground borosilicate prism made Marlthorpe between 1917 and of galvanised steel."
+    },
+    {
+      "query_id": "d1_doc1t::heavy",
+      "doc_id": "d1_doc1t",
+      "domain": "optical instruments",
+      "level": "heavy",
+      "text": "1917 ... prism ... drive ... 1925 ... Marlthorpe"
+    },
+    {
+      "query_id": "d1_doc1t::shared_fact",
+      "doc_id": "d1_doc1t",
+      "domain": "optical instruments",
+      "level": "shared_fact",
+      "text": "the collimator drifts when the housing warms"
+    },
+    {
+      "query_id": "d1_doc1t::topic_only",
+      "doc_id": "d1_doc1t",
+      "domain": "optical instruments",
+      "level": "topic_only",
+      "text": "optical instruments"
+    },
+    {
+      "query_id": "d1_doc2::verbatim",
+      "doc_id": "d1_doc2",
+      "domain": "optical instruments",
+      "level": "verbatim",
+      "text": "Aurelith (built Ostmarsh, 1918-1927) couples a ground borosilicate prism of laminated beech to a flywheel."
+    },
+    {
+      "query_id": "d1_doc2::no_name",
+      "doc_id": "d1_doc2",
+      "domain": "optical instruments",
+      "level": "no_name",
+      "text": "it (built Ostmarsh, 1918-1927) couples a ground borosilicate prism of laminated beech to a flywheel."
+    },
+    {
+      "query_id": "d1_doc2::light",
+      "doc_id": "d1_doc2",
+      "domain": "optical instruments",
+      "level": "light",
+      "text": "Ostmarsh, 1918-1927) couples a borosilicate of laminated beech to a flywheel."
+    },
+    {
+      "query_id": "d1_doc2::paraphrase",
+      "doc_id": "d1_doc2",
+      "domain": "optical instruments",
+      "level": "paraphrase",
+      "text": "Aurelith (built Ostmarsh, 1918-1927) joins a ground borosilicate prism of laminated beech to a flywheel."
+    },
+    {
+      "query_id": "d1_doc2::reordered",
+      "doc_id": "d1_doc2",
+      "domain": "optical instruments",
+      "level": "reordered",
+      "text": "to a flywheel. Aurelith (built Ostmarsh, 1918-1927) prism of laminated beech couples a ground borosilicate"
+    },
+    {
+      "query_id": "d1_doc2::heavy",
+      "doc_id": "d1_doc2",
+      "domain": "optical instruments",
+      "level": "heavy",
+      "text": "laminated ... Aurelith ... couples ... borosilicate"
+    },
+    {
+      "query_id": "d1_doc2::shared_fact",
+      "doc_id": "d1_doc2",
+      "domain": "optical instruments",
+      "level": "shared_fact",
+      "text": "the collimator drifts when the housing warms"
+    },
+    {
+      "query_id": "d1_doc2::topic_only",
+      "doc_id": "d1_doc2",
+      "domain": "optical instruments",
+      "level": "topic_only",
+      "text": "optical instruments"
+    },
+    {
+      "query_id": "d1_doc2t::verbatim",
+      "doc_id": "d1_doc2t",
+      "domain": "optical instruments",
+      "level": "verbatim",
+      "text": "A ground borosilicate prism of cast iron is the working heart of the Aurithane, assembled at Ravensdale in 1920."
+    },
+    {
+      "query_id": "d1_doc2t::no_name",
+      "doc_id": "d1_doc2t",
+      "domain": "optical instruments",
+      "level": "no_name",
+      "text": "A ground borosilicate prism of cast iron is the working heart of the it, assembled at Ravensdale in 1920."
+    },
+    {
+      "query_id": "d1_doc2t::light",
+      "doc_id": "d1_doc2t",
+      "domain": "optical instruments",
+      "level": "light",
+      "text": "A ground borosilicate prism of cast is the working heart of the Aurithane, assembled at Ravensdale in 1920."
+    },
+    {
+      "query_id": "d1_doc2t::paraphrase",
+      "doc_id": "d1_doc2t",
+      "domain": "optical instruments",
+      "level": "paraphrase",
+      "text": "A ground borosilicate prism of cast iron is the operative core of the Aurithane, erected at Ravensdale in 1920."
+    },
+    {
+      "query_id": "d1_doc2t::reordered",
+      "doc_id": "d1_doc2t",
+      "domain": "optical instruments",
+      "level": "reordered",
+      "text": "Ravensdale in 1920. the working heart of A ground borosilicate prism the Aurithane, assembled at of cast iron is"
+    },
+    {
+      "query_id": "d1_doc2t::heavy",
+      "doc_id": "d1_doc2t",
+      "domain": "optical instruments",
+      "level": "heavy",
+      "text": "heart ... iron ... cast ... ground"
+    },
+    {
+      "query_id": "d1_doc2t::shared_fact",
+      "doc_id": "d1_doc2t",
+      "domain": "optical instruments",
+      "level": "shared_fact",
+      "text": "the collimator drifts when the housing warms"
+    },
+    {
+      "query_id": "d1_doc2t::topic_only",
+      "doc_id": "d1_doc2t",
+      "domain": "optical instruments",
+      "level": "topic_only",
+      "text": "optical instruments"
+    },
+    {
+      "query_id": "d1_doc3::verbatim",
+      "doc_id": "d1_doc3",
+      "domain": "optical instruments",
+      "level": "verbatim",
+      "text": "Thornsgate was built at Fenwick Cross between 1921 and 1931 to drive a ground borosilicate prism made of sintered alumina."
+    },
+    {
+      "query_id": "d1_doc3::no_name",
+      "doc_id": "d1_doc3",
+      "domain": "optical instruments",
+      "level": "no_name",
+      "text": "it was built at Fenwick Cross between 1921 and 1931 to drive a ground borosilicate prism made of sintered alumina."
+    },
+    {
+      "query_id": "d1_doc3::light",
+      "doc_id": "d1_doc3",
+      "domain": "optical instruments",
+      "level": "light",
+      "text": "Thornsgate was built at Fenwick between 1921 and 1931 to drive a ground borosilicate made of alumina."
+    },
+    {
+      "query_id": "d1_doc3::paraphrase",
+      "doc_id": "d1_doc3",
+      "domain": "optical instruments",
+      "level": "paraphrase",
+      "text": "Thornsgate was constructed at Fenwick Cross between 1921 and 1931 to drive a ground borosilicate prism made of sintered alumina."
+    },
+    {
+      "query_id": "d1_doc3::reordered",
+      "doc_id": "d1_doc3",
+      "domain": "optical instruments",
+      "level": "reordered",
+      "text": "Fenwick Cross between 1921 made of sintered alumina. and 1931 to drive Thornsgate was built at a ground borosilicate prism"
+    },
+    {
+      "query_id": "d1_doc3::heavy",
+      "doc_id": "d1_doc3",
+      "domain": "optical instruments",
+      "level": "heavy",
+      "text": "made ... Thornsgate ... sintered ... 1921 ... drive"
+    },
+    {
+      "query_id": "d1_doc3::shared_fact",
+      "doc_id": "d1_doc3",
+      "domain": "optical instruments",
+      "level": "shared_fact",
+      "text": "the collimator drifts when the housing warms"
+    },
+    {
+      "query_id": "d1_doc3::topic_only",
+      "doc_id": "d1_doc3",
+      "domain": "optical instruments",
+      "level": "topic_only",
+      "text": "optical instruments"
+    },
+    {
+      "query_id": "d1_doc3t::verbatim",
+      "doc_id": "d1_doc3t",
+      "domain": "optical instruments",
+      "level": "verbatim",
+      "text": "In 1923 the Thistledown works issued drawings for the Thornsgarth, a machine built around a ground borosilicate prism of phosphor bronze."
+    },
+    {
+      "query_id": "d1_doc3t::no_name",
+      "doc_id": "d1_doc3t",
+      "domain": "optical instruments",
+      "level": "no_name",
+      "text": "In 1923 the Thistledown works issued drawings for the it, a machine built around a ground borosilicate prism of phosphor bronze."
+    },
+    {
+      "query_id": "d1_doc3t::light",
+      "doc_id": "d1_doc3t",
+      "domain": "optical instruments",
+      "level": "light",
+      "text": "In Thistledown drawings for the Thornsgarth, a machine built around a ground prism of bronze."
+    },
+    {
+      "query_id": "d1_doc3t::paraphrase",
+      "doc_id": "d1_doc3t",
+      "domain": "optical instruments",
+      "level": "paraphrase",
+      "text": "In 1923 the Thistledown works published plans for the Thornsgarth, a apparatus constructed around a ground borosilicate prism of phosphor bronze."
+    },
+    {
+      "query_id": "d1_doc3t::reordered",
+      "doc_id": "d1_doc3t",
+      "domain": "optical instruments",
+      "level": "reordered",
+      "text": "built around a ground bronze. In 1923 the Thistledown the Thornsgarth, a machine borosilicate prism of phosphor works issued drawings for"
+    },
+    {
+      "query_id": "d1_doc3t::heavy",
+      "doc_id": "d1_doc3t",
+      "domain": "optical instruments",
+      "level": "heavy",
+      "text": "built ... issued ... phosphor ... bronze. ... prism"
+    },
+    {
+      "query_id": "d1_doc3t::shared_fact",
+      "doc_id": "d1_doc3t",
+      "domain": "optical instruments",
+      "level": "shared_fact",
+      "text": "the collimator drifts when the housing warms"
+    },
+    {
+      "query_id": "d1_doc3t::topic_only",
+      "doc_id": "d1_doc3t",
+      "domain": "optical instruments",
+      "level": "topic_only",
+      "text": "optical instruments"
+    },
+    {
+      "query_id": "d2_doc0::verbatim",
+      "doc_id": "d2_doc0",
+      "domain": "acoustic devices",
+      "level": "verbatim",
+      "text": "In 1924 the Marlthorpe works issued drawings for the Dunmarch, a machine built around a tuned brass resonator of annealed nickel."
+    },
+    {
+      "query_id": "d2_doc0::no_name",
+      "doc_id": "d2_doc0",
+      "domain": "acoustic devices",
+      "level": "no_name",
+      "text": "In 1924 the Marlthorpe works issued drawings for the it, a machine built around a tuned brass resonator of annealed nickel."
+    },
+    {
+      "query_id": "d2_doc0::light",
+      "doc_id": "d2_doc0",
+      "domain": "acoustic devices",
+      "level": "light",
+      "text": "In 1924 works drawings the a machine around a tuned brass nickel."
+    },
+    {
+      "query_id": "d2_doc0::paraphrase",
+      "doc_id": "d2_doc0",
+      "domain": "acoustic devices",
+      "level": "paraphrase",
+      "text": "In 1924 the Marlthorpe works published plans for the Dunmarch, a apparatus constructed around a tuned brass resonator of annealed nickel."
+    },
+    {
+      "query_id": "d2_doc0::reordered",
+      "doc_id": "d2_doc0",
+      "domain": "acoustic devices",
+      "level": "reordered",
+      "text": "nickel. built around a tuned works issued drawings for In 1924 the Marlthorpe brass resonator of annealed the Dunmarch, a machine"
+    },
+    {
+      "query_id": "d2_doc0::heavy",
+      "doc_id": "d2_doc0",
+      "domain": "acoustic devices",
+      "level": "heavy",
+      "text": "tuned ... machine ... 1924 ... drawings ... issued"
+    },
+    {
+      "query_id": "d2_doc0::shared_fact",
+      "doc_id": "d2_doc0",
+      "domain": "acoustic devices",
+      "level": "shared_fact",
+      "text": "the damping felt degrades in humid air"
+    },
+    {
+      "query_id": "d2_doc0::topic_only",
+      "doc_id": "d2_doc0",
+      "domain": "acoustic devices",
+      "level": "topic_only",
+      "text": "acoustic devices"
+    },
+    {
+      "query_id": "d2_doc0t::verbatim",
+      "doc_id": "d2_doc0t",
+      "domain": "acoustic devices",
+      "level": "verbatim",
+      "text": "Dunmarsh was built at Cobbleworth between 1926 and 1933 to drive a tuned brass resonator made of galvanised steel."
+    },
+    {
+      "query_id": "d2_doc0t::no_name",
+      "doc_id": "d2_doc0t",
+      "domain": "acoustic devices",
+      "level": "no_name",
+      "text": "it was built at Cobbleworth between 1926 and 1933 to drive a tuned brass resonator made of galvanised steel."
+    },
+    {
+      "query_id": "d2_doc0t::light",
+      "doc_id": "d2_doc0t",
+      "domain": "acoustic devices",
+      "level": "light",
+      "text": "was at Cobbleworth between 1926 and 1933 to drive tuned brass resonator made of steel."
+    },
+    {
+      "query_id": "d2_doc0t::paraphrase",
+      "doc_id": "d2_doc0t",
+      "domain": "acoustic devices",
+      "level": "paraphrase",
+      "text": "Dunmarsh was constructed at Cobbleworth between 1926 and 1933 to drive a tuned brass resonator made of galvanised steel."
+    },
+    {
+      "query_id": "d2_doc0t::reordered",
+      "doc_id": "d2_doc0t",
+      "domain": "acoustic devices",
+      "level": "reordered",
+      "text": "of galvanised steel. tuned brass resonator made 1933 to drive a Dunmarsh was built at Cobbleworth between 1926 and"
+    },
+    {
+      "query_id": "d2_doc0t::heavy",
+      "doc_id": "d2_doc0t",
+      "domain": "acoustic devices",
+      "level": "heavy",
+      "text": "galvanised ... brass ... made ... 1933 ... between"
+    },
+    {
+      "query_id": "d2_doc0t::shared_fact",
+      "doc_id": "d2_doc0t",
+      "domain": "acoustic devices",
+      "level": "shared_fact",
+      "text": "the damping felt degrades in humid air"
+    },
+    {
+      "query_id": "d2_doc0t::topic_only",
+      "doc_id": "d2_doc0t",
+      "domain": "acoustic devices",
+      "level": "topic_only",
+      "text": "acoustic devices"
+    },
+    {
+      "query_id": "d2_doc1::verbatim",
+      "doc_id": "d2_doc1",
+      "domain": "acoustic devices",
+      "level": "verbatim",
+      "text": "Ebonvale (built Ravensdale, 1927-1935) couples a tuned brass resonator of laminated beech to a flywheel."
+    },
+    {
+      "query_id": "d2_doc1::no_name",
+      "doc_id": "d2_doc1",
+      "domain": "acoustic devices",
+      "level": "no_name",
+      "text": "it (built Ravensdale, 1927-1935) couples a tuned brass resonator of laminated beech to a flywheel."
+    },
+    {
+      "query_id": "d2_doc1::light",
+      "doc_id": "d2_doc1",
+      "domain": "acoustic devices",
+      "level": "light",
+      "text": "Ebonvale (built Ravensdale, couples a brass resonator of beech to a flywheel."
+    },
+    {
+      "query_id": "d2_doc1::paraphrase",
+      "doc_id": "d2_doc1",
+      "domain": "acoustic devices",
+      "level": "paraphrase",
+      "text": "Ebonvale (built Ravensdale, 1927-1935) joins a tuned brass resonator of laminated beech to a flywheel."
+    },
+    {
+      "query_id": "d2_doc1::reordered",
+      "doc_id": "d2_doc1",
+      "domain": "acoustic devices",
+      "level": "reordered",
+      "text": "Ebonvale (built Ravensdale, 1927-1935) resonator of laminated beech to a flywheel. couples a tuned brass"
+    },
+    {
+      "query_id": "d2_doc1::heavy",
+      "doc_id": "d2_doc1",
+      "domain": "acoustic devices",
+      "level": "heavy",
+      "text": "Ravensdale, ... (built ... 1927-1935) ... flywheel."
+    },
+    {
+      "query_id": "d2_doc1::shared_fact",
+      "doc_id": "d2_doc1",
+      "domain": "acoustic devices",
+      "level": "shared_fact",
+      "text": "the damping felt degrades in humid air"
+    },
+    {
+      "query_id": "d2_doc1::topic_only",
+      "doc_id": "d2_doc1",
+      "domain": "acoustic devices",
+      "level": "topic_only",
+      "text": "acoustic devices"
+    },
+    {
+      "query_id": "d2_doc1t::verbatim",
+      "doc_id": "d2_doc1t",
+      "domain": "acoustic devices",
+      "level": "verbatim",
+      "text": "A tuned brass resonator of cast iron is the working heart of the Ebonmoor, assembled at Tarnholt in 1929."
+    },
+    {
+      "query_id": "d2_doc1t::no_name",
+      "doc_id": "d2_doc1t",
+      "domain": "acoustic devices",
+      "level": "no_name",
+      "text": "A tuned brass resonator of cast iron is the working heart of the it, assembled at Tarnholt in 1929."
+    },
+    {
+      "query_id": "d2_doc1t::light",
+      "doc_id": "d2_doc1t",
+      "domain": "acoustic devices",
+      "level": "light",
+      "text": "A tuned resonator of iron is the working heart the Ebonmoor, assembled at in 1929."
+    },
+    {
+      "query_id": "d2_doc1t::paraphrase",
+      "doc_id": "d2_doc1t",
+      "domain": "acoustic devices",
+      "level": "paraphrase",
+      "text": "A tuned brass resonator of cast iron is the operative core of the Ebonmoor, erected at Tarnholt in 1929."
+    },
+    {
+      "query_id": "d2_doc1t::reordered",
+      "doc_id": "d2_doc1t",
+      "domain": "acoustic devices",
+      "level": "reordered",
+      "text": "of cast iron is the Ebonmoor, assembled at A tuned brass resonator Tarnholt in 1929. the working heart of"
+    },
+    {
+      "query_id": "d2_doc1t::heavy",
+      "doc_id": "d2_doc1t",
+      "domain": "acoustic devices",
+      "level": "heavy",
+      "text": "tuned ... assembled ... cast ... Tarnholt"
+    },
+    {
+      "query_id": "d2_doc1t::shared_fact",
+      "doc_id": "d2_doc1t",
+      "domain": "acoustic devices",
+      "level": "shared_fact",
+      "text": "the damping felt degrades in humid air"
+    },
+    {
+      "query_id": "d2_doc1t::topic_only",
+      "doc_id": "d2_doc1t",
+      "domain": "acoustic devices",
+      "level": "topic_only",
+      "text": "acoustic devices"
+    },
+    {
+      "query_id": "d2_doc2::verbatim",
+      "doc_id": "d2_doc2",
+      "domain": "acoustic devices",
+      "level": "verbatim",
+      "text": "Skarrow was built at Thistledown between 1930 and 1939 to drive a tuned brass resonator made of sintered alumina."
+    },
+    {
+      "query_id": "d2_doc2::no_name",
+      "doc_id": "d2_doc2",
+      "domain": "acoustic devices",
+      "level": "no_name",
+      "text": "it was built at Thistledown between 1930 and 1939 to drive a tuned brass resonator made of sintered alumina."
+    },
+    {
+      "query_id": "d2_doc2::light",
+      "doc_id": "d2_doc2",
+      "domain": "acoustic devices",
+      "level": "light",
+      "text": "was built at 1930 and a tuned brass resonator made of sintered alumina."
+    },
+    {
+      "query_id": "d2_doc2::paraphrase",
+      "doc_id": "d2_doc2",
+      "domain": "acoustic devices",
+      "level": "paraphrase",
+      "text": "Skarrow was constructed at Thistledown between 1930 and 1939 to drive a tuned brass resonator made of sintered alumina."
+    },
+    {
+      "query_id": "d2_doc2::reordered",
+      "doc_id": "d2_doc2",
+      "domain": "acoustic devices",
+      "level": "reordered",
+      "text": "tuned brass resonator made Thistledown between 1930 and 1939 to drive a Skarrow was built at of sintered alumina."
+    },
+    {
+      "query_id": "d2_doc2::heavy",
+      "doc_id": "d2_doc2",
+      "domain": "acoustic devices",
+      "level": "heavy",
+      "text": "1930 ... sintered ... resonator ... made ... alumina."
+    },
+    {
+      "query_id": "d2_doc2::shared_fact",
+      "doc_id": "d2_doc2",
+      "domain": "acoustic devices",
+      "level": "shared_fact",
+      "text": "the damping felt degrades in humid air"
+    },
+    {
+      "query_id": "d2_doc2::topic_only",
+      "doc_id": "d2_doc2",
+      "domain": "acoustic devices",
+      "level": "topic_only",
+      "text": "acoustic devices"
+    },
+    {
+      "query_id": "d2_doc2t::verbatim",
+      "doc_id": "d2_doc2t",
+      "domain": "acoustic devices",
+      "level": "verbatim",
+      "text": "In 1932 the Vessmere works issued drawings for the Skarrick, a machine built around a tuned brass resonator of phosphor bronze."
+    },
+    {
+      "query_id": "d2_doc2t::no_name",
+      "doc_id": "d2_doc2t",
+      "domain": "acoustic devices",
+      "level": "no_name",
+      "text": "In 1932 the Vessmere works issued drawings for the it, a machine built around a tuned brass resonator of phosphor bronze."
+    },
+    {
+      "query_id": "d2_doc2t::light",
+      "doc_id": "d2_doc2t",
+      "domain": "acoustic devices",
+      "level": "light",
+      "text": "In 1932 Vessmere works issued drawings for the Skarrick, machine built tuned brass resonator of phosphor"
+    },
+    {
+      "query_id": "d2_doc2t::paraphrase",
+      "doc_id": "d2_doc2t",
+      "domain": "acoustic devices",
+      "level": "paraphrase",
+      "text": "In 1932 the Vessmere works published plans for the Skarrick, a apparatus constructed around a tuned brass resonator of phosphor bronze."
+    },
+    {
+      "query_id": "d2_doc2t::reordered",
+      "doc_id": "d2_doc2t",
+      "domain": "acoustic devices",
+      "level": "reordered",
+      "text": "works issued drawings for the Skarrick, a machine brass resonator of phosphor built around a tuned In 1932 the Vessmere bronze."
+    },
+    {
+      "query_id": "d2_doc2t::heavy",
+      "doc_id": "d2_doc2t",
+      "domain": "acoustic devices",
+      "level": "heavy",
+      "text": "machine ... Vessmere ... resonator ... brass ... phosphor"
+    },
+    {
+      "query_id": "d2_doc2t::shared_fact",
+      "doc_id": "d2_doc2t",
+      "domain": "acoustic devices",
+      "level": "shared_fact",
+      "text": "the damping felt degrades in humid air"
+    },
+    {
+      "query_id": "d2_doc2t::topic_only",
+      "doc_id": "d2_doc2t",
+      "domain": "acoustic devices",
+      "level": "topic_only",
+      "text": "acoustic devices"
+    },
+    {
+      "query_id": "d2_doc3::verbatim",
+      "doc_id": "d2_doc3",
+      "domain": "acoustic devices",
+      "level": "verbatim",
+      "text": "A tuned brass resonator of galvanised steel is the working heart of the Wrenfield, assembled at Cobbleworth in 1933."
+    },
+    {
+      "query_id": "d2_doc3::no_name",
+      "doc_id": "d2_doc3",
+      "domain": "acoustic devices",
+      "level": "no_name",
+      "text": "A tuned brass resonator of galvanised steel is the working heart of the it, assembled at Cobbleworth in 1933."
+    },
+    {
+      "query_id": "d2_doc3::light",
+      "doc_id": "d2_doc3",
+      "domain": "acoustic devices",
+      "level": "light",
+      "text": "A tuned resonator of galvanised steel is the working heart of the Wrenfield, assembled at Cobbleworth in 1933."
+    },
+    {
+      "query_id": "d2_doc3::paraphrase",
+      "doc_id": "d2_doc3",
+      "domain": "acoustic devices",
+      "level": "paraphrase",
+      "text": "A tuned brass resonator of galvanised steel is the operative core of the Wrenfield, erected at Cobbleworth in 1933."
+    },
+    {
+      "query_id": "d2_doc3::reordered",
+      "doc_id": "d2_doc3",
+      "domain": "acoustic devices",
+      "level": "reordered",
+      "text": "the working heart of A tuned brass resonator Cobbleworth in 1933. the Wrenfield, assembled at of galvanised steel is"
+    },
+    {
+      "query_id": "d2_doc3::heavy",
+      "doc_id": "d2_doc3",
+      "domain": "acoustic devices",
+      "level": "heavy",
+      "text": "Cobbleworth ... steel ... brass ... tuned"
+    },
+    {
+      "query_id": "d2_doc3::shared_fact",
+      "doc_id": "d2_doc3",
+      "domain": "acoustic devices",
+      "level": "shared_fact",
+      "text": "the damping felt degrades in humid air"
+    },
+    {
+      "query_id": "d2_doc3::topic_only",
+      "doc_id": "d2_doc3",
+      "domain": "acoustic devices",
+      "level": "topic_only",
+      "text": "acoustic devices"
+    },
+    {
+      "query_id": "d2_doc3t::verbatim",
+      "doc_id": "d2_doc3t",
+      "domain": "acoustic devices",
+      "level": "verbatim",
+      "text": "Wrenfell (built Grimsdale, 1935-1945) couples a tuned brass resonator of annealed nickel to a flywheel."
+    },
+    {
+      "query_id": "d2_doc3t::no_name",
+      "doc_id": "d2_doc3t",
+      "domain": "acoustic devices",
+      "level": "no_name",
+      "text": "it (built Grimsdale, 1935-1945) couples a tuned brass resonator of annealed nickel to a flywheel."
+    },
+    {
+      "query_id": "d2_doc3t::light",
+      "doc_id": "d2_doc3t",
+      "domain": "acoustic devices",
+      "level": "light",
+      "text": "Wrenfell (built Grimsdale, 1935-1945) couples a brass of annealed to flywheel."
+    },
+    {
+      "query_id": "d2_doc3t::paraphrase",
+      "doc_id": "d2_doc3t",
+      "domain": "acoustic devices",
+      "level": "paraphrase",
+      "text": "Wrenfell (built Grimsdale, 1935-1945) joins a tuned brass resonator of annealed nickel to a flywheel."
+    },
+    {
+      "query_id": "d2_doc3t::reordered",
+      "doc_id": "d2_doc3t",
+      "domain": "acoustic devices",
+      "level": "reordered",
+      "text": "Wrenfell (built Grimsdale, 1935-1945) couples a tuned brass resonator of annealed nickel to a flywheel."
+    },
+    {
+      "query_id": "d2_doc3t::heavy",
+      "doc_id": "d2_doc3t",
+      "domain": "acoustic devices",
+      "level": "heavy",
+      "text": "tuned ... flywheel. ... Wrenfell ... couples"
+    },
+    {
+      "query_id": "d2_doc3t::shared_fact",
+      "doc_id": "d2_doc3t",
+      "domain": "acoustic devices",
+      "level": "shared_fact",
+      "text": "the damping felt degrades in humid air"
+    },
+    {
+      "query_id": "d2_doc3t::topic_only",
+      "doc_id": "d2_doc3t",
+      "domain": "acoustic devices",
+      "level": "topic_only",
+      "text": "acoustic devices"
+    },
+    {
+      "query_id": "d3_doc0::verbatim",
+      "doc_id": "d3_doc0",
+      "domain": "thermal systems",
+      "level": "verbatim",
+      "text": "Marlowe (built Tarnholt, 1936-1943) couples a helical exchanger coil of laminated beech to a flywheel."
+    },
+    {
+      "query_id": "d3_doc0::no_name",
+      "doc_id": "d3_doc0",
+      "domain": "thermal systems",
+      "level": "no_name",
+      "text": "it (built Tarnholt, 1936-1943) couples a helical exchanger coil of laminated beech to a flywheel."
+    },
+    {
+      "query_id": "d3_doc0::light",
+      "doc_id": "d3_doc0",
+      "domain": "thermal systems",
+      "level": "light",
+      "text": "Marlowe (built Tarnholt, 1936-1943) couples a helical coil of laminated beech a flywheel."
+    },
+    {
+      "query_id": "d3_doc0::paraphrase",
+      "doc_id": "d3_doc0",
+      "domain": "thermal systems",
+      "level": "paraphrase",
+      "text": "Marlowe (built Tarnholt, 1936-1943) joins a helical exchanger coil of laminated beech to a flywheel."
+    },
+    {
+      "query_id": "d3_doc0::reordered",
+      "doc_id": "d3_doc0",
+      "domain": "thermal systems",
+      "level": "reordered",
+      "text": "couples a helical exchanger Marlowe (built Tarnholt, 1936-1943) to a flywheel. coil of laminated beech"
+    },
+    {
+      "query_id": "d3_doc0::heavy",
+      "doc_id": "d3_doc0",
+      "domain": "thermal systems",
+      "level": "heavy",
+      "text": "beech ... laminated ... Tarnholt, ... coil"
+    },
+    {
+      "query_id": "d3_doc0::shared_fact",
+      "doc_id": "d3_doc0",
+      "domain": "thermal systems",
+      "level": "shared_fact",
+      "text": "the return line clogs with scale"
+    },
+    {
+      "query_id": "d3_doc0::topic_only",
+      "doc_id": "d3_doc0",
+      "domain": "thermal systems",
+      "level": "topic_only",
+      "text": "thermal systems"
+    },
+    {
+      "query_id": "d3_doc0t::verbatim",
+      "doc_id": "d3_doc0t",
+      "domain": "thermal systems",
+      "level": "verbatim",
+      "text": "A helical exchanger coil of cast iron is the working heart of the Marlowen, assembled at Aldermoor in 1938."
+    },
+    {
+      "query_id": "d3_doc0t::no_name",
+      "doc_id": "d3_doc0t",
+      "domain": "thermal systems",
+      "level": "no_name",
+      "text": "A helical exchanger coil of cast iron is the working heart of the it, assembled at Aldermoor in 1938."
+    },
+    {
+      "query_id": "d3_doc0t::light",
+      "doc_id": "d3_doc0t",
+      "domain": "thermal systems",
+      "level": "light",
+      "text": "A coil of cast iron the working heart of the Marlowen, assembled at Aldermoor 1938."
+    },
+    {
+      "query_id": "d3_doc0t::paraphrase",
+      "doc_id": "d3_doc0t",
+      "domain": "thermal systems",
+      "level": "paraphrase",
+      "text": "A helical exchanger coil of cast iron is the operative core of the Marlowen, erected at Aldermoor in 1938."
+    },
+    {
+      "query_id": "d3_doc0t::reordered",
+      "doc_id": "d3_doc0t",
+      "domain": "thermal systems",
+      "level": "reordered",
+      "text": "Aldermoor in 1938. the working heart of A helical exchanger coil of cast iron is the Marlowen, assembled at"
+    },
+    {
+      "query_id": "d3_doc0t::heavy",
+      "doc_id": "d3_doc0t",
+      "domain": "thermal systems",
+      "level": "heavy",
+      "text": "helical ... Aldermoor ... Marlowen, ... heart"
+    },
+    {
+      "query_id": "d3_doc0t::shared_fact",
+      "doc_id": "d3_doc0t",
+      "domain": "thermal systems",
+      "level": "shared_fact",
+      "text": "the return line clogs with scale"
+    },
+    {
+      "query_id": "d3_doc0t::topic_only",
+      "doc_id": "d3_doc0t",
+      "domain": "thermal systems",
+      "level": "topic_only",
+      "text": "thermal systems"
+    },
+    {
+      "query_id": "d3_doc1::verbatim",
+      "doc_id": "d3_doc1",
+      "domain": "thermal systems",
+      "level": "verbatim",
+      "text": "Tessaly was built at Vessmere between 1939 and 1947 to drive a helical exchanger coil made of sintered alumina."
+    },
+    {
+      "query_id": "d3_doc1::no_name",
+      "doc_id": "d3_doc1",
+      "domain": "thermal systems",
+      "level": "no_name",
+      "text": "it was built at Vessmere between 1939 and 1947 to drive a helical exchanger coil made of sintered alumina."
+    },
+    {
+      "query_id": "d3_doc1::light",
+      "doc_id": "d3_doc1",
+      "domain": "thermal systems",
+      "level": "light",
+      "text": "Tessaly was built Vessmere between 1939 and 1947 drive a helical exchanger coil made of sintered"
+    },
+    {
+      "query_id": "d3_doc1::paraphrase",
+      "doc_id": "d3_doc1",
+      "domain": "thermal systems",
+      "level": "paraphrase",
+      "text": "Tessaly was constructed at Vessmere between 1939 and 1947 to drive a helical exchanger coil made of sintered alumina."
+    },
+    {
+      "query_id": "d3_doc1::reordered",
+      "doc_id": "d3_doc1",
+      "domain": "thermal systems",
+      "level": "reordered",
+      "text": "of sintered alumina. helical exchanger coil made Tessaly was built at 1947 to drive a Vessmere between 1939 and"
+    },
+    {
+      "query_id": "d3_doc1::heavy",
+      "doc_id": "d3_doc1",
+      "domain": "thermal systems",
+      "level": "heavy",
+      "text": "Vessmere ... helical ... drive ... sintered ... alumina."
+    },
+    {
+      "query_id": "d3_doc1::shared_fact",
+      "doc_id": "d3_doc1",
+      "domain": "thermal systems",
+      "level": "shared_fact",
+      "text": "the return line clogs with scale"
+    },
+    {
+      "query_id": "d3_doc1::topic_only",
+      "doc_id": "d3_doc1",
+      "domain": "thermal systems",
+      "level": "topic_only",
+      "text": "thermal systems"
+    },
+    {
+      "query_id": "d3_doc1t::verbatim",
+      "doc_id": "d3_doc1t",
+      "domain": "thermal systems",
+      "level": "verbatim",
+      "text": "In 1941 the Caldervale works issued drawings for the Tessalind, a machine built around a helical exchanger coil of phosphor bronze."
+    },
+    {
+      "query_id": "d3_doc1t::no_name",
+      "doc_id": "d3_doc1t",
+      "domain": "thermal systems",
+      "level": "no_name",
+      "text": "In 1941 the Caldervale works issued drawings for the it, a machine built around a helical exchanger coil of phosphor bronze."
+    },
+    {
+      "query_id": "d3_doc1t::light",
+      "doc_id": "d3_doc1t",
+      "domain": "thermal systems",
+      "level": "light",
+      "text": "In 1941 the Caldervale issued drawings for the Tessalind, a machine built around a helical bronze."
+    },
+    {
+      "query_id": "d3_doc1t::paraphrase",
+      "doc_id": "d3_doc1t",
+      "domain": "thermal systems",
+      "level": "paraphrase",
+      "text": "In 1941 the Caldervale works published plans for the Tessalind, a apparatus constructed around a helical exchanger coil of phosphor bronze."
+    },
+    {
+      "query_id": "d3_doc1t::reordered",
+      "doc_id": "d3_doc1t",
+      "domain": "thermal systems",
+      "level": "reordered",
+      "text": "the Tessalind, a machine exchanger coil of phosphor works issued drawings for bronze. In 1941 the Caldervale built around a helical"
+    },
+    {
+      "query_id": "d3_doc1t::heavy",
+      "doc_id": "d3_doc1t",
+      "domain": "thermal systems",
+      "level": "heavy",
+      "text": "around ... coil ... built ... drawings ... machine"
+    },
+    {
+      "query_id": "d3_doc1t::shared_fact",
+      "doc_id": "d3_doc1t",
+      "domain": "thermal systems",
+      "level": "shared_fact",
+      "text": "the return line clogs with scale"
+    },
+    {
+      "query_id": "d3_doc1t::topic_only",
+      "doc_id": "d3_doc1t",
+      "domain": "thermal systems",
+      "level": "topic_only",
+      "text": "thermal systems"
+    },
+    {
+      "query_id": "d3_doc2::verbatim",
+      "doc_id": "d3_doc2",
+      "domain": "thermal systems",
+      "level": "verbatim",
+      "text": "A helical exchanger coil of galvanised steel is the working heart of the Grimsby, assembled at Grimsdale in 1942."
+    },
+    {
+      "query_id": "d3_doc2::no_name",
+      "doc_id": "d3_doc2",
+      "domain": "thermal systems",
+      "level": "no_name",
+      "text": "A helical exchanger coil of galvanised steel is the working heart of the it, assembled at Grimsdale in 1942."
+    },
+    {
+      "query_id": "d3_doc2::light",
+      "doc_id": "d3_doc2",
+      "domain": "thermal systems",
+      "level": "light",
+      "text": "helical exchanger of galvanised steel is the working heart of the assembled at Grimsdale in 1942."
+    },
+    {
+      "query_id": "d3_doc2::paraphrase",
+      "doc_id": "d3_doc2",
+      "domain": "thermal systems",
+      "level": "paraphrase",
+      "text": "A helical exchanger coil of galvanised steel is the operative core of the Grimsby, erected at Grimsdale in 1942."
+    },
+    {
+      "query_id": "d3_doc2::reordered",
+      "doc_id": "d3_doc2",
+      "domain": "thermal systems",
+      "level": "reordered",
+      "text": "Grimsdale in 1942. the Grimsby, assembled at A helical exchanger coil of galvanised steel is the working heart of"
+    },
+    {
+      "query_id": "d3_doc2::heavy",
+      "doc_id": "d3_doc2",
+      "domain": "thermal systems",
+      "level": "heavy",
+      "text": "steel ... exchanger ... heart ... 1942."
+    },
+    {
+      "query_id": "d3_doc2::shared_fact",
+      "doc_id": "d3_doc2",
+      "domain": "thermal systems",
+      "level": "shared_fact",
+      "text": "the return line clogs with scale"
+    },
+    {
+      "query_id": "d3_doc2::topic_only",
+      "doc_id": "d3_doc2",
+      "domain": "thermal systems",
+      "level": "topic_only",
+      "text": "thermal systems"
+    },
+    {
+      "query_id": "d3_doc2t::verbatim",
+      "doc_id": "d3_doc2t",
+      "domain": "thermal systems",
+      "level": "verbatim",
+      "text": "Grimsdale (built Brackenhill, 1944-1953) couples a helical exchanger coil of annealed nickel to a flywheel."
+    },
+    {
+      "query_id": "d3_doc2t::no_name",
+      "doc_id": "d3_doc2t",
+      "domain": "thermal systems",
+      "level": "no_name",
+      "text": "it (built Brackenhill, 1944-1953) couples a helical exchanger coil of annealed nickel to a flywheel."
+    },
+    {
+      "query_id": "d3_doc2t::light",
+      "doc_id": "d3_doc2t",
+      "domain": "thermal systems",
+      "level": "light",
+      "text": "(built Brackenhill, 1944-1953) couples a helical exchanger coil of nickel to a flywheel."
+    },
+    {
+      "query_id": "d3_doc2t::paraphrase",
+      "doc_id": "d3_doc2t",
+      "domain": "thermal systems",
+      "level": "paraphrase",
+      "text": "Grimsdale (built Brackenhill, 1944-1953) joins a helical exchanger coil of annealed nickel to a flywheel."
+    },
+    {
+      "query_id": "d3_doc2t::reordered",
+      "doc_id": "d3_doc2t",
+      "domain": "thermal systems",
+      "level": "reordered",
+      "text": "coil of annealed nickel to a flywheel. couples a helical exchanger Grimsdale (built Brackenhill, 1944-1953)"
+    },
+    {
+      "query_id": "d3_doc2t::heavy",
+      "doc_id": "d3_doc2t",
+      "domain": "thermal systems",
+      "level": "heavy",
+      "text": "1944-1953) ... annealed ... helical ... Brackenhill,"
+    },
+    {
+      "query_id": "d3_doc2t::shared_fact",
+      "doc_id": "d3_doc2t",
+      "domain": "thermal systems",
+      "level": "shared_fact",
+      "text": "the return line clogs with scale"
+    },
+    {
+      "query_id": "d3_doc2t::topic_only",
+      "doc_id": "d3_doc2t",
+      "domain": "thermal systems",
+      "level": "topic_only",
+      "text": "thermal systems"
+    },
+    {
+      "query_id": "d3_doc3::verbatim",
+      "doc_id": "d3_doc3",
+      "domain": "thermal systems",
+      "level": "verbatim",
+      "text": "In 1945 the Aldermoor works issued drawings for the Oakhurst, a machine built around a helical exchanger coil of cast iron."
+    },
+    {
+      "query_id": "d3_doc3::no_name",
+      "doc_id": "d3_doc3",
+      "domain": "thermal systems",
+      "level": "no_name",
+      "text": "In 1945 the Aldermoor works issued drawings for the it, a machine built around a helical exchanger coil of cast iron."
+    },
+    {
+      "query_id": "d3_doc3::light",
+      "doc_id": "d3_doc3",
+      "domain": "thermal systems",
+      "level": "light",
+      "text": "In 1945 the Aldermoor works issued drawings the Oakhurst, a machine built around a helical exchanger coil of cast"
+    },
+    {
+      "query_id": "d3_doc3::paraphrase",
+      "doc_id": "d3_doc3",
+      "domain": "thermal systems",
+      "level": "paraphrase",
+      "text": "In 1945 the Aldermoor works published plans for the Oakhurst, a apparatus constructed around a helical exchanger coil of cast iron."
+    },
+    {
+      "query_id": "d3_doc3::reordered",
+      "doc_id": "d3_doc3",
+      "domain": "thermal systems",
+      "level": "reordered",
+      "text": "iron. exchanger coil of cast In 1945 the Aldermoor built around a helical the Oakhurst, a machine works issued drawings for"
+    },
+    {
+      "query_id": "d3_doc3::heavy",
+      "doc_id": "d3_doc3",
+      "domain": "thermal systems",
+      "level": "heavy",
+      "text": "iron. ... drawings ... around ... 1945 ... cast"
+    },
+    {
+      "query_id": "d3_doc3::shared_fact",
+      "doc_id": "d3_doc3",
+      "domain": "thermal systems",
+      "level": "shared_fact",
+      "text": "the return line clogs with scale"
+    },
+    {
+      "query_id": "d3_doc3::topic_only",
+      "doc_id": "d3_doc3",
+      "domain": "thermal systems",
+      "level": "topic_only",
+      "text": "thermal systems"
+    },
+    {
+      "query_id": "d3_doc3t::verbatim",
+      "doc_id": "d3_doc3t",
+      "domain": "thermal systems",
+      "level": "verbatim",
+      "text": "Oakenholt was built at Ostmarsh between 1947 and 1957 to drive a helical exchanger coil made of laminated beech."
+    },
+    {
+      "query_id": "d3_doc3t::no_name",
+      "doc_id": "d3_doc3t",
+      "domain": "thermal systems",
+      "level": "no_name",
+      "text": "it was built at Ostmarsh between 1947 and 1957 to drive a helical exchanger coil made of laminated beech."
+    },
+    {
+      "query_id": "d3_doc3t::light",
+      "doc_id": "d3_doc3t",
+      "domain": "thermal systems",
+      "level": "light",
+      "text": "Oakenholt was built Ostmarsh between 1947 and 1957 to drive a helical exchanger made laminated beech."
+    },
+    {
+      "query_id": "d3_doc3t::paraphrase",
+      "doc_id": "d3_doc3t",
+      "domain": "thermal systems",
+      "level": "paraphrase",
+      "text": "Oakenholt was constructed at Ostmarsh between 1947 and 1957 to drive a helical exchanger coil made of laminated beech."
+    },
+    {
+      "query_id": "d3_doc3t::reordered",
+      "doc_id": "d3_doc3t",
+      "domain": "thermal systems",
+      "level": "reordered",
+      "text": "Oakenholt was built at of laminated beech. Ostmarsh between 1947 and helical exchanger coil made 1957 to drive a"
+    },
+    {
+      "query_id": "d3_doc3t::heavy",
+      "doc_id": "d3_doc3t",
+      "domain": "thermal systems",
+      "level": "heavy",
+      "text": "made ... coil ... beech. ... Oakenholt ... helical"
+    },
+    {
+      "query_id": "d3_doc3t::shared_fact",
+      "doc_id": "d3_doc3t",
+      "domain": "thermal systems",
+      "level": "shared_fact",
+      "text": "the return line clogs with scale"
+    },
+    {
+      "query_id": "d3_doc3t::topic_only",
+      "doc_id": "d3_doc3t",
+      "domain": "thermal systems",
+      "level": "topic_only",
+      "text": "thermal systems"
+    },
+    {
+      "query_id": "d4_doc0::verbatim",
+      "doc_id": "d4_doc0",
+      "domain": "textile apparatus",
+      "level": "verbatim",
+      "text": "Pellucid was built at Caldervale between 1948 and 1955 to drive a reciprocating dobby made of sintered alumina."
+    },
+    {
+      "query_id": "d4_doc0::no_name",
+      "doc_id": "d4_doc0",
+      "domain": "textile apparatus",
+      "level": "no_name",
+      "text": "it was built at Caldervale between 1948 and 1955 to drive a reciprocating dobby made of sintered alumina."
+    },
+    {
+      "query_id": "d4_doc0::light",
+      "doc_id": "d4_doc0",
+      "domain": "textile apparatus",
+      "level": "light",
+      "text": "Pellucid was built at Caldervale between 1948 and 1955 to drive a reciprocating dobby made of sintered alumina."
+    },
+    {
+      "query_id": "d4_doc0::paraphrase",
+      "doc_id": "d4_doc0",
+      "domain": "textile apparatus",
+      "level": "paraphrase",
+      "text": "Pellucid was constructed at Caldervale between 1948 and 1955 to drive a reciprocating dobby made of sintered alumina."
+    },
+    {
+      "query_id": "d4_doc0::reordered",
+      "doc_id": "d4_doc0",
+      "domain": "textile apparatus",
+      "level": "reordered",
+      "text": "sintered alumina. reciprocating dobby made of Caldervale between 1948 and Pellucid was built at 1955 to drive a"
+    },
+    {
+      "query_id": "d4_doc0::heavy",
+      "doc_id": "d4_doc0",
+      "domain": "textile apparatus",
+      "level": "heavy",
+      "text": "sintered ... between ... dobby ... Caldervale"
+    },
+    {
+      "query_id": "d4_doc0::shared_fact",
+      "doc_id": "d4_doc0",
+      "domain": "textile apparatus",
+      "level": "shared_fact",
+      "text": "the warp tensioner slips under load"
+    },
+    {
+      "query_id": "d4_doc0::topic_only",
+      "doc_id": "d4_doc0",
+      "domain": "textile apparatus",
+      "level": "topic_only",
+      "text": "textile apparatus"
+    },
+    {
+      "query_id": "d4_doc0t::verbatim",
+      "doc_id": "d4_doc0t",
+      "domain": "textile apparatus",
+      "level": "verbatim",
+      "text": "In 1950 the Fenwick Cross works issued drawings for the Pellucine, a machine built around a reciprocating dobby of phosphor bronze."
+    },
+    {
+      "query_id": "d4_doc0t::no_name",
+      "doc_id": "d4_doc0t",
+      "domain": "textile apparatus",
+      "level": "no_name",
+      "text": "In 1950 the Fenwick Cross works issued drawings for the it, a machine built around a reciprocating dobby of phosphor bronze."
+    },
+    {
+      "query_id": "d4_doc0t::light",
+      "doc_id": "d4_doc0t",
+      "domain": "textile apparatus",
+      "level": "light",
+      "text": "In 1950 the Fenwick Cross works issued drawings for the Pellucine, a machine built around reciprocating dobby of phosphor bronze."
+    },
+    {
+      "query_id": "d4_doc0t::paraphrase",
+      "doc_id": "d4_doc0t",
+      "domain": "textile apparatus",
+      "level": "paraphrase",
+      "text": "In 1950 the Fenwick Cross works published plans for the Pellucine, a apparatus constructed around a reciprocating dobby of phosphor bronze."
+    },
+    {
+      "query_id": "d4_doc0t::reordered",
+      "doc_id": "d4_doc0t",
+      "domain": "textile apparatus",
+      "level": "reordered",
+      "text": "reciprocating dobby of phosphor for the Pellucine, a bronze. In 1950 the Fenwick machine built around a Cross works issued drawings"
+    },
+    {
+      "query_id": "d4_doc0t::heavy",
+      "doc_id": "d4_doc0t",
+      "domain": "textile apparatus",
+      "level": "heavy",
+      "text": "Fenwick ... Pellucine, ... issued ... bronze. ... phosphor"
+    },
+    {
+      "query_id": "d4_doc0t::shared_fact",
+      "doc_id": "d4_doc0t",
+      "domain": "textile apparatus",
+      "level": "shared_fact",
+      "text": "the warp tensioner slips under load"
+    },
+    {
+      "query_id": "d4_doc0t::topic_only",
+      "doc_id": "d4_doc0t",
+      "domain": "textile apparatus",
+      "level": "topic_only",
+      "text": "textile apparatus"
+    },
+    {
+      "query_id": "d4_doc1::verbatim",
+      "doc_id": "d4_doc1",
+      "domain": "textile apparatus",
+      "level": "verbatim",
+      "text": "A reciprocating dobby of galvanised steel is the working heart of the Vantarrow, assembled at Brackenhill in 1951."
+    },
+    {
+      "query_id": "d4_doc1::no_name",
+      "doc_id": "d4_doc1",
+      "domain": "textile apparatus",
+      "level": "no_name",
+      "text": "A reciprocating dobby of galvanised steel is the working heart of the it, assembled at Brackenhill in 1951."
+    },
+    {
+      "query_id": "d4_doc1::light",
+      "doc_id": "d4_doc1",
+      "domain": "textile apparatus",
+      "level": "light",
+      "text": "A reciprocating dobby of galvanised steel is the working of Vantarrow, assembled at Brackenhill in 1951."
+    },
+    {
+      "query_id": "d4_doc1::paraphrase",
+      "doc_id": "d4_doc1",
+      "domain": "textile apparatus",
+      "level": "paraphrase",
+      "text": "A reciprocating dobby of galvanised steel is the operative core of the Vantarrow, erected at Brackenhill in 1951."
+    },
+    {
+      "query_id": "d4_doc1::reordered",
+      "doc_id": "d4_doc1",
+      "domain": "textile apparatus",
+      "level": "reordered",
+      "text": "in 1951. A reciprocating dobby of working heart of the Vantarrow, assembled at Brackenhill galvanised steel is the"
+    },
+    {
+      "query_id": "d4_doc1::heavy",
+      "doc_id": "d4_doc1",
+      "domain": "textile apparatus",
+      "level": "heavy",
+      "text": "working ... assembled ... heart ... Vantarrow,"
+    },
+    {
+      "query_id": "d4_doc1::shared_fact",
+      "doc_id": "d4_doc1",
+      "domain": "textile apparatus",
+      "level": "shared_fact",
+      "text": "the warp tensioner slips under load"
+    },
+    {
+      "query_id": "d4_doc1::topic_only",
+      "doc_id": "d4_doc1",
+      "domain": "textile apparatus",
+      "level": "topic_only",
+      "text": "textile apparatus"
+    },
+    {
+      "query_id": "d4_doc1t::verbatim",
+      "doc_id": "d4_doc1t",
+      "domain": "textile apparatus",
+      "level": "verbatim",
+      "text": "Vantarrowe (built Marlthorpe, 1953-1961) couples a reciprocating dobby of annealed nickel to a flywheel."
+    },
+    {
+      "query_id": "d4_doc1t::no_name",
+      "doc_id": "d4_doc1t",
+      "domain": "textile apparatus",
+      "level": "no_name",
+      "text": "it (built Marlthorpe, 1953-1961) couples a reciprocating dobby of annealed nickel to a flywheel."
+    },
+    {
+      "query_id": "d4_doc1t::light",
+      "doc_id": "d4_doc1t",
+      "domain": "textile apparatus",
+      "level": "light",
+      "text": "Vantarrowe 1953-1961) couples a reciprocating dobby of annealed nickel to a flywheel."
+    },
+    {
+      "query_id": "d4_doc1t::paraphrase",
+      "doc_id": "d4_doc1t",
+      "domain": "textile apparatus",
+      "level": "paraphrase",
+      "text": "Vantarrowe (built Marlthorpe, 1953-1961) joins a reciprocating dobby of annealed nickel to a flywheel."
+    },
+    {
+      "query_id": "d4_doc1t::reordered",
+      "doc_id": "d4_doc1t",
+      "domain": "textile apparatus",
+      "level": "reordered",
+      "text": "Vantarrowe (built Marlthorpe, 1953-1961) a flywheel. couples a reciprocating dobby of annealed nickel to"
+    },
+    {
+      "query_id": "d4_doc1t::heavy",
+      "doc_id": "d4_doc1t",
+      "domain": "textile apparatus",
+      "level": "heavy",
+      "text": "annealed ... 1953-1961) ... Marlthorpe, ... (built"
+    },
+    {
+      "query_id": "d4_doc1t::shared_fact",
+      "doc_id": "d4_doc1t",
+      "domain": "textile apparatus",
+      "level": "shared_fact",
+      "text": "the warp tensioner slips under load"
+    },
+    {
+      "query_id": "d4_doc1t::topic_only",
+      "doc_id": "d4_doc1t",
+      "domain": "textile apparatus",
+      "level": "topic_only",
+      "text": "textile apparatus"
+    },
+    {
+      "query_id": "d4_doc2::verbatim",
+      "doc_id": "d4_doc2",
+      "domain": "textile apparatus",
+      "level": "verbatim",
+      "text": "In 1954 the Ostmarsh works issued drawings for the Ismeral, a machine built around a reciprocating dobby of cast iron."
+    },
+    {
+      "query_id": "d4_doc2::no_name",
+      "doc_id": "d4_doc2",
+      "domain": "textile apparatus",
+      "level": "no_name",
+      "text": "In 1954 the Ostmarsh works issued drawings for the it, a machine built around a reciprocating dobby of cast iron."
+    },
+    {
+      "query_id": "d4_doc2::light",
+      "doc_id": "d4_doc2",
+      "domain": "textile apparatus",
+      "level": "light",
+      "text": "In 1954 the Ostmarsh works drawings the machine built around a reciprocating dobby of cast iron."
+    },
+    {
+      "query_id": "d4_doc2::paraphrase",
+      "doc_id": "d4_doc2",
+      "domain": "textile apparatus",
+      "level": "paraphrase",
+      "text": "In 1954 the Ostmarsh works published plans for the Ismeral, a apparatus constructed around a reciprocating dobby of cast iron."
+    },
+    {
+      "query_id": "d4_doc2::reordered",
+      "doc_id": "d4_doc2",
+      "domain": "textile apparatus",
+      "level": "reordered",
+      "text": "the Ismeral, a machine dobby of cast iron. In 1954 the Ostmarsh works issued drawings for built around a reciprocating"
+    },
+    {
+      "query_id": "d4_doc2::heavy",
+      "doc_id": "d4_doc2",
+      "domain": "textile apparatus",
+      "level": "heavy",
+      "text": "Ostmarsh ... works ... machine ... 1954 ... Ismeral,"
+    },
+    {
+      "query_id": "d4_doc2::shared_fact",
+      "doc_id": "d4_doc2",
+      "domain": "textile apparatus",
+      "level": "shared_fact",
+      "text": "the warp tensioner slips under load"
+    },
+    {
+      "query_id": "d4_doc2::topic_only",
+      "doc_id": "d4_doc2",
+      "domain": "textile apparatus",
+      "level": "topic_only",
+      "text": "textile apparatus"
+    },
+    {
+      "query_id": "d4_doc2t::verbatim",
+      "doc_id": "d4_doc2t",
+      "domain": "textile apparatus",
+      "level": "verbatim",
+      "text": "Ismerel was built at Ravensdale between 1956 and 1965 to drive a reciprocating dobby made of laminated beech."
+    },
+    {
+      "query_id": "d4_doc2t::no_name",
+      "doc_id": "d4_doc2t",
+      "domain": "textile apparatus",
+      "level": "no_name",
+      "text": "it was built at Ravensdale between 1956 and 1965 to drive a reciprocating dobby made of laminated beech."
+    },
+    {
+      "query_id": "d4_doc2t::light",
+      "doc_id": "d4_doc2t",
+      "domain": "textile apparatus",
+      "level": "light",
+      "text": "Ismerel built at Ravensdale 1956 and 1965 to a reciprocating dobby made of beech."
+    },
+    {
+      "query_id": "d4_doc2t::paraphrase",
+      "doc_id": "d4_doc2t",
+      "domain": "textile apparatus",
+      "level": "paraphrase",
+      "text": "Ismerel was constructed at Ravensdale between 1956 and 1965 to drive a reciprocating dobby made of laminated beech."
+    },
+    {
+      "query_id": "d4_doc2t::reordered",
+      "doc_id": "d4_doc2t",
+      "domain": "textile apparatus",
+      "level": "reordered",
+      "text": "reciprocating dobby made of laminated beech. Ismerel was built at Ravensdale between 1956 and 1965 to drive a"
+    },
+    {
+      "query_id": "d4_doc2t::heavy",
+      "doc_id": "d4_doc2t",
+      "domain": "textile apparatus",
+      "level": "heavy",
+      "text": "dobby ... made ... between ... beech."
+    },
+    {
+      "query_id": "d4_doc2t::shared_fact",
+      "doc_id": "d4_doc2t",
+      "domain": "textile apparatus",
+      "level": "shared_fact",
+      "text": "the warp tensioner slips under load"
+    },
+    {
+      "query_id": "d4_doc2t::topic_only",
+      "doc_id": "d4_doc2t",
+      "domain": "textile apparatus",
+      "level": "topic_only",
+      "text": "textile apparatus"
+    },
+    {
+      "query_id": "d4_doc3::verbatim",
+      "doc_id": "d4_doc3",
+      "domain": "textile apparatus",
+      "level": "verbatim",
+      "text": "Quillbeck (built Fenwick Cross, 1957-1967) couples a reciprocating dobby of phosphor bronze to a flywheel."
+    },
+    {
+      "query_id": "d4_doc3::no_name",
+      "doc_id": "d4_doc3",
+      "domain": "textile apparatus",
+      "level": "no_name",
+      "text": "it (built Fenwick Cross, 1957-1967) couples a reciprocating dobby of phosphor bronze to a flywheel."
+    },
+    {
+      "query_id": "d4_doc3::light",
+      "doc_id": "d4_doc3",
+      "domain": "textile apparatus",
+      "level": "light",
+      "text": "Quillbeck (built Fenwick Cross, 1957-1967) a reciprocating dobby of phosphor bronze to a flywheel."
+    },
+    {
+      "query_id": "d4_doc3::paraphrase",
+      "doc_id": "d4_doc3",
+      "domain": "textile apparatus",
+      "level": "paraphrase",
+      "text": "Quillbeck (built Fenwick Cross, 1957-1967) joins a reciprocating dobby of phosphor bronze to a flywheel."
+    },
+    {
+      "query_id": "d4_doc3::reordered",
+      "doc_id": "d4_doc3",
+      "domain": "textile apparatus",
+      "level": "reordered",
+      "text": "Quillbeck (built Fenwick Cross, dobby of phosphor bronze 1957-1967) couples a reciprocating to a flywheel."
+    },
+    {
+      "query_id": "d4_doc3::heavy",
+      "doc_id": "d4_doc3",
+      "domain": "textile apparatus",
+      "level": "heavy",
+      "text": "dobby ... Cross, ... (built ... reciprocating"
+    },
+    {
+      "query_id": "d4_doc3::shared_fact",
+      "doc_id": "d4_doc3",
+      "domain": "textile apparatus",
+      "level": "shared_fact",
+      "text": "the warp tensioner slips under load"
+    },
+    {
+      "query_id": "d4_doc3::topic_only",
+      "doc_id": "d4_doc3",
+      "domain": "textile apparatus",
+      "level": "topic_only",
+      "text": "textile apparatus"
+    },
+    {
+      "query_id": "d4_doc3t::verbatim",
+      "doc_id": "d4_doc3t",
+      "domain": "textile apparatus",
+      "level": "verbatim",
+      "text": "A reciprocating dobby of sintered alumina is the working heart of the Quillbec, assembled at Thistledown in 1959."
+    },
+    {
+      "query_id": "d4_doc3t::no_name",
+      "doc_id": "d4_doc3t",
+      "domain": "textile apparatus",
+      "level": "no_name",
+      "text": "A reciprocating dobby of sintered alumina is the working heart of the it, assembled at Thistledown in 1959."
+    },
+    {
+      "query_id": "d4_doc3t::light",
+      "doc_id": "d4_doc3t",
+      "domain": "textile apparatus",
+      "level": "light",
+      "text": "A dobby of sintered alumina is the working heart of the Quillbec, assembled at Thistledown in 1959."
+    },
+    {
+      "query_id": "d4_doc3t::paraphrase",
+      "doc_id": "d4_doc3t",
+      "domain": "textile apparatus",
+      "level": "paraphrase",
+      "text": "A reciprocating dobby of sintered alumina is the operative core of the Quillbec, erected at Thistledown in 1959."
+    },
+    {
+      "query_id": "d4_doc3t::reordered",
+      "doc_id": "d4_doc3t",
+      "domain": "textile apparatus",
+      "level": "reordered",
+      "text": "sintered alumina is the working heart of the A reciprocating dobby of in 1959. Quillbec, assembled at Thistledown"
+    },
+    {
+      "query_id": "d4_doc3t::heavy",
+      "doc_id": "d4_doc3t",
+      "domain": "textile apparatus",
+      "level": "heavy",
+      "text": "Quillbec, ... reciprocating ... assembled ... alumina"
+    },
+    {
+      "query_id": "d4_doc3t::shared_fact",
+      "doc_id": "d4_doc3t",
+      "domain": "textile apparatus",
+      "level": "shared_fact",
+      "text": "the warp tensioner slips under load"
+    },
+    {
+      "query_id": "d4_doc3t::topic_only",
+      "doc_id": "d4_doc3t",
+      "domain": "textile apparatus",
+      "level": "topic_only",
+      "text": "textile apparatus"
+    },
+    {
+      "query_id": "d5_doc0::verbatim",
+      "doc_id": "d5_doc0",
+      "domain": "ceramic kilns",
+      "level": "verbatim",
+      "text": "A downdraft firebox of galvanised steel is the working heart of the Rothersay, assembled at Marlthorpe in 1960."
+    },
+    {
+      "query_id": "d5_doc0::no_name",
+      "doc_id": "d5_doc0",
+      "domain": "ceramic kilns",
+      "level": "no_name",
+      "text": "A downdraft firebox of galvanised steel is the working heart of the it, assembled at Marlthorpe in 1960."
+    },
+    {
+      "query_id": "d5_doc0::light",
+      "doc_id": "d5_doc0",
+      "domain": "ceramic kilns",
+      "level": "light",
+      "text": "A firebox of galvanised steel is working heart of the assembled at Marlthorpe in 1960."
+    },
+    {
+      "query_id": "d5_doc0::paraphrase",
+      "doc_id": "d5_doc0",
+      "domain": "ceramic kilns",
+      "level": "paraphrase",
+      "text": "A downdraft firebox of galvanised steel is the operative core of the Rothersay, erected at Marlthorpe in 1960."
+    },
+    {
+      "query_id": "d5_doc0::reordered",
+      "doc_id": "d5_doc0",
+      "domain": "ceramic kilns",
+      "level": "reordered",
+      "text": "galvanised steel is the Rothersay, assembled at Marlthorpe in 1960. working heart of the A downdraft firebox of"
+    },
+    {
+      "query_id": "d5_doc0::heavy",
+      "doc_id": "d5_doc0",
+      "domain": "ceramic kilns",
+      "level": "heavy",
+      "text": "firebox ... heart ... galvanised ... 1960."
+    },
+    {
+      "query_id": "d5_doc0::shared_fact",
+      "doc_id": "d5_doc0",
+      "domain": "ceramic kilns",
+      "level": "shared_fact",
+      "text": "the flue damper sticks after a long firing"
+    },
+    {
+      "query_id": "d5_doc0::topic_only",
+      "doc_id": "d5_doc0",
+      "domain": "ceramic kilns",
+      "level": "topic_only",
+      "text": "ceramic kilns"
+    },
+    {
+      "query_id": "d5_doc0t::verbatim",
+      "doc_id": "d5_doc0t",
+      "domain": "ceramic kilns",
+      "level": "verbatim",
+      "text": "Rothersaye (built Cobbleworth, 1962-1969) couples a downdraft firebox of annealed nickel to a flywheel."
+    },
+    {
+      "query_id": "d5_doc0t::no_name",
+      "doc_id": "d5_doc0t",
+      "domain": "ceramic kilns",
+      "level": "no_name",
+      "text": "it (built Cobbleworth, 1962-1969) couples a downdraft firebox of annealed nickel to a flywheel."
+    },
+    {
+      "query_id": "d5_doc0t::light",
+      "doc_id": "d5_doc0t",
+      "domain": "ceramic kilns",
+      "level": "light",
+      "text": "Rothersaye (built Cobbleworth, 1962-1969) couples a downdraft firebox of annealed nickel to a flywheel."
+    },
+    {
+      "query_id": "d5_doc0t::paraphrase",
+      "doc_id": "d5_doc0t",
+      "domain": "ceramic kilns",
+      "level": "paraphrase",
+      "text": "Rothersaye (built Cobbleworth, 1962-1969) joins a downdraft firebox of annealed nickel to a flywheel."
+    },
+    {
+      "query_id": "d5_doc0t::reordered",
+      "doc_id": "d5_doc0t",
+      "domain": "ceramic kilns",
+      "level": "reordered",
+      "text": "couples a downdraft firebox of annealed nickel to a flywheel. Rothersaye (built Cobbleworth, 1962-1969)"
+    },
+    {
+      "query_id": "d5_doc0t::heavy",
+      "doc_id": "d5_doc0t",
+      "domain": "ceramic kilns",
+      "level": "heavy",
+      "text": "firebox ... downdraft ... annealed ... Cobbleworth,"
+    },
+    {
+      "query_id": "d5_doc0t::shared_fact",
+      "doc_id": "d5_doc0t",
+      "domain": "ceramic kilns",
+      "level": "shared_fact",
+      "text": "the flue damper sticks after a long firing"
+    },
+    {
+      "query_id": "d5_doc0t::topic_only",
+      "doc_id": "d5_doc0t",
+      "domain": "ceramic kilns",
+      "level": "topic_only",
+      "text": "ceramic kilns"
+    },
+    {
+      "query_id": "d5_doc1::verbatim",
+      "doc_id": "d5_doc1",
+      "domain": "ceramic kilns",
+      "level": "verbatim",
+      "text": "In 1963 the Ravensdale works issued drawings for the Amberly, a machine built around a downdraft firebox of cast iron."
+    },
+    {
+      "query_id": "d5_doc1::no_name",
+      "doc_id": "d5_doc1",
+      "domain": "ceramic kilns",
+      "level": "no_name",
+      "text": "In 1963 the Ravensdale works issued drawings for the it, a machine built around a downdraft firebox of cast iron."
+    },
+    {
+      "query_id": "d5_doc1::light",
+      "doc_id": "d5_doc1",
+      "domain": "ceramic kilns",
+      "level": "light",
+      "text": "In 1963 the works for a a downdraft firebox of iron."
+    },
+    {
+      "query_id": "d5_doc1::paraphrase",
+      "doc_id": "d5_doc1",
+      "domain": "ceramic kilns",
+      "level": "paraphrase",
+      "text": "In 1963 the Ravensdale works published plans for the Amberly, a apparatus constructed around a downdraft firebox of cast iron."
+    },
+    {
+      "query_id": "d5_doc1::reordered",
+      "doc_id": "d5_doc1",
+      "domain": "ceramic kilns",
+      "level": "reordered",
+      "text": "built around a downdraft In 1963 the Ravensdale the Amberly, a machine firebox of cast iron. works issued drawings for"
+    },
+    {
+      "query_id": "d5_doc1::heavy",
+      "doc_id": "d5_doc1",
+      "domain": "ceramic kilns",
+      "level": "heavy",
+      "text": "machine ... cast ... iron. ... downdraft ... 1963"
+    },
+    {
+      "query_id": "d5_doc1::shared_fact",
+      "doc_id": "d5_doc1",
+      "domain": "ceramic kilns",
+      "level": "shared_fact",
+      "text": "the flue damper sticks after a long firing"
+    },
+    {
+      "query_id": "d5_doc1::topic_only",
+      "doc_id": "d5_doc1",
+      "domain": "ceramic kilns",
+      "level": "topic_only",
+      "text": "ceramic kilns"
+    },
+    {
+      "query_id": "d5_doc1t::verbatim",
+      "doc_id": "d5_doc1t",
+      "domain": "ceramic kilns",
+      "level": "verbatim",
+      "text": "Amberleigh was built at Tarnholt between 1965 and 1973 to drive a downdraft firebox made of laminated beech."
+    },
+    {
+      "query_id": "d5_doc1t::no_name",
+      "doc_id": "d5_doc1t",
+      "domain": "ceramic kilns",
+      "level": "no_name",
+      "text": "it was built at Tarnholt between 1965 and 1973 to drive a downdraft firebox made of laminated beech."
+    },
+    {
+      "query_id": "d5_doc1t::light",
+      "doc_id": "d5_doc1t",
+      "domain": "ceramic kilns",
+      "level": "light",
+      "text": "Amberleigh was built at Tarnholt between 1965 and to drive downdraft firebox made of laminated beech."
+    },
+    {
+      "query_id": "d5_doc1t::paraphrase",
+      "doc_id": "d5_doc1t",
+      "domain": "ceramic kilns",
+      "level": "paraphrase",
+      "text": "Amberleigh was constructed at Tarnholt between 1965 and 1973 to drive a downdraft firebox made of laminated beech."
+    },
+    {
+      "query_id": "d5_doc1t::reordered",
+      "doc_id": "d5_doc1t",
+      "domain": "ceramic kilns",
+      "level": "reordered",
+      "text": "Amberleigh was built at Tarnholt between 1965 and laminated beech. 1973 to drive a downdraft firebox made of"
+    },
+    {
+      "query_id": "d5_doc1t::heavy",
+      "doc_id": "d5_doc1t",
+      "domain": "ceramic kilns",
+      "level": "heavy",
+      "text": "made ... Amberleigh ... 1965 ... between"
+    },
+    {
+      "query_id": "d5_doc1t::shared_fact",
+      "doc_id": "d5_doc1t",
+      "domain": "ceramic kilns",
+      "level": "shared_fact",
+      "text": "the flue damper sticks after a long firing"
+    },
+    {
+      "query_id": "d5_doc1t::topic_only",
+      "doc_id": "d5_doc1t",
+      "domain": "ceramic kilns",
+      "level": "topic_only",
+      "text": "ceramic kilns"
+    },
+    {
+      "query_id": "d5_doc2::verbatim",
+      "doc_id": "d5_doc2",
+      "domain": "ceramic kilns",
+      "level": "verbatim",
+      "text": "Corthwaite (built Thistledown, 1966-1975) couples a downdraft firebox of phosphor bronze to a flywheel."
+    },
+    {
+      "query_id": "d5_doc2::no_name",
+      "doc_id": "d5_doc2",
+      "domain": "ceramic kilns",
+      "level": "no_name",
+      "text": "it (built Thistledown, 1966-1975) couples a downdraft firebox of phosphor bronze to a flywheel."
+    },
+    {
+      "query_id": "d5_doc2::light",
+      "doc_id": "d5_doc2",
+      "domain": "ceramic kilns",
+      "level": "light",
+      "text": "Corthwaite (built Thistledown, 1966-1975) couples a downdraft firebox of bronze to"
+    },
+    {
+      "query_id": "d5_doc2::paraphrase",
+      "doc_id": "d5_doc2",
+      "domain": "ceramic kilns",
+      "level": "paraphrase",
+      "text": "Corthwaite (built Thistledown, 1966-1975) joins a downdraft firebox of phosphor bronze to a flywheel."
+    },
+    {
+      "query_id": "d5_doc2::reordered",
+      "doc_id": "d5_doc2",
+      "domain": "ceramic kilns",
+      "level": "reordered",
+      "text": "Corthwaite (built Thistledown, 1966-1975) couples a downdraft firebox of phosphor bronze to a flywheel."
+    },
+    {
+      "query_id": "d5_doc2::heavy",
+      "doc_id": "d5_doc2",
+      "domain": "ceramic kilns",
+      "level": "heavy",
+      "text": "phosphor ... 1966-1975) ... Corthwaite ... flywheel."
+    },
+    {
+      "query_id": "d5_doc2::shared_fact",
+      "doc_id": "d5_doc2",
+      "domain": "ceramic kilns",
+      "level": "shared_fact",
+      "text": "the flue damper sticks after a long firing"
+    },
+    {
+      "query_id": "d5_doc2::topic_only",
+      "doc_id": "d5_doc2",
+      "domain": "ceramic kilns",
+      "level": "topic_only",
+      "text": "ceramic kilns"
+    },
+    {
+      "query_id": "d5_doc2t::verbatim",
+      "doc_id": "d5_doc2t",
+      "domain": "ceramic kilns",
+      "level": "verbatim",
+      "text": "A downdraft firebox of sintered alumina is the working heart of the Corthwaithe, assembled at Vessmere in 1968."
+    },
+    {
+      "query_id": "d5_doc2t::no_name",
+      "doc_id": "d5_doc2t",
+      "domain": "ceramic kilns",
+      "level": "no_name",
+      "text": "A downdraft firebox of sintered alumina is the working heart of the it, assembled at Vessmere in 1968."
+    },
+    {
+      "query_id": "d5_doc2t::light",
+      "doc_id": "d5_doc2t",
+      "domain": "ceramic kilns",
+      "level": "light",
+      "text": "A firebox of sintered alumina is the working heart the Corthwaithe, assembled at in 1968."
+    },
+    {
+      "query_id": "d5_doc2t::paraphrase",
+      "doc_id": "d5_doc2t",
+      "domain": "ceramic kilns",
+      "level": "paraphrase",
+      "text": "A downdraft firebox of sintered alumina is the operative core of the Corthwaithe, erected at Vessmere in 1968."
+    },
+    {
+      "query_id": "d5_doc2t::reordered",
+      "doc_id": "d5_doc2t",
+      "domain": "ceramic kilns",
+      "level": "reordered",
+      "text": "A downdraft firebox of working heart of the Corthwaithe, assembled at Vessmere in 1968. sintered alumina is the"
+    },
+    {
+      "query_id": "d5_doc2t::heavy",
+      "doc_id": "d5_doc2t",
+      "domain": "ceramic kilns",
+      "level": "heavy",
+      "text": "assembled ... Vessmere ... firebox ... working"
+    },
+    {
+      "query_id": "d5_doc2t::shared_fact",
+      "doc_id": "d5_doc2t",
+      "domain": "ceramic kilns",
+      "level": "shared_fact",
+      "text": "the flue damper sticks after a long firing"
+    },
+    {
+      "query_id": "d5_doc2t::topic_only",
+      "doc_id": "d5_doc2t",
+      "domain": "ceramic kilns",
+      "level": "topic_only",
+      "text": "ceramic kilns"
+    },
+    {
+      "query_id": "d5_doc3::verbatim",
+      "doc_id": "d5_doc3",
+      "domain": "ceramic kilns",
+      "level": "verbatim",
+      "text": "Lindisfarne was built at Cobbleworth between 1969 and 1979 to drive a downdraft firebox made of annealed nickel."
+    },
+    {
+      "query_id": "d5_doc3::no_name",
+      "doc_id": "d5_doc3",
+      "domain": "ceramic kilns",
+      "level": "no_name",
+      "text": "it was built at Cobbleworth between 1969 and 1979 to drive a downdraft firebox made of annealed nickel."
+    },
+    {
+      "query_id": "d5_doc3::light",
+      "doc_id": "d5_doc3",
+      "domain": "ceramic kilns",
+      "level": "light",
+      "text": "Lindisfarne built Cobbleworth between 1969 and 1979 to a downdraft firebox made of annealed nickel."
+    },
+    {
+      "query_id": "d5_doc3::paraphrase",
+      "doc_id": "d5_doc3",
+      "domain": "ceramic kilns",
+      "level": "paraphrase",
+      "text": "Lindisfarne was constructed at Cobbleworth between 1969 and 1979 to drive a downdraft firebox made of annealed nickel."
+    },
+    {
+      "query_id": "d5_doc3::reordered",
+      "doc_id": "d5_doc3",
+      "domain": "ceramic kilns",
+      "level": "reordered",
+      "text": "downdraft firebox made of annealed nickel. Lindisfarne was built at 1979 to drive a Cobbleworth between 1969 and"
+    },
+    {
+      "query_id": "d5_doc3::heavy",
+      "doc_id": "d5_doc3",
+      "domain": "ceramic kilns",
+      "level": "heavy",
+      "text": "annealed ... Lindisfarne ... built ... drive"
+    },
+    {
+      "query_id": "d5_doc3::shared_fact",
+      "doc_id": "d5_doc3",
+      "domain": "ceramic kilns",
+      "level": "shared_fact",
+      "text": "the flue damper sticks after a long firing"
+    },
+    {
+      "query_id": "d5_doc3::topic_only",
+      "doc_id": "d5_doc3",
+      "domain": "ceramic kilns",
+      "level": "topic_only",
+      "text": "ceramic kilns"
+    },
+    {
+      "query_id": "d5_doc3t::verbatim",
+      "doc_id": "d5_doc3t",
+      "domain": "ceramic kilns",
+      "level": "verbatim",
+      "text": "In 1971 the Grimsdale works issued drawings for the Lindisfarn, a machine built around a downdraft firebox of galvanised steel."
+    },
+    {
+      "query_id": "d5_doc3t::no_name",
+      "doc_id": "d5_doc3t",
+      "domain": "ceramic kilns",
+      "level": "no_name",
+      "text": "In 1971 the Grimsdale works issued drawings for the it, a machine built around a downdraft firebox of galvanised steel."
+    },
+    {
+      "query_id": "d5_doc3t::light",
+      "doc_id": "d5_doc3t",
+      "domain": "ceramic kilns",
+      "level": "light",
+      "text": "Grimsdale works issued drawings for the Lindisfarn, a machine around a downdraft firebox of galvanised steel."
+    },
+    {
+      "query_id": "d5_doc3t::paraphrase",
+      "doc_id": "d5_doc3t",
+      "domain": "ceramic kilns",
+      "level": "paraphrase",
+      "text": "In 1971 the Grimsdale works published plans for the Lindisfarn, a apparatus constructed around a downdraft firebox of galvanised steel."
+    },
+    {
+      "query_id": "d5_doc3t::reordered",
+      "doc_id": "d5_doc3t",
+      "domain": "ceramic kilns",
+      "level": "reordered",
+      "text": "In 1971 the Grimsdale built around a downdraft works issued drawings for the Lindisfarn, a machine firebox of galvanised steel."
+    },
+    {
+      "query_id": "d5_doc3t::heavy",
+      "doc_id": "d5_doc3t",
+      "domain": "ceramic kilns",
+      "level": "heavy",
+      "text": "downdraft ... firebox ... issued ... Lindisfarn, ... around"
+    },
+    {
+      "query_id": "d5_doc3t::shared_fact",
+      "doc_id": "d5_doc3t",
+      "domain": "ceramic kilns",
+      "level": "shared_fact",
+      "text": "the flue damper sticks after a long firing"
+    },
+    {
+      "query_id": "d5_doc3t::topic_only",
+      "doc_id": "d5_doc3t",
+      "domain": "ceramic kilns",
+      "level": "topic_only",
+      "text": "ceramic kilns"
+    }
+  ]
+}
