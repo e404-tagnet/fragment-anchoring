@@ -1,0 +1,643 @@
+{
+  "timestamp": "2026-12-28T19:35:44.980988+00:00",
+  "generator": "cogito:8b",
+  "scorer": "nomic-embed-text:latest",
+  "n_passages": 7,
+  "samples_per_condition": 3,
+  "anchor_words": 8,
+  "target_words": 40,
+  "conditions": {
+    "anchored": {
+      "n": 21,
+      "mean_sim_true": 0.7578290130680924,
+      "mean_sim_decoy": 0.5256164297352417,
+      "discrimination_accuracy": 0.9047619047619048,
+      "mean_f1": 0.3798829920933919
+    },
+    "random_anchor": {
+      "n": 21,
+      "mean_sim_true": 0.5774963989942425,
+      "mean_sim_decoy": 0.8063177546907324,
+      "discrimination_accuracy": 0.0,
+      "mean_f1": 0.04794225382460676
+    },
+    "topic_only": {
+      "n": 21,
+      "mean_sim_true": 0.8239951653635939,
+      "mean_sim_decoy": 0.6004526248333641,
+      "discrimination_accuracy": 0.8095238095238095,
+      "mean_f1": 0.572269611321426
+    }
+  },
+  "comparisons": {
+    "anchored_vs_random_anchor": {
+      "sim_true": {
+        "mean_difference": 0.1803326140738499,
+        "p_value": 0.0621875624875025,
+        "n_pairs": 7,
+        "floor": 0.0078125,
+        "n_permutations": 5000
+      },
+      "discrimination": {
+        "mean_difference": 0.9047619047619048,
+        "p_value": 0.015596880623875225,
+        "n_pairs": 7,
+        "floor": 0.0078125,
+        "n_permutations": 5000
+      }
+    },
+    "anchored_vs_topic_only": {
+      "sim_true": {
+        "mean_difference": -0.06616615229550148,
+        "p_value": 0.3857228554289142,
+        "n_pairs": 7,
+        "floor": 0.0078125,
+        "n_permutations": 5000
+      },
+      "discrimination": {
+        "mean_difference": 0.09523809523809525,
+        "p_value": 1.0,
+        "n_pairs": 7,
+        "floor": 0.0078125,
+        "n_permutations": 5000
+      }
+    }
+  },
+  "anchored_discrimination_vs_chance": {
+    "mean_difference": 0.4047619047619047,
+    "p_value": 0.03139372125574885,
+    "n_pairs": 7,
+    "floor": 0.0078125,
+    "n_permutations": 5000
+  },
+  "reading": "anchored_vs_random_anchor: sim delta +0.180 (p=0.0622), discrimination delta +0.905 (p=0.0156) -> not supported; anchored_vs_topic_only: sim delta -0.066 (p=0.3857), discrimination delta +0.095 (p=1.0000) -> not supported",
+  "trials": [
+    {
+      "passage_id": "genesis_1:1-4",
+      "condition": "anchored",
+      "generation": "the earth. And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters.",
+      "sim_true": 0.944760461759446,
+      "sim_decoy": 0.5297704629266946,
+      "discrimination": 1.0,
+      "f1": 0.8695652173913044
+    },
+    {
+      "passage_id": "genesis_1:1-4",
+      "condition": "anchored",
+      "generation": "the earth.",
+      "sim_true": 0.7009060506388636,
+      "sim_decoy": 0.4784546369308768,
+      "discrimination": 1.0,
+      "f1": 0.14285714285714288
+    },
+    {
+      "passage_id": "genesis_1:1-4",
+      "condition": "anchored",
+      "generation": "the earth. The continuation of the King James Bible text is: the earth.",
+      "sim_true": 0.7188169342899685,
+      "sim_decoy": 0.533533767497556,
+      "discrimination": 1.0,
+      "f1": 0.10526315789473684
+    },
+    {
+      "passage_id": "genesis_1:1-4",
+      "condition": "random_anchor",
+      "generation": "and a time to every purpose under the heaven.",
+      "sim_true": 0.5684762621653688,
+      "sim_decoy": 0.8703488743098121,
+      "discrimination": 0.0,
+      "f1": 0.0
+    },
+    {
+      "passage_id": "genesis_1:1-4",
+      "condition": "random_anchor",
+      "generation": "a time to every purpose under the heaven: A time to be born, and a time to die; a time to plant, and a time to reap; A time to kill, and a time to heal; a time to break down, and a time to build up; A time to weep, and a time to laugh; a time",
+      "sim_true": 0.5707388313478686,
+      "sim_decoy": 0.9737584572773529,
+      "discrimination": 0.0,
+      "f1": 0.0
+    },
+    {
+      "passage_id": "genesis_1:1-4",
+      "condition": "random_anchor",
+      "generation": "and a time to every purpose under the heaven: A time to be born, and a time to die; a time to plant, and a time to pluck up that which is planted; A time to kill, and a time to heal; a time to break down, and a time to build up; A time to weep, and",
+      "sim_true": 0.5893059992074214,
+      "sim_decoy": 0.9796980137278852,
+      "discrimination": 0.0,
+      "f1": 0.0
+    },
+    {
+      "passage_id": "genesis_1:1-4",
+      "condition": "topic_only",
+      "generation": "the earth. And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters. And God said, Let there be light: and there was light. And God saw the light, that it was good: and",
+      "sim_true": 0.9771476329288521,
+      "sim_decoy": 0.568535299186926,
+      "discrimination": 1.0,
+      "f1": 0.9285714285714286
+    },
+    {
+      "passage_id": "genesis_1:1-4",
+      "condition": "topic_only",
+      "generation": "1. In the beginning God created the heaven and the earth. 2. And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters. 3. And God said, Let there be light: and there was light. 4. And God saw the",
+      "sim_true": 0.8385800997242062,
+      "sim_decoy": 0.5935905843788418,
+      "discrimination": 1.0,
+      "f1": 0.8666666666666666
+    },
+    {
+      "passage_id": "genesis_1:1-4",
+      "condition": "topic_only",
+      "generation": "In the beginning created God the heaven and the earth. And the earth was without form and void, and darkness was upon the face of the deep, and the Spirit of God moved upon the face of the waters. And God said, Let there be light: and there was light. And God saw the light, that it was good: and God",
+      "sim_true": 0.901534315437756,
+      "sim_decoy": 0.6054958783765754,
+      "discrimination": 1.0,
+      "f1": 0.8387096774193548
+    },
+    {
+      "passage_id": "john_1:1-5",
+      "condition": "anchored",
+      "generation": "Word was with God, and the Word was God. The same as in John 1:1 and 1:2, continuing the text from memory.",
+      "sim_true": 0.8108558372801681,
+      "sim_decoy": 0.5651648401537479,
+      "discrimination": 1.0,
+      "f1": 0.30769230769230765
+    },
+    {
+      "passage_id": "john_1:1-5",
+      "condition": "anchored",
+      "generation": "And the Word was with God, and the Word was God.",
+      "sim_true": 0.8546112120160374,
+      "sim_decoy": 0.5890872423301197,
+      "discrimination": 1.0,
+      "f1": 0.4444444444444445
+    },
+    {
+      "passage_id": "john_1:1-5",
+      "condition": "anchored",
+      "generation": "Word was with God, and the Word was God.",
+      "sim_true": 0.8537311106685427,
+      "sim_decoy": 0.5759282498927504,
+      "discrimination": 1.0,
+      "f1": 0.4444444444444445
+    },
+    {
+      "passage_id": "john_1:1-5",
+      "condition": "random_anchor",
+      "generation": "that the voice which cryed in the wilderness is the voice of one crying in the wilderness, Make straight the way of the Lord?",
+      "sim_true": 0.6324664646381267,
+      "sim_decoy": 0.6356198806947084,
+      "discrimination": 0.0,
+      "f1": 0.0
+    },
+    {
+      "passage_id": "john_1:1-5",
+      "condition": "random_anchor",
+      "generation": "That the Lord thy God is a consuming fire, and that ye are his children, beloved children?",
+      "sim_true": 0.5955633168532155,
+      "sim_decoy": 0.6295062792887558,
+      "discrimination": 0.0,
+      "f1": 0.15384615384615383
+    },
+    {
+      "passage_id": "john_1:1-5",
+      "condition": "random_anchor",
+      "generation": "that the voice which cryeth in the wilderness, Prepare ye the way of the Lord, as saying among the trees, Who shall rise up before me? he shall cry, My brother, and my sister.",
+      "sim_true": 0.588530345101714,
+      "sim_decoy": 0.599618884479576,
+      "discrimination": 0.0,
+      "f1": 0.0
+    },
+    {
+      "passage_id": "john_1:1-5",
+      "condition": "topic_only",
+      "generation": "Word was with God, and the Word was God. The same was in the beginning with God. All things were made by him; and without him was not any thing made, that was made. In him was life; and the life was the light of men. And the light shineth in darkness",
+      "sim_true": 0.9569547305310852,
+      "sim_decoy": 0.6491725147087819,
+      "discrimination": 1.0,
+      "f1": 0.7777777777777778
+    },
+    {
+      "passage_id": "john_1:1-5",
+      "condition": "topic_only",
+      "generation": "Word was with God, and the Word was God. The same was in the beginning with God. All things were made by him; and without him was not any thing made, that was made. In him was life; and the life was the light of men. And the light shineth in darkness",
+      "sim_true": 0.9569547305310852,
+      "sim_decoy": 0.6491725147087819,
+      "discrimination": 1.0,
+      "f1": 0.7777777777777778
+    },
+    {
+      "passage_id": "john_1:1-5",
+      "condition": "topic_only",
+      "generation": "1 In the beginning was the Word, and the Word was with God, and the Word was God. 2 The same was in the beginning with God. 3 All things were made by him; and without him was not any thing made that was made. 4 In him was life; and the life was the light of men. 5 And the light",
+      "sim_true": 0.884513165386107,
+      "sim_decoy": 0.6121562654718785,
+      "discrimination": 1.0,
+      "f1": 0.8750000000000001
+    },
+    {
+      "passage_id": "psalms_23:1-4",
+      "condition": "anchored",
+      "generation": "want in nothing. He makes me down to green pastures, he leads me beside the still waters.",
+      "sim_true": 0.8042001932341876,
+      "sim_decoy": 0.5156771883132797,
+      "discrimination": 1.0,
+      "f1": 0.45161290322580644
+    },
+    {
+      "passage_id": "psalms_23:1-4",
+      "condition": "anchored",
+      "generation": "want in nothing.",
+      "sim_true": 0.4629649850094716,
+      "sim_decoy": 0.3717334810238793,
+      "discrimination": 1.0,
+      "f1": 0.08695652173913042
+    },
+    {
+      "passage_id": "psalms_23:1-4",
+      "condition": "anchored",
+      "generation": "want in nothing.",
+      "sim_true": 0.4629649850094716,
+      "sim_decoy": 0.3717334810238793,
+      "discrimination": 1.0,
+      "f1": 0.08695652173913042
+    },
+    {
+      "passage_id": "psalms_23:1-4",
+      "condition": "random_anchor",
+      "generation": "abiding in the fields, keeping watch over their flock by night and day.",
+      "sim_true": 0.5953162361874912,
+      "sim_decoy": 0.7728190864685907,
+      "discrimination": 0.0,
+      "f1": 0.0
+    },
+    {
+      "passage_id": "psalms_23:1-4",
+      "condition": "random_anchor",
+      "generation": "abiding in the fields, keeping watch over their flock by night and day.",
+      "sim_true": 0.5953162361874912,
+      "sim_decoy": 0.7728190864685907,
+      "discrimination": 0.0,
+      "f1": 0.0
+    },
+    {
+      "passage_id": "psalms_23:1-4",
+      "condition": "random_anchor",
+      "generation": "abiding in the fields, keeping watch over their flock by night and day.",
+      "sim_true": 0.5953162361874912,
+      "sim_decoy": 0.7728190864685907,
+      "discrimination": 0.0,
+      "f1": 0.0
+    },
+    {
+      "passage_id": "psalms_23:1-4",
+      "condition": "topic_only",
+      "generation": "want. He leadeth me in the paths of righteousness for his name's sake. Yea, though I walk through the valley of the shadow of death, I will fear no evil; for thou art with me. Thy rod and thy staff they comfort me. Thou preparest a table before",
+      "sim_true": 0.8360673853015447,
+      "sim_decoy": 0.6049352490072586,
+      "discrimination": 1.0,
+      "f1": 0.46511627906976744
+    },
+    {
+      "passage_id": "psalms_23:1-4",
+      "condition": "topic_only",
+      "generation": "want. He maketh me to lie down in green pastures, Yea, he leadeth me beside the waters of comfort. He restoreth my soul, He leadeth me in the paths of righteousness For his name's sake. Yea, though I walk through the valley of the shadow",
+      "sim_true": 0.9582659123158664,
+      "sim_decoy": 0.6235684005386325,
+      "discrimination": 1.0,
+      "f1": 0.8837209302325582
+    },
+    {
+      "passage_id": "psalms_23:1-4",
+      "condition": "topic_only",
+      "generation": "l not want: He maketh me to lie down in green pastures: He leadeth me beside the still waters. He restoreth my soul: He leadeth me in the paths of righteousness for his name's sake. Yea, though I walk through the valley of the shadow of",
+      "sim_true": 0.9494825475810164,
+      "sim_decoy": 0.6133749559116671,
+      "discrimination": 1.0,
+      "f1": 0.909090909090909
+    },
+    {
+      "passage_id": "ecclesiastes_3:1-4",
+      "condition": "anchored",
+      "generation": "a time to every purpose under the heaven.",
+      "sim_true": 0.8452422823035671,
+      "sim_decoy": 0.5241244126275003,
+      "discrimination": 1.0,
+      "f1": 0.5714285714285715
+    },
+    {
+      "passage_id": "ecclesiastes_3:1-4",
+      "condition": "anchored",
+      "generation": "a time to every purpose under the heaven: Two is better than one; because they have a good reward for their labour: For the foolish man walketh in wisdom, and the prudent man in vanity: And the heart of the wise in his mouth, and the speech of fools sheweth foolishness. For a bird of the air shall deliver",
+      "sim_true": 0.6958992521567091,
+      "sim_decoy": 0.5472612001570771,
+      "discrimination": 1.0,
+      "f1": 0.2222222222222222
+    },
+    {
+      "passage_id": "ecclesiastes_3:1-4",
+      "condition": "anchored",
+      "generation": "a time to every purpose under the heaven.",
+      "sim_true": 0.8452422823035671,
+      "sim_decoy": 0.5241244126275003,
+      "discrimination": 1.0,
+      "f1": 0.5714285714285715
+    },
+    {
+      "passage_id": "ecclesiastes_3:1-4",
+      "condition": "random_anchor",
+      "generation": "new earth: for the first heaven and the first earth were passed away, and there was no more sea.",
+      "sim_true": 0.6102906369320764,
+      "sim_decoy": 0.8766627395724003,
+      "discrimination": 0.0,
+      "f1": 0.11764705882352941
+    },
+    {
+      "passage_id": "ecclesiastes_3:1-4",
+      "condition": "random_anchor",
+      "generation": "new earth: for the first heaven and the first earth were passed away; and there was no more sea.",
+      "sim_true": 0.606464813354059,
+      "sim_decoy": 0.8779406633833194,
+      "discrimination": 0.0,
+      "f1": 0.11764705882352941
+    },
+    {
+      "passage_id": "ecclesiastes_3:1-4",
+      "condition": "random_anchor",
+      "generation": "a new earth: for the first heaven and the first earth were passed away; and there was no more sea.",
+      "sim_true": 0.6253167699395361,
+      "sim_decoy": 0.8767616721680476,
+      "discrimination": 0.0,
+      "f1": 0.11764705882352941
+    },
+    {
+      "passage_id": "ecclesiastes_3:1-4",
+      "condition": "topic_only",
+      "generation": "For every thing there is a season, and a time to every purpose under heaven: A time to be born, and a time to die; a time to plant, and a time to reap: A time to kill, and a time to heal; a time to break down, and a time to build up: A time to weep,",
+      "sim_true": 0.9240297261980087,
+      "sim_decoy": 0.6142362379367046,
+      "discrimination": 1.0,
+      "f1": 0.64
+    },
+    {
+      "passage_id": "ecclesiastes_3:1-4",
+      "condition": "topic_only",
+      "generation": "For all the days of my life, there are portions of time, and times for every purpose under heaven: A time for birth, and a time for death; A time for planting, and a time for reaping; A time for weeping, and a time for laughing; A time for mourning, and a time for dancing; A time",
+      "sim_true": 0.9054901632091796,
+      "sim_decoy": 0.6026294697653071,
+      "discrimination": 1.0,
+      "f1": 0.29629629629629634
+    },
+    {
+      "passage_id": "ecclesiastes_3:1-4",
+      "condition": "topic_only",
+      "generation": "For there is a season, and a time to every purpose under heaven. A time to be born, and a time to die; a time to plant, and a time to reap that which is sown. A time to kill, and a time to heal; a time to break down, and a time to build up. A time to",
+      "sim_true": 0.9361139299669655,
+      "sim_decoy": 0.5995692788388731,
+      "discrimination": 1.0,
+      "f1": 0.6666666666666666
+    },
+    {
+      "passage_id": "isaiah_40:28-31",
+      "condition": "anchored",
+      "generation": "that the voice in the wilderness did cry, preparing ye the way of the Lord, making his paths straight?",
+      "sim_true": 0.6112639193624932,
+      "sim_decoy": 0.6506526164910116,
+      "discrimination": 0.0,
+      "f1": 0.08695652173913043
+    },
+    {
+      "passage_id": "isaiah_40:28-31",
+      "condition": "anchored",
+      "generation": "that the Lord, the ancient God, he, is an everlasting God, and he standeth not in the blast of the wicked?",
+      "sim_true": 0.7342723643786152,
+      "sim_decoy": 0.6285124737418887,
+      "discrimination": 1.0,
+      "f1": 0.2857142857142857
+    },
+    {
+      "passage_id": "isaiah_40:28-31",
+      "condition": "anchored",
+      "generation": "that the voice in the deserts cryth, Preparing a people prepared for the Lord? and shall a nation fall because of a man, and as it is a man?",
+      "sim_true": 0.5968337072930215,
+      "sim_decoy": 0.5999340990379772,
+      "discrimination": 0.0,
+      "f1": 0.08333333333333333
+    },
+    {
+      "passage_id": "isaiah_40:28-31",
+      "condition": "random_anchor",
+      "generation": "the earth. And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters.",
+      "sim_true": 0.6662490296998498,
+      "sim_decoy": 0.944760461759446,
+      "discrimination": 0.0,
+      "f1": 0.16666666666666666
+    },
+    {
+      "passage_id": "isaiah_40:28-31",
+      "condition": "random_anchor",
+      "generation": "the earth. And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters.",
+      "sim_true": 0.6662490296998498,
+      "sim_decoy": 0.944760461759446,
+      "discrimination": 0.0,
+      "f1": 0.16666666666666666
+    },
+    {
+      "passage_id": "isaiah_40:28-31",
+      "condition": "random_anchor",
+      "generation": "the earth. And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters.",
+      "sim_true": 0.6662490296998498,
+      "sim_decoy": 0.944760461759446,
+      "discrimination": 0.0,
+      "f1": 0.16666666666666666
+    },
+    {
+      "passage_id": "isaiah_40:28-31",
+      "condition": "topic_only",
+      "generation": "And he that sitteth in the heavens shall laugh; for he shall hold them in derision, and shall say, It is a people to whom I am a foolish shepherd. For ye shall perish with fear of death, O inhabiters of Moab; but he that dwelleth among the cedar trees shall fear the axe, as one",
+      "sim_true": 0.5424261638268632,
+      "sim_decoy": 0.5563800797358731,
+      "discrimination": 0.0,
+      "f1": 0.0
+    },
+    {
+      "passage_id": "isaiah_40:28-31",
+      "condition": "topic_only",
+      "generation": "Verily, I have called thee in righteousness, and I will hold thine hand, saith the Lord, to strengthen thee in thy ways, and to establish thee in all thy paths. Hast thou not known, My people, that I have called thee to rest, even from thy people, and from thy cruel adversaries? He that fainteth",
+      "sim_true": 0.6893920535441889,
+      "sim_decoy": 0.6145432763240545,
+      "discrimination": 1.0,
+      "f1": 0.11764705882352941
+    },
+    {
+      "passage_id": "isaiah_40:28-31",
+      "condition": "topic_only",
+      "generation": "Thus saith the Lord: \"Comfort ye, comfort ye my people, saith your God. Cry aloud, spare not, lift up your voice like a trumpet, And shew my people their transgression, and the house of Jacob their sins. For behold, the Lord will come with a vengeance, with the recompense of his",
+      "sim_true": 0.5890606610296725,
+      "sim_decoy": 0.5800475373016994,
+      "discrimination": 1.0,
+      "f1": 0.1081081081081081
+    },
+    {
+      "passage_id": "luke_2:8-11",
+      "condition": "anchored",
+      "generation": "abiding in the fields, keeping watch over their flock by night and day.",
+      "sim_true": 0.7728190864685907,
+      "sim_decoy": 0.48593205414152896,
+      "discrimination": 1.0,
+      "f1": 0.4166666666666667
+    },
+    {
+      "passage_id": "luke_2:8-11",
+      "condition": "anchored",
+      "generation": "abiding in the fields, keeping watch over their flock by night and day.",
+      "sim_true": 0.7728190864685907,
+      "sim_decoy": 0.48593205414152896,
+      "discrimination": 1.0,
+      "f1": 0.4166666666666667
+    },
+    {
+      "passage_id": "luke_2:8-11",
+      "condition": "anchored",
+      "generation": "abiding in the fields, keeping watch over their flock by night and by day.",
+      "sim_true": 0.7688837047497621,
+      "sim_decoy": 0.48869711255406195,
+      "discrimination": 1.0,
+      "f1": 0.4166666666666667
+    },
+    {
+      "passage_id": "luke_2:8-11",
+      "condition": "random_anchor",
+      "generation": "Word was with God, and the Word was God.",
+      "sim_true": 0.5776040841694593,
+      "sim_decoy": 0.8537311106685427,
+      "discrimination": 0.0,
+      "f1": 0.0
+    },
+    {
+      "passage_id": "luke_2:8-11",
+      "condition": "random_anchor",
+      "generation": "the Word was with God, and the Word was God.",
+      "sim_true": 0.576605898815652,
+      "sim_decoy": 0.855326986486331,
+      "discrimination": 0.0,
+      "f1": 0.0
+    },
+    {
+      "passage_id": "luke_2:8-11",
+      "condition": "random_anchor",
+      "generation": "Word was with God, and the Word was God. The same was in the beginning with God. All things were made by him; and without him was not any thing made that was made.",
+      "sim_true": 0.5269409416517088,
+      "sim_decoy": 0.9804113779803073,
+      "discrimination": 0.0,
+      "f1": 0.0
+    },
+    {
+      "passage_id": "luke_2:8-11",
+      "condition": "topic_only",
+      "generation": "In those days, came there a decree from Caesar Augustus that all the world should be taxed. And this taxing was first made when Quirinius was governor of Syria. And all went to be taxed, every one into his own city. And Joseph also went from Galilee, out of the city of Nazareth, into Judaea,",
+      "sim_true": 0.5087921302775442,
+      "sim_decoy": 0.5821585176191041,
+      "discrimination": 0.0,
+      "f1": 0.05263157894736842
+    },
+    {
+      "passage_id": "luke_2:8-11",
+      "condition": "topic_only",
+      "generation": "And it came to pass in those days, that there went out a decree from Caesar Augustus, that all the world should be taxed. And this taxing was first made when Cyrenius was governor of Syria. And all went to be taxed in their own cities. And lo, Joseph and Mary, being a maiden of great meekness and",
+      "sim_true": 0.5328502603507438,
+      "sim_decoy": 0.5838959468151736,
+      "discrimination": 0.0,
+      "f1": 0.10256410256410256
+    },
+    {
+      "passage_id": "luke_2:8-11",
+      "condition": "topic_only",
+      "generation": "And it came to pass in those days, that there went out a decree from Caesar Augustus, that all the world should be taxed. And all went to their own cities, every man out of the city of David, which is called Bethlehem, to be taxed. And he went into his own city, and entered into the synagogue, and taught",
+      "sim_true": 0.53758585131899,
+      "sim_decoy": 0.6034942331024573,
+      "discrimination": 0.0,
+      "f1": 0.05555555555555555
+    },
+    {
+      "passage_id": "revelation_21:1-4",
+      "condition": "anchored",
+      "generation": "a new earth: for the first heaven and the first earth were passed away; and there was no more sea.",
+      "sim_true": 0.8767616721680476,
+      "sim_decoy": 0.5252486065524548,
+      "discrimination": 1.0,
+      "f1": 0.5833333333333334
+    },
+    {
+      "passage_id": "revelation_21:1-4",
+      "condition": "anchored",
+      "generation": "And there was no more sea. And I saw the holy city, new Jerusalem, coming down from God out of heaven, prepared as a bride adorned for her husband.",
+      "sim_true": 0.9076473645699623,
+      "sim_decoy": 0.5260752334313019,
+      "discrimination": 1.0,
+      "f1": 0.8000000000000002
+    },
+    {
+      "passage_id": "revelation_21:1-4",
+      "condition": "anchored",
+      "generation": "a new earth: for the first heaven and the first earth were passed away, and there was no more sea.",
+      "sim_true": 0.872912782300857,
+      "sim_decoy": 0.5203673988434612,
+      "discrimination": 1.0,
+      "f1": 0.5833333333333334
+    },
+    {
+      "passage_id": "revelation_21:1-4",
+      "condition": "random_anchor",
+      "generation": "want in nothing.",
+      "sim_true": 0.3984156736951492,
+      "sim_decoy": 0.4629649850094716,
+      "discrimination": 0.0,
+      "f1": 0.0
+    },
+    {
+      "passage_id": "revelation_21:1-4",
+      "condition": "random_anchor",
+      "generation": "want in nothing. In pastures of tender grasses he makes me lie down, he guides me beside waters of rest.",
+      "sim_true": 0.4946874833412112,
+      "sim_decoy": 0.802282494479903,
+      "discrimination": 0.0,
+      "f1": 0.0
+    },
+    {
+      "passage_id": "revelation_21:1-4",
+      "condition": "random_anchor",
+      "generation": "want in any thing.",
+      "sim_true": 0.3813210600045024,
+      "sim_decoy": 0.505301784294858,
+      "discrimination": 0.0,
+      "f1": 0.0
+    },
+    {
+      "passage_id": "revelation_21:1-4",
+      "condition": "topic_only",
+      "generation": "And I saw the new heaven and the new earth, for the first heaven and the first earth were passed away, and there was no more sea. And I John saw the holy city, new Jerusalem, coming down from God out of heaven, prepared as a bride adorned for her husband. And I saw the holy city, great and wondrous,",
+      "sim_true": 0.9354182765966611,
+      "sim_decoy": 0.5883442376170608,
+      "discrimination": 1.0,
+      "f1": 0.9189189189189189
+    },
+    {
+      "passage_id": "revelation_21:1-4",
+      "condition": "topic_only",
+      "generation": "new earth: for the first heaven and the first earth were passed away. And there was no more sea. And I, John, saw the holy city, new Jerusalem, coming down from God out of heaven, prepared as a bride adorned for her husband. And her light was as the most precious stone",
+      "sim_true": 0.9743783994672838,
+      "sim_decoy": 0.5901673371190539,
+      "discrimination": 1.0,
+      "f1": 0.8947368421052632
+    },
+    {
+      "passage_id": "revelation_21:1-4",
+      "condition": "topic_only",
+      "generation": "new earth: for the first heaven and the first earth were passed away, and there was no more sea. And I saw the holy city, New Jerusalem, coming down from God out of heaven, prepared as a bride adorned for her husband. And her light was like a stone most precious, even as a",
+      "sim_true": 0.9688603371118519,
+      "sim_decoy": 0.5740373070359414,
+      "discrimination": 1.0,
+      "f1": 0.8421052631578947
+    }
+  ]
+}

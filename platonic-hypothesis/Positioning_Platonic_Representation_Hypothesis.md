@@ -70,14 +70,21 @@ Test matrix:
 - Model C: Language model embeddings, MLM objective, different data source
 - Model D: Dimensional reduction from larger model (different approach entirely)
 
-For each model, compute embeddings for a canonical set of semantic concepts (150-200 diverse terms covering objects, actions, relationships, abstractions).
+For each model, compute embeddings for a canonical set of semantic concepts (as implemented: 132 terms, 124 single words plus 8 multi-word phrases, covering objects, actions, relationships and abstractions; see `config.py`).
 
 Measurement: compare whether the same concepts cluster in the same regions across all models.
 
 Success criteria:
-- Cosine similarity between corresponding concept vectors across models exceeds 0.85
-- Relative positioning is preserved (if concept X is close to concept Y in Model A, they remain close in Model B)
-- This holds across different semantic domains (spatial, temporal, emotional, abstract)
+- ~~Cosine similarity between corresponding concept vectors across models exceeds 0.85~~
+  **Superseded.** Raw cross-model cosine is not a usable criterion: an arbitrary rotation
+  of one space drives it to ~0 while the geometry is unchanged. Measured here on the same
+  pair: cosine −0.016 where CKA is 1.000. What is actually measured is
+  anisotropy-controlled CKA and RSA, each against a permutation null at α = 0.01.
+- Relative positioning is preserved (if concept X is close to concept Y in Model A, they
+  remain close in Model B) — **this is what RSA tests**, and it is measured.
+- This holds across different semantic domains: **not yet measured.** The domain
+  breakdown was removed with the old harness and has not been rebuilt.
+- **Measured result:** CKA\* 0.547–0.668, RSA 0.379–0.537, all six model pairs p = 0.001.
 
 If this convergence exists empirically, attractors are real and training mechanism is irrelevant.
 
@@ -88,9 +95,17 @@ Use the Library of Babel as a validation mirror.
 Known fragments from canonical texts are anchored into the generative space using Fragment Anchoring methodology. The search mechanism queries and returns candidate text. Candidates are scored for coherence correlation with known sources.
 
 Success criteria:
-- Multiple independent fragment paths converge on the same source text
-- Correlation with known passages exceeds 85% after three iteration cycles
-- This convergence is reproducible across different fragment sets
+- Multiple independent fragment paths converge on the same source text — **not yet measured.**
+- ~~Correlation with known passages exceeds 85% after three iteration cycles~~
+  **Superseded.** This cannot be measured in the Library at all: Babel pages are uniform
+  strings, and the chance of an 8-word phrase appearing on one page is about 29^-35. The
+  test moved to an autoregressive model. Stage Two now measures embedding similarity
+  between a generation and a held-out true continuation, with a control fragment and a
+  paired permutation test over passages.
+- This convergence is reproducible across different fragment sets — **not yet measured.**
+- **Measured result:** anchored minus control fragment = +0.180 similarity, p = 0.0622,
+  n = 7. Not significant, and a topic-only control scored higher (0.824 vs 0.758). The
+  claim is not supported by the current run.
 
 This proves the same attractor principle operates in text space. If Stage One showed embedding convergence, Stage Two shows the principle is substrate-independent.
 
@@ -134,26 +149,46 @@ This is predictive geometry, not guesswork.
 
 ### Stage One: Convergence Across Models
 
-Train the four embedding models. Compute embeddings for 150 canonical concepts. Measure cosine similarity of corresponding vectors across model pairs.
+Four real embedding models are used, not four training runs of one model. Embed 132
+concepts. Measure cross-model geometric agreement with unbiased linear CKA and RSA,
+each against a permutation null.
 
-Success metrics:
-- Mean pairwise cosine similarity across models: 0.85 or higher
-- Relative ordering preserved: if A is similar to B in Model 1, distance is within 10% in Model 2
-- No outliers: fewer than 5% of concepts show divergent clustering across models
-- This holds within semantic domains: spatial concepts cluster together across models, temporal concepts cluster together, etc.
+Success metrics (as implemented):
+- ~~Mean pairwise cosine similarity across models: 0.85 or higher~~ **Superseded** — see
+  the note on Stage One above; raw cosine is rotation-sensitive and was never calibrated.
+- ~~Relative ordering preserved: if A is similar to B in Model 1, distance is within 10%
+  in Model 2~~ **Superseded** — the "10%" figure was arbitrary. RSA now measures whether
+  relative ordering is preserved, and reports the coefficient with its null.
+- ~~No outliers: fewer than 5% of concepts show divergent clustering across models~~
+  **Superseded** — the 5% figure was arbitrary. Outlier counts are no longer used as a
+  gate; the permutation null over all concepts is the test.
+- Anisotropy-controlled CKA and RSA both exceed their null 95th percentile at α = 0.01,
+  on every model pair, and the two controls pass.
 
-Result: empirical proof that attractors are fixed and independent of training mechanism.
+Result: evidence of convergent representational structure across architectures. Not
+proof that attractors are fixed independently of training — see Limits in the top-level
+README.
 
 ### Stage Two: Library Validation
 
-Fragment anchoring on scripture demonstrates convergence. Select 5 source passages. Extract 3 fragments from each. Run Fragment Anchoring queries on each set independently.
+Fragment anchoring runs against an autoregressive model rather than the Library, for the
+reason given above. 7 usable passages; the first 8 words are the anchor and the next 40
+are held out as truth. Conditions: anchored, random anchor, topic only.
 
-Success metrics:
-- All three fragments from the same passage converge on the same source text
-- Coherence correlation with known passages exceeds 85% after three iteration cycles
-- Different passage sets show no cross-contamination (fragments from Passage A do not lead to Passage B)
+Success metrics (as implemented):
+- ~~All three fragments from the same passage converge on the same source text~~
+  **Superseded** — convergence is measured as the anchored-minus-control difference in
+  similarity to the held-out truth, with a paired permutation test.
+- ~~Coherence correlation with known passages exceeds 85% after three iteration cycles~~
+  **Superseded** — the 85% figure was arbitrary, and iteration cycles were never
+  implemented.
+- ~~Different passage sets show no cross-contamination~~ **Superseded** — cross-passage
+  transfer is now the *control* rather than a failure mode: the control condition is
+  deliberately fed another passage's fragment.
 
-Result: proof that the same attractor principle operates in text space.
+Result: not established. The current run shows the right direction at +0.180 with
+p = 0.0622 on 7 passages, while a topic-only control scores higher. See
+[`../results/stage_two_anchoring.json`](../results/stage_two_anchoring.json).
 
 ### Stage Three: Topology Prediction
 
@@ -216,11 +251,19 @@ If the hypothesis is true, the Library search will prove that deterministic idea
 
 ## Next Checkpoint
 
-Stage One is the critical test. Train four radically different embedding models. Measure whether concept vectors converge across models at 0.85+ cosine similarity.
+Stage One is the critical test. Use four genuinely different embedding models and measure
+cross-model geometric agreement with anisotropy-controlled CKA and RSA against permutation
+nulls — ~~at 0.85+ cosine similarity~~ (superseded: that threshold was never calibrated and
+raw cosine collapses under rotation).
 
-If they do: the hypothesis is viable. Proceed to Stage Two with the Library testbed.
+If they do: convergent structure is real, and the question becomes what causes it. Shared
+training data is the obvious rival explanation and this design cannot rule it out.
 
-If they don't: the hypothesis fails. Training mechanism matters more than topology. Back to the drawing board.
+If they don't: training mechanism matters more than topology, and the claim fails.
+
+**What actually happened:** Stage One passed (CKA\* 0.55–0.67, RSA 0.38–0.54, all pairs
+p = 0.001, controls clean). Stage Two did not (see above). The hypothesis therefore has
+support at the representation level and none yet at the text level.
 
 There is no middle ground. Convergence either happens or it doesn't.
 

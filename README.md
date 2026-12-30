@@ -27,6 +27,13 @@ Neither result is a proof. See [Limits](#limits).
 
 ## Results
 
+Every number below is in [`results/`](results/README.md) as raw JSON, including all 63
+generated texts, so the tables can be audited or re-scored without re-running anything.
+
+Rerun with `../.venv/bin/python experiments/stage_runner.py --stage 1`. Stage One is
+deterministic up to permutation seeds; **Stage Two is sampling and will not reproduce
+exactly** — treat that file as one draw, not a fixed result.
+
 ### Stage One: four different models share a geometry
 
 Models: `all-minilm` (22M params, 384d), `nomic-embed-text` (137M, 768d),
@@ -87,6 +94,8 @@ anything.
 ```
 babel_core.py                    # invertible 29**3200-page text store (demo, not evidence)
 tests/test_core.py               # 16 tests: round-trip + metric invariants
+results/                         # the run artifacts behind every number below
+.github/workflows/tests.yml      # CI: parse, selfcheck, tests, app import, artifact shape
 requirements.txt
 
 platonic-hypothesis/

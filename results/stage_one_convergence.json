@@ -1,0 +1,239 @@
+{
+  "timestamp": "2026-12-28T19:32:48.801939+00:00",
+  "n_concepts": 132,
+  "models": {
+    "minilm": {
+      "ollama_model": "all-minilm:latest",
+      "dim": 384,
+      "anisotropy": 0.539468957473051
+    },
+    "nomic": {
+      "ollama_model": "nomic-embed-text:latest",
+      "dim": 768,
+      "anisotropy": 0.665210170989285
+    },
+    "arctic": {
+      "ollama_model": "snowflake-arctic-embed:latest",
+      "dim": 1024,
+      "anisotropy": 0.8926053311254477
+    },
+    "mxbai": {
+      "ollama_model": "mxbai-embed-large:latest",
+      "dim": 1024,
+      "anisotropy": 0.7534267735867143
+    }
+  },
+  "pairs": {
+    "minilm~nomic": {
+      "cka_centered": {
+        "observed": 0.6054521400603506,
+        "null_mean": 0.018145208389689322,
+        "null_std": 0.010535922951730614,
+        "null_p95": 0.03531148287343275,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "cka_raw": {
+        "observed": 0.9877090129245328,
+        "null_mean": 0.9785411452080589,
+        "null_std": 0.000609674150022633,
+        "null_p95": 0.9795434153652117,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "rsa": {
+        "observed": 0.4681597654508229,
+        "null_mean": -0.0007812415948911986,
+        "null_std": 0.040116442004486316,
+        "null_p95": 0.06371209164811434,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "mean_raw_cosine": null,
+      "dims": [
+        384,
+        768
+      ]
+    },
+    "minilm~arctic": {
+      "cka_centered": {
+        "observed": 0.550208140213655,
+        "null_mean": 0.013681631357587317,
+        "null_std": 0.01048317852507691,
+        "null_p95": 0.03169934067482567,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "cka_raw": {
+        "observed": 0.984357048374837,
+        "null_mean": 0.9819658114948115,
+        "null_std": 0.00024434639041628924,
+        "null_p95": 0.9823796305901268,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "rsa": {
+        "observed": 0.37884399866703594,
+        "null_mean": 0.0009133889960511809,
+        "null_std": 0.045811987841246495,
+        "null_p95": 0.07634076208289482,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "mean_raw_cosine": null,
+      "dims": [
+        384,
+        1024
+      ]
+    },
+    "minilm~mxbai": {
+      "cka_centered": {
+        "observed": 0.6251596075019586,
+        "null_mean": 0.015759436725216392,
+        "null_std": 0.010688308260858368,
+        "null_p95": 0.03347951569457828,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "cka_raw": {
+        "observed": 0.9874825071051196,
+        "null_mean": 0.9803063713846459,
+        "null_std": 0.00048229803216261007,
+        "null_p95": 0.9810849474198572,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "rsa": {
+        "observed": 0.537440844840346,
+        "null_mean": 0.0006739364302563698,
+        "null_std": 0.042102339037814386,
+        "null_p95": 0.06927633181854286,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "mean_raw_cosine": null,
+      "dims": [
+        384,
+        1024
+      ]
+    },
+    "nomic~arctic": {
+      "cka_centered": {
+        "observed": 0.5470434967922845,
+        "null_mean": 0.015791984409842353,
+        "null_std": 0.010808857973600351,
+        "null_p95": 0.034568687921017506,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "cka_raw": {
+        "observed": 0.9967291812928424,
+        "null_mean": 0.9956224291946697,
+        "null_std": 0.00012520495964765959,
+        "null_p95": 0.9958297893442587,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "rsa": {
+        "observed": 0.38031506563639833,
+        "null_mean": 0.0005762200043356922,
+        "null_std": 0.04886747616875714,
+        "null_p95": 0.08062486659594331,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "mean_raw_cosine": null,
+      "dims": [
+        768,
+        1024
+      ]
+    },
+    "nomic~mxbai": {
+      "cka_centered": {
+        "observed": 0.6682761895626749,
+        "null_mean": 0.018312732144033544,
+        "null_std": 0.010483717947349654,
+        "null_p95": 0.03537639164837068,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "cka_raw": {
+        "observed": 0.9970720499777903,
+        "null_mean": 0.9939451464962631,
+        "null_std": 0.0002441624826539169,
+        "null_p95": 0.9943483056994911,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "rsa": {
+        "observed": 0.4771879214579263,
+        "null_mean": 0.0027816250477078136,
+        "null_std": 0.04452138819334676,
+        "null_p95": 0.07649249781891318,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "mean_raw_cosine": null,
+      "dims": [
+        768,
+        1024
+      ]
+    },
+    "arctic~mxbai": {
+      "cka_centered": {
+        "observed": 0.6171138137089859,
+        "null_mean": 0.013276203900687806,
+        "null_std": 0.010793523072618114,
+        "null_p95": 0.03111737621791595,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "cka_raw": {
+        "observed": 0.998469435656862,
+        "null_mean": 0.9973931229613918,
+        "null_std": 0.00010407793232026175,
+        "null_p95": 0.9975711751333756,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "rsa": {
+        "observed": 0.5047125889802744,
+        "null_mean": -0.0004921851052858389,
+        "null_std": 0.05397109636869978,
+        "null_p95": 0.08976354363243627,
+        "p_value": 0.000999000999000999,
+        "n_permutations": 1000
+      },
+      "mean_raw_cosine": -0.04914273168124363,
+      "dims": [
+        1024,
+        1024
+      ]
+    }
+  },
+  "controls": {
+    "rotation_cka": 1.0,
+    "rotation_raw_cosine": -0.015857947667795302,
+    "random_cka_raw": 0.007020074998977921,
+    "random_cka_centered": 0.05081758826712819,
+    "random_cka_centered_max_abs": 0.053451555548074806
+  },
+  "verdict": {
+    "mean_cka_centered": 0.6022088979733183,
+    "min_cka_centered": 0.5470434967922845,
+    "mean_rsa": 0.45777669750546734,
+    "min_rsa": 0.37884399866703594,
+    "max_p_value": 0.000999000999000999,
+    "all_pairs_significant": true,
+    "all_pairs_cka_substantial": true,
+    "all_pairs_rsa_substantial": false,
+    "controls_valid": true,
+    "reading": "Shared geometry supported: every model pair is well above chance on both metrics."
+  },
+  "criteria": {
+    "cka_substantial": 0.4,
+    "rsa_substantial": 0.4,
+    "alpha": 0.01
+  },
+  "n_permutations": 1000
+}

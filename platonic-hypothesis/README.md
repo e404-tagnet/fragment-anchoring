@@ -105,7 +105,12 @@ cd .. && python3 -m unittest discover -s tests -v
 16 tests, no models required. They cover the Babel round-trip property, address
 inversion, out-of-range rejection, and the metric invariants (CKA self/scale/rotation
 invariance, zero baseline on random spaces at three dimensionalities, null detection).
-Every bug listed in the top-level README would have been caught by these.
+Every bug listed below would have been caught by these.
+
+CI (`.github/workflows/tests.yml`) runs them on every push across Python 3.10/3.12/3.13,
+and additionally checks that everything compiles, that both Flask apps import and serve,
+and that the committed `results/` JSON still has the expected shape with the rotation
+control at 1.0. That last check is what stops the artifacts drifting away from the README.
 
 ## Layout
 
