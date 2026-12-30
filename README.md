@@ -57,8 +57,9 @@ Controls, which must pass before any pair above is interpretable:
 ### Stage Two: a fragment does not beat its controls
 
 Generator `cogito:8b`, temperature 0.9, scorer `nomic-embed-text`. Eight KJV passages
-fetched from bible-api.com; anchor = first 8 words, true continuation = next 40 held
-out. 3 samples per condition per passage.
+fetched from bible-api.com, 7 usable (Proverbs 3:5-6 is 27 words, under the 48 needed);
+anchor = first 8 words, true continuation = next 40 held out. 3 samples per condition
+per passage, so 21 per condition.
 
 | condition | n | similarity to truth | discrimination | lexical F1 |
 |---|---|---|---|---|
@@ -111,20 +112,22 @@ archived/                        # early sketches, kept for reference
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+
 ollama pull all-minilm && ollama pull nomic-embed-text
 ollama pull snowflake-arctic-embed && ollama pull mxbai-embed-large
 ollama pull cogito:8b
 
-python3 -m unittest discover -s tests -v      # 16 tests, no models needed
+.venv/bin/python -m unittest discover -s tests -v   # 16 tests, no models needed
 
-cd platonic-hypothesis
-python3 experiments/stage_runner.py --stage 1          # ~45s
-python3 data/fetch_passages.py                         # refresh ground truth
-python3 experiments/stage_runner.py --stage 2          # ~9 min
-python3 app.py                                         # web front end
+cd platonic-hypothesis                              # use ../.venv/bin/python throughout
+../.venv/bin/python experiments/stage_runner.py --stage 1      # ~45s
+../.venv/bin/python data/fetch_passages.py                     # refresh ground truth
+../.venv/bin/python experiments/stage_runner.py --stage 2      # ~9 min
+../.venv/bin/python app.py                                     # web front end:5000
 
-cd ../library_of_babel_project && python3 app.py       # Babel demo
+cd ../library_of_babel_project && ../.venv/bin/python app.py   # Babel demo:5000
 ```
+Two apps both default to port 5000; run one at a time.
 
 ## The Babel part, and why it is not the experiment
 

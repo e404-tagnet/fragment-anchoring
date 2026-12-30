@@ -19,7 +19,7 @@ control fragment. Headline numbers and the honest verdict live in the
 ## Install
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r ../requirements.txt
+python3 -m venv ../.venv && ../.venv/bin/pip install -r ../requirements.txt
 
 # embedding models (Stage One needs at least two)
 ollama pull all-minilm
@@ -30,6 +30,9 @@ ollama pull mxbai-embed-large
 # generator for Stage Two
 ollama pull cogito:8b
 ```
+
+All commands below assume the repo-root venv: activate it, or replace `python3` with
+`../.venv/bin/python`.
 
 ## Run
 
