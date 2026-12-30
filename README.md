@@ -99,7 +99,8 @@ Both experiments run with controls and permutation nulls.
 | **Lever test** — does a *no-gradient* representation share the geometry? | **Partly.** CKA\* 0.41 versus 0.61 neural–neural, all pairs p = 0.001. |
 
 Neither result is a proof. See [Limits](#limits). What to do next is in
-[NEXT_STEPS.md](NEXT_STEPS.md).
+[NEXT_STEPS.md](NEXT_STEPS.md), and what is **not** new here — checked against the literature —
+is in [PRIOR_ART.md](PRIOR_ART.md).
 
 ## Results
 
@@ -361,6 +362,12 @@ positives:
 * Stage Two measures recall of a famous text. A model that has memorised the KJV will
   score well here in a way that says nothing about navigating a space it has not seen.
 * `cogito:8b` on CPU: ~8s per generation. Larger runs need real hardware.
+* **Most of this is reproduction, not discovery.** Stage One re-runs the Platonic
+  Representation Hypothesis at small scale with a narrower lever. The count-based lever test
+  is close to what Levy & Goldberg (2014) and Bollegala et al. (2017) already establish: both
+  spaces factorise the same co-occurrence statistic, so agreement is over-determined. Stage
+  Three redoes a known query-robustness ablation. See [PRIOR_ART.md](PRIOR_ART.md) for the
+  full accounting, including what would make it novel.
 
 ## License
 
